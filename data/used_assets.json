@@ -1,0 +1,19 @@
+{
+  "used": [
+    { "id": "BGM-mixkit_31_dreaming_big", "video": "2026-11-25-上海独行追梦-励志成片.mp4", "usedAt": "2026-11-25", "note": "四段情绪拼曲励志主配乐" },
+    { "id": "BG-bg_shanghai_night_1080p", "video": "2026-11-25-上海独行追梦-励志成片.mp4", "usedAt": "2026-11-25", "note": "上海夜景动态底图" },
+    { "id": "OV-ov_gold_bokeh_720p", "video": "2026-11-25-上海独行追梦-励志成片.mp4", "usedAt": "2026-11-25", "note": "暖金光斑 Screen 电影氛围叠层" },
+    { "id": "SFX-mixkit_1492_cinematic_whoosh", "video": "2026-11-25-上海独行追梦-励志成片.mp4", "usedAt": "2026-11-25", "note": "节奏切镜转场呼啸" },
+    { "id": "BGM-mixkit_32_driving_ambition", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "99.4 BPM 财经理性节奏底乐" },
+    { "id": "BG-bg_stock_chart_720p", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "金融K线动态底层" },
+    { "id": "SFX-mixkit_788_big_impact", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "重磅政策盖章冲击音" },
+    { "id": "SFX-mixkit_1530_paper_slide", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "新闻剪报滑纸入场音" },
+    { "id": "FX-VEC-01", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "手绘红圈动态圈出 80% 关键数字" },
+    { "id": "FX-VEC-02", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "荧光笔划过核心政策金句" },
+    { "id": "FX-VEC-04", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "物理摇摆双向杠杆天平动画" },
+    { "id": "FX-VEC-05", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "历史行情发光霓虹折线图" },
+    { "id": "FX-VEC-06", "video": "2026-11-25-A股融资保证金降至80-财经解说.mp4", "usedAt": "2026-11-25", "note": "巨额数字滚轮飙升效果" },
+    { "id": "CHAR-char_socrates", "video": "哲学科普与 AI 提问模板预置", "usedAt": "2026-11-26", "note": "定制手绘水粉苏格拉底透明立绘" },
+    { "id": "CHAR-char_ai_creator", "video": "AI 教学模板预置", "usedAt": "2026-11-26", "note": "定制蓝衬衫 AI 科技博主透明立绘" }
+  ]
+}

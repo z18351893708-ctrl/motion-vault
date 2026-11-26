@@ -1,381 +1,667 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="atelier">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motion Vault V4 · 私人全场景动效与素材云库（785 项）</title>
+  <title>Motion Vault · 导演剪辑与动效档案馆</title>
   <style>
-    :root {
-      --bg: #0b0d14;
-      --surface: #131722;
-      --surface-2: #1a2030;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f3f5fa;
-      --muted: #939eb8;
-      --accent: #f5c451;
-      --accent-soft: rgba(245, 196, 81, 0.14);
-      --blue: #4c8dff;
-      --red: #ff5459;
-      --green: #2edba8;
+    @font-face {
+      font-family: "VaultSerif";
+      src: url("../auto-edit/assets/fonts/NotoSerifSC-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
     }
+    @font-face {
+      font-family: "VaultSans";
+      src: url("../auto-edit/assets/fonts/NotoSansSC-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root, [data-theme="atelier"] {
+      --bg: #eef2f6;
+      --bg-sidebar: #e4eaf1;
+      --surface: #ffffff;
+      --surface-soft: #e8eef4;
+      --stage-dark: #101724;
+      --stage-light: #edf1f5;
+      --ink: #0f1926;
+      --ink-2: #344254;
+      --ink-muted: #536275;
+      --border: rgba(15, 25, 38, 0.10);
+      --border-strong: rgba(15, 25, 38, 0.22);
+      --accent: #a62619;
+      --accent-soft: rgba(166, 38, 25, 0.09);
+      --pine: #195947;
+      --pine-soft: rgba(25, 89, 71, 0.10);
+      --shadow-card: 0 10px 26px -14px rgba(15, 25, 38, 0.16);
+      --shadow-hover: 0 18px 36px -16px rgba(15, 25, 38, 0.26);
+      --radius: 12px;
+    }
+
+    [data-theme="filmroom"] {
+      --bg: #141311;
+      --bg-sidebar: #1b1916;
+      --surface: #211f1b;
+      --surface-soft: #2a2722;
+      --stage-dark: #0f1014;
+      --stage-light: #26241f;
+      --ink: #f3efe6;
+      --ink-2: #cfc9bc;
+      --ink-muted: #9c9588;
+      --border: rgba(243, 239, 230, 0.10);
+      --border-strong: rgba(243, 239, 230, 0.22);
+      --accent: #e69d35;
+      --accent-soft: rgba(230, 157, 53, 0.14);
+      --pine: #45b392;
+      --pine-soft: rgba(69, 179, 146, 0.14);
+      --shadow-card: 0 12px 30px -14px rgba(0, 0, 0, 0.55);
+      --shadow-hover: 0 22px 44px -16px rgba(0, 0, 0, 0.72);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--accent); color: #fff; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+
+    .serif { font-family: "VaultSerif", "Songti SC", "STSong", Georgia, serif; letter-spacing: -0.02em; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .svg-ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
     /* ===== AUTH LOGIN / REGISTER GATE ===== */
     #authScreen {
       position: fixed; inset: 0; z-index: 200;
-      background: radial-gradient(circle at 20% 20%, #192340 0%, #0b0d14 60%), #0b0d14;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: var(--bg);
+      background-image: radial-gradient(circle at 18% 15%, rgba(196, 62, 41, 0.08), transparent 44%),
+                        radial-gradient(circle at 82% 85%, rgba(36, 92, 75, 0.08), transparent 46%);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
     }
     #authScreen.hidden { display: none; }
-    .auth-card {
-      width: 100%; max-width: 430px; background: rgba(19, 23, 34, 0.94);
-      border: 1px solid rgba(245, 196, 81, 0.35); border-radius: 20px;
-      padding: 32px 28px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(18px);
+    .auth-shell {
+      width: 100%; max-width: 840px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1.08fr;
+      box-shadow: 0 32px 72px -24px rgba(22, 21, 18, 0.24);
     }
-    .auth-logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900; margin-bottom: 6px; }
-    .auth-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-    .auth-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
-    .auth-tabs { display: flex; gap: 6px; background: #0e121c; padding: 4px; border-radius: 11px; margin-bottom: 18px; }
+    .auth-editorial {
+      background: #181714; color: #f3efe6; padding: 40px 34px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .auth-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+    .seal-dot { width: 11px; height: 11px; border-radius: 50%; background: #c43e29; }
+    .auth-editorial h1 { font-size: 32px; line-height: 1.24; margin: 22px 0 14px 0; font-weight: 700; }
+    .auth-editorial p { font-size: 13.5px; color: #b9b2a4; line-height: 1.7; }
+    .auth-ledger {
+      margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(243, 239, 230, 0.14);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; color: #cfc9bc;
+    }
+    .auth-ledger strong { display: block; font-size: 20px; color: #f3efe6; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+
+    .auth-form-pane { padding: 38px 34px; display: flex; flex-direction: column; justify-content: center; }
+    .auth-tabs { display: flex; gap: 4px; background: var(--surface-soft); padding: 4px; border-radius: 10px; margin-bottom: 22px; }
     .auth-tab {
-      flex: 1; border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700;
-      padding: 9px; border-radius: 8px; cursor: pointer; transition: all 0.15s;
+      flex: 1; border: none; background: transparent; color: var(--ink-muted); font-size: 13px; font-weight: 700;
+      padding: 9px; border-radius: 7px; cursor: pointer; transition: all 0.15s;
     }
-    .auth-tab.active { background: var(--accent); color: #0b0d14; }
-    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .form-field label { font-size: 12px; font-weight: 700; color: #cbd5e1; }
-    .form-field input, .form-field select {
-      width: 100%; background: #0e1320; border: 1px solid var(--border-strong); color: #fff;
-      padding: 11px 13px; border-radius: 10px; font-size: 14px; outline: none;
+    .auth-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .field input, .field select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border-strong); color: var(--ink);
+      padding: 10px 13px; border-radius: 9px; font-size: 14px; outline: none; transition: border-color 0.15s;
     }
-    .form-field input:focus, .form-field select:focus { border-color: var(--accent); }
-    .auth-btn {
-      width: 100%; background: var(--accent); color: #0b0d14; border: none; border-radius: 11px;
-      padding: 12px; font-size: 14.5px; font-weight: 900; cursor: pointer; margin-top: 6px;
+    .field input:focus, .field select:focus { border-color: var(--accent); background: var(--surface); }
+    .btn-ink {
+      width: 100%; background: var(--ink); color: var(--bg); border: none; border-radius: 10px;
+      padding: 12px; font-size: 14px; font-weight: 800; cursor: pointer; transition: opacity 0.15s;
     }
-    .auth-btn:hover { filter: brightness(1.06); }
-    .auth-err { color: #fca5a5; font-size: 12.5px; margin-bottom: 10px; min-height: 18px; }
+    .btn-ink:hover { opacity: 0.9; }
+    .btn-accent {
+      background: var(--accent); color: #fff; border: none; border-radius: 9px;
+      padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-outline {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+      border-radius: 9px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .auth-err { color: var(--accent); font-size: 12.5px; min-height: 18px; margin-bottom: 8px; font-weight: 600; }
     .auth-hint {
-      margin-top: 16px; padding: 11px 13px; border-radius: 10px; background: rgba(76, 141, 255, 0.1);
-      border: 1px solid rgba(76, 141, 255, 0.28); font-size: 12px; color: #cbd5e1; line-height: 1.6;
+      margin-top: 16px; padding: 11px 13px; border-radius: 9px; background: var(--surface-soft);
+      font-size: 12px; color: var(--ink-2); line-height: 1.65;
     }
     .auth-hint code { color: var(--accent); font-weight: 700; }
-    .quick-fill {
-      background: none; border: none; color: var(--accent); text-decoration: underline;
-      cursor: pointer; font-size: 12px; font-weight: 700; margin-left: 6px;
-    }
+    .link-btn { background: none; border: none; color: var(--accent); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 12px; }
 
-    /* ===== APP LAYOUT ===== */
+    /* ===== MAIN SHELL ===== */
     #appShell { display: none; min-height: 100vh; }
     #appShell.visible { display: flex; }
 
     aside {
-      width: 280px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border);
-      padding: 18px 14px 104px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 13px;
+      width: 274px; flex-shrink: 0; background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
     }
-    .brand { padding: 4px 10px; }
-    .brand-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-    .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .aside-top { padding: 20px 18px 14px 18px; border-bottom: 1px solid var(--border); }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; }
+    .brand-name { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+    .brand-desc { font-size: 12px; color: var(--ink-muted); margin-top: 5px; line-height: 1.45; }
 
-    .user-box {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px;
-      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .user-meta { min-width: 0; }
-    .user-name { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-email { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .logout-btn {
-      background: rgba(255, 84, 89, 0.14); border: 1px solid rgba(255, 84, 89, 0.35); color: #fca5a5;
-      font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer; flex-shrink: 0;
-    }
-
-    .nav-group-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; padding: 0 10px; margin-bottom: 4px; }
-    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .aside-scroll { flex: 1; overflow-y: auto; padding: 12px 12px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
     .nav-btn {
-      width: 100%; border: 1px solid transparent; background: transparent; color: #d0d7e8;
-      font-size: 13px; font-weight: 600; padding: 8px 11px; border-radius: 9px; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; text-align: left; transition: all 0.15s ease;
+      width: 100%; border: 1px solid transparent; background: transparent; color: var(--ink-2);
+      font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+      transition: background 0.14s, color 0.14s;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
-    .nav-btn.active { background: var(--accent-soft); border-color: rgba(245,196,81,0.45); color: var(--accent); }
-    .nav-count { font-size: 11px; background: rgba(255,255,255,0.08); padding: 2px 7px; border-radius: 999px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .nav-btn.active .nav-count { background: rgba(245,196,81,0.22); color: var(--accent); }
+    .nav-btn-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-btn-left span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-btn:hover { background: rgba(22, 21, 18, 0.05); color: var(--ink); }
+    [data-theme="filmroom"] .nav-btn:hover { background: rgba(255, 255, 255, 0.06); }
+    .nav-btn.active { background: var(--surface); border-color: var(--border); color: var(--accent); font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+    .nav-cnt { font-size: 11px; color: var(--ink-muted); font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 99px; background: var(--surface-soft); }
+    .nav-btn.active .nav-cnt { background: var(--accent-soft); color: var(--accent); }
 
-    main { flex: 1; padding: 18px 28px 124px 28px; min-width: 0; }
+    /* Collapsible Dropdown Sidebar Groups */
+    .acc-group { border-top: 1px solid var(--border); padding-top: 6px; }
+    .acc-trigger {
+      width: 100%; border: none; background: transparent; color: var(--ink-muted);
+      font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 7px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; transition: color 0.14s, background 0.14s;
+    }
+    .acc-trigger:hover { color: var(--ink); background: rgba(0, 0, 0, 0.03); }
+    .acc-trigger-left { display: flex; align-items: center; gap: 6px; }
+    .acc-chev { width: 14px; height: 14px; transition: transform 0.2s ease; stroke: currentColor; fill: none; stroke-width: 2; }
+    .acc-group.open .acc-chev { transform: rotate(90deg); }
+    .acc-panel { display: none; flex-direction: column; gap: 2px; padding: 3px 0 2px 4px; }
+    .acc-group.open .acc-panel { display: flex; }
+
+    .aside-footer {
+      padding: 12px 14px; border-top: 1px solid var(--border); background: var(--bg-sidebar);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .acct-trigger {
+      width: 100%; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 10px; padding: 9px 11px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+      transition: border-color 0.15s;
+    }
+    .acct-trigger:hover, .acct-trigger.active { border-color: var(--accent); }
+    .avatar-circle {
+      width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+    }
+    .acct-info { min-width: 0; flex: 1; }
+    .acct-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .acct-sub { font-size: 11px; color: var(--ink-muted); }
+
+    /* ===== MAIN CONTENT ===== */
+    main { flex: 1; min-width: 0; padding: 0 32px 64px 32px; }
     .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 18px; position: sticky; top: 0; z-index: 20;
-      background: rgba(11,13,20,0.92); backdrop-filter: blur(14px);
-      padding: 12px 0 14px 0; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 25; background: var(--bg);
+      padding: 16px 0 14px 0; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 22px;
     }
-    .search-box { flex: 1; min-width: 240px; max-width: 500px; position: relative; }
-    .search-box input {
-      width: 100%; background: var(--surface); border: 1px solid var(--border-strong);
-      color: var(--text); padding: 10px 14px 10px 38px; border-radius: 10px; font-size: 14px; outline: none;
+    .search-wrap { flex: 1; min-width: 240px; max-width: 460px; position: relative; }
+    .search-wrap input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink);
+      padding: 9px 14px 9px 36px; border-radius: 99px; font-size: 13.5px; outline: none;
     }
-    .search-box input:focus { border-color: var(--accent); }
-    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
-    .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pill { font-size: 12px; color: #d7deee; background: var(--surface); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; }
-    .pill strong { color: var(--accent); }
-    .upload-open-btn {
-      background: linear-gradient(135deg, #2edba8, #14b8a6); color: #051612; border: none;
-      font-size: 12.5px; font-weight: 800; padding: 8px 14px; border-radius: 9px; cursor: pointer;
+    .search-wrap input:focus { border-color: var(--accent); }
+    .search-ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .engine-pill {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700;
+      color: var(--pine); background: var(--pine-soft); padding: 6px 12px; border-radius: 99px;
+    }
+    .engine-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pine); }
+    .icon-btn {
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .page-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;
+      margin-bottom: 18px;
+    }
+    .page-header h1 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+    .page-header p { font-size: 13.5px; color: var(--ink-muted); max-width: 66ch; margin-top: 5px; line-height: 1.55; }
+
+    .filter-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+      font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 99px; cursor: pointer;
+      transition: all 0.14s;
+    }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* ===== EDITORIAL MASONRY MOODBOARD (全部总览 — 非规整瀑布流) ===== */
+    .masonry-board {
+      column-count: 4;
+      column-gap: 18px;
+    }
+    @media (max-width: 1320px) { .masonry-board { column-count: 3; } }
+    @media (max-width: 960px) { .masonry-board { column-count: 2; } }
+    @media (max-width: 600px) { .masonry-board { column-count: 1; } }
+
+    .masonry-board .pin-card {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      display: inline-block;
+      width: 100%;
     }
 
-    .overview-bar {
-      background: linear-gradient(135deg, rgba(245,196,81,0.12), rgba(76,141,255,0.09));
-      border: 1px solid rgba(245,196,81,0.28); border-radius: 14px; padding: 14px 18px;
-      margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px;
+    /* Regular clean grid for dedicated category pages */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(276px, 1fr));
+      gap: 18px;
     }
-    .overview-bar h2 { font-size: 17px; font-weight: 800; }
-    .overview-bar p { font-size: 12.5px; color: #c7d0e6; }
-    .sub-filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-    .chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-    .chip.active, .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 0 14px 0; }
-    .section-head h2 { font-size: 19px; font-weight: 800; }
-    .section-head p { font-size: 13px; color: var(--muted); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(292px, 1fr)); gap: 15px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s ease, border-color 0.16s ease;
+    /* ===== EDITORIAL CARD ===== */
+    .pin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s;
+      cursor: pointer;
+      position: relative;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .card.picked { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(245,196,81,0.35); }
-    .preview-stage { width: 100%; aspect-ratio: 539 / 218; background: #0d1220; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .preview-stage.tall { aspect-ratio: 16 / 10; }
-    .preview-stage.portrait-box { aspect-ratio: 4 / 3; background: #f4f1ea; }
-    .preview-stage.lottie-box { aspect-ratio: 16 / 10; background: #141b2d; padding: 12px; }
-    .preview-stage canvas, .preview-stage video { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .preview-stage img.photo-cover { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
-    .card:hover .preview-stage img.photo-cover { transform: scale(1.06); }
-    .preview-stage img.char-contain { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.4s ease; }
-    .card:hover .preview-stage img.char-contain { transform: scale(1.05); }
+    .pin-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
+
+    .stage {
+      width: 100%; position: relative; overflow: hidden; background: var(--stage-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stage.ratio-wide { aspect-ratio: 539 / 218; }
+    .stage.ratio-video { aspect-ratio: 16 / 10; }
+    .stage.ratio-square { aspect-ratio: 1 / 1; background: var(--stage-light); }
+    .stage.ratio-tall { aspect-ratio: 4 / 5; background: var(--stage-light); }
+    .stage.ratio-auto img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: cover; }
+    .stage.ratio-lottie { aspect-ratio: 4 / 3; background: var(--stage-light); padding: 14px; }
+    .stage.ratio-lottie.tall-lottie { aspect-ratio: 1 / 1; }
+    .stage canvas, .stage video { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .stage img.fit-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage img.fit-contain { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; }
     .lottie-mount { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 
-    .card-body { padding: 12px 14px 13px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(76,141,255,0.16); color: #82b1ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56%; }
-    .badge.gold { background: var(--accent-soft); color: var(--accent); }
-    .badge.green { background: rgba(46,219,168,0.14); color: var(--green); }
-    .card-title { font-size: 14.5px; font-weight: 700; color: #fff; line-height: 1.35; }
-    .card-en { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-desc { font-size: 12px; color: #b7c0d6; line-height: 1.48; flex: 1; }
-    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
-    .btn { flex: 1; font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); cursor: pointer; }
-    .btn:hover { background: rgba(255,255,255,0.1); }
-    .btn.primary { background: var(--accent); color: #0b0d14; border-color: var(--accent); }
-    .btn.picked-btn { background: rgba(46,219,168,0.16); border-color: var(--green); color: var(--green); }
-    .blend-demo-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, #1d2d52 0%, #090d1a 80%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.22); font-weight: 900; font-size: 18px; letter-spacing: 3px; }
-    .overlay-vid { position: relative; z-index: 2; mix-blend-mode: screen; }
-    .audio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-    .audio-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px; }
-    .audio-card audio { width: 100%; height: 34px; }
-    .load-more-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 0 12px 0; }
-    .load-more-btn { background: var(--surface-2); border: 1px solid var(--accent); color: var(--accent); font-size: 13px; font-weight: 800; padding: 10px 24px; border-radius: 999px; cursor: pointer; }
-
-    /* ===== UPLOAD MODAL ===== */
-    .modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 150; display: none; align-items: center; justify-content: center; padding: 20px; }
-    .modal-mask.open { display: flex; }
-    .modal-box { width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 24px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-head h3 { font-size: 17px; font-weight: 800; }
-
-    .basket {
-      position: fixed; left: 280px; right: 0; bottom: 0; background: rgba(19,23,34,0.96); backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(245,196,81,0.45); padding: 12px 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; z-index: 40;
+    /* Minimal floating hover tools on top-right of stage */
+    .stage-tools {
+      position: absolute; top: 9px; right: 9px; z-index: 5;
+      display: flex; gap: 5px; opacity: 0; transition: opacity 0.16s ease;
     }
-    .basket-items { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; max-height: 56px; overflow-y: auto; }
-    .basket-tag { font-size: 12px; background: var(--accent-soft); border: 1px solid rgba(245,196,81,0.45); color: var(--accent); padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
-    .basket-tag button { background: none; border: none; color: #fff; cursor: pointer; font-size: 13px; }
-    .toast { position: fixed; top: 20px; right: 24px; background: var(--green); color: #061310; font-weight: 800; font-size: 13px; padding: 10px 18px; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); opacity: 0; transform: translateY(-10px); transition: all 0.2s ease; pointer-events: none; z-index: 250; }
+    .pin-card:hover .stage-tools, .pin-card.is-starred .stage-tools, .pin-card.is-used .stage-tools { opacity: 1; }
+    .tool-dot {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(20, 19, 17, 0.78); color: #f3efe6; backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .tool-dot:hover { background: var(--ink); transform: scale(1.06); }
+    .tool-dot.on-star { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tool-dot.on-used { background: var(--pine); color: #fff; border-color: var(--pine); }
+
+    .pin-caption { padding: 11px 13px 12px 13px; display: flex; flex-direction: column; gap: 4px; }
+    .pin-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--ink-muted); }
+    .pin-cat { font-weight: 700; color: var(--accent); }
+    .pin-used-tag { font-size: 10.5px; font-weight: 700; color: var(--pine); background: var(--pine-soft); padding: 1px 7px; border-radius: 99px; }
+    .pin-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .pin-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+
+    /* Compact Audio Strip */
+    .audio-strip { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+    .audio-strip audio { width: 100%; height: 34px; }
+    .blend-demo-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, #2a3345 0%, #101218 80%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.2); font-weight: 800; font-size: 13px; letter-spacing: 2px; }
+    .overlay-vid { position: relative; z-index: 2; mix-blend-mode: screen; }
+
+    /* Used Video Provenance Banner inside Used Assets view */
+    .used-video-note {
+      margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border);
+      font-size: 11px; color: var(--pine); font-weight: 600;
+    }
+
+    /* ===== ACCOUNT MANAGEMENT VIEW ===== */
+    .acct-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; max-width: 980px; }
+    .panel-sheet {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 24px; box-shadow: var(--shadow-card);
+    }
+    .panel-sheet h2 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+    .panel-sheet p.hint { font-size: 12.5px; color: var(--ink-muted); margin-bottom: 16px; line-height: 1.55; }
+    .kv-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .kv-row span:first-child { color: var(--ink-muted); }
+    .kv-row span:last-child { font-weight: 700; }
+
+    /* ===== LIGHTBOX & MODALS ===== */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(15, 14, 12, 0.72); backdrop-filter: blur(6px);
+      z-index: 160; display: none; align-items: center; justify-content: center; padding: 22px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 24px; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
+    }
+    .lightbox-box { max-width: 780px; padding: 0; overflow: hidden; }
+    .lightbox-stage {
+      width: 100%; min-height: 320px; max-height: 60vh; background: var(--stage-dark);
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .lightbox-stage img, .lightbox-stage video { max-width: 100%; max-height: 60vh; object-fit: contain; display: block; }
+    .lightbox-stage canvas { width: 100%; height: 340px; object-fit: contain; }
+    .lightbox-stage .lottie-mount { width: 380px; height: 320px; }
+    .lightbox-body { padding: 20px 24px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .lightbox-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    .load-more-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 0 12px 0; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--bg);
+      font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 99px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(8px);
+      transition: all 0.2s ease; pointer-events: none; z-index: 260;
+    }
     .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 900px) { aside { display: none; } .basket { left: 0; } }
+
+    @media (max-width: 820px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-editorial { display: none; }
+      aside { display: none; }
+      main { padding: 0 16px 48px 16px; }
+    }
   </style>
 </head>
 <body>
-  <!-- ===== LOGIN / REGISTER SCREEN ===== -->
+  <!-- ===== AUTH SCREEN ===== -->
   <div id="authScreen">
-    <div class="auth-card">
-      <div class="auth-logo"><span class="auth-dot"></span>Motion Vault V4</div>
-      <div class="auth-sub">私人全场景动效与素材云库 · 785 项免版权商用资产<br/>支持账号密码 / 邮箱登录，本地与 GitHub Pages 双模运行</div>
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">账号 / 邮箱登录</button>
-        <button class="auth-tab" id="tabRegBtn" onclick="switchAuthMode('register')">注册新账号</button>
+    <div class="auth-shell">
+      <div class="auth-editorial">
+        <div>
+          <div class="auth-mark"><span class="seal-dot"></span>Motion Vault · 导演档案馆</div>
+          <h1 class="serif">为你的 AI 自动剪辑<br/>准备好的灵感弹药库</h1>
+          <p>所有动效、Lottie 矢量动画、哲学名画、虚拟人物与国内地标均已结构化入库。剪辑时由 Antigravity 自动按剧本直接调用，你只需随时浏览、收藏、回看用过的素材或随手收录新灵感。</p>
+        </div>
+        <div class="auth-ledger">
+          <div><strong id="authTotalNum">845</strong>全场景免费商用资产</div>
+          <div><strong id="authLottieNum">91</strong>LottieFiles 矢量动画</div>
+          <div><strong>150 + 288</strong>零重复动效与词典</div>
+          <div><strong>156 + 41</strong>哲学人文与虚拟人物</div>
+        </div>
       </div>
-      <form id="authForm" onsubmit="handleAuthSubmit(event)">
-        <div class="form-field" id="fieldRegUser" style="display:none;">
-          <label>用户名</label>
-          <input id="regUsername" type="text" placeholder="例如：zhangyu" autocomplete="username" />
+
+      <div class="auth-form-pane">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">账号 / 邮箱登录</button>
+          <button class="auth-tab" id="tabRegBtn" onclick="switchAuthMode('register')">注册新账号</button>
         </div>
-        <div class="form-field">
-          <label id="lblIdentifier">账号或邮箱</label>
-          <input id="authIdentifier" type="text" required placeholder="输入用户名或邮箱" autocomplete="email" />
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <div class="field" id="fieldRegUser" style="display:none;">
+            <label>用户名</label>
+            <input id="regUsername" type="text" placeholder="例如：zhangyu" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label id="lblIdentifier">账号或邮箱</label>
+            <input id="authIdentifier" type="text" required placeholder="输入用户名或邮箱" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label>密码</label>
+            <input id="authPassword" type="password" required placeholder="输入密码（至少 6 位）" autocomplete="current-password" />
+          </div>
+          <div class="auth-err" id="authError"></div>
+          <button class="btn-ink" type="submit" id="authSubmitBtn">进入档案馆</button>
+        </form>
+        <div class="auth-hint">
+          默认主理人账号：<code>creator</code> 或 <code>creator@motionvault.local</code><br/>
+          初始密码：<code>Vault2026!</code>（登录后可在左侧「我的账户管理」随时修改）
+          <button class="link-btn" type="button" onclick="quickFillDemo()">一键填入</button>
         </div>
-        <div class="form-field">
-          <label>密码</label>
-          <input id="authPassword" type="password" required placeholder="至少 6 位密码" autocomplete="current-password" />
-        </div>
-        <div class="auth-err" id="authError"></div>
-        <button class="auth-btn" type="submit" id="authSubmitBtn">登 录 进 入 素 材 库</button>
-      </form>
-      <div class="auth-hint">
-        默认管理员账号：<code>creator</code> 或 <code>creator@motionvault.local</code><br/>
-        默认初始密码：<code>Vault2026!</code>
-        <button class="quick-fill" type="button" onclick="quickFillDemo()">一键填入</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== UPLOAD MATERIAL MODAL ===== -->
-  <div class="modal-mask" id="uploadModal">
+  <!-- ===== UPLOAD MODAL ===== -->
+  <div class="modal-mask" id="uploadModal" onclick="if(event.target===this)closeUploadModal()">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>➕ 收录新素材到个人库</h3>
-        <button class="btn" style="flex:none;padding:4px 10px;" onclick="closeUploadModal()">×</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 class="serif" style="font-size:20px;">收录新素材到档案馆</h2>
+        <button class="icon-btn" onclick="closeUploadModal()" aria-label="关闭">×</button>
       </div>
       <form id="uploadForm" onsubmit="handleUploadSubmit(event)">
-        <div class="form-field">
-          <label>选择目标类目</label>
+        <div class="field">
+          <label>归属类目</label>
           <select id="upCategory">
-            <option value="philosophy">🦉 哲学与思想人文库</option>
-            <option value="characters">👤 人物形象与虚拟立绘</option>
-            <option value="landmarks">🏛️ 标志性建筑与国内地标</option>
-            <option value="tech_pc">💻 AI / 电脑 / 科技实拍</option>
-            <option value="objects">📦 核心物品隐喻特写</option>
-            <option value="business_mood">📈 财经商业与情绪空镜</option>
-            <option value="lottie">🎞️ Lottie 免费矢量动画 (.json)</option>
+            <option value="lottie">LottieFiles 矢量动画 (.json)</option>
+            <option value="philosophy">哲学与思想人文库</option>
+            <option value="characters">人物形象与虚拟立绘</option>
+            <option value="landmarks">国内与世界标志建筑</option>
+            <option value="tech_pc">AI / 电脑 / 科技实拍</option>
+            <option value="objects">核心物品隐喻特写</option>
+            <option value="business_mood">财经商业与情绪空镜</option>
           </select>
         </div>
-        <div class="form-field">
-          <label>素材名称</label>
-          <input id="upTitle" type="text" required placeholder="例如：故宫雪景 / 自定义虚拟角色 / 爆款Lottie" />
-        </div>
-        <div class="form-field">
-          <label>分类标签</label>
-          <input id="upTag" type="text" placeholder="例如：中国地标 / 个人收藏 / AI教学" value="个人收藏" />
-        </div>
-        <div class="form-field">
-          <label>适用场景说明</label>
-          <input id="upDesc" type="text" placeholder="简述这条素材适合什么剪辑场景…" />
-        </div>
-        <div class="form-field">
-          <label>选择本地文件（图片 PNG/JPG/WebP 或 Lottie JSON）</label>
-          <input id="upFile" type="file" required accept=".png,.jpg,.jpeg,.webp,.json" />
-        </div>
-        <button class="auth-btn" type="submit" id="upSubmitBtn">立即入库并刷新</button>
+        <div class="field"><label>素材名称</label><input id="upTitle" type="text" required placeholder="例如：故宫红墙雪景 / 庆祝Lottie" /></div>
+        <div class="field"><label>标签</label><input id="upTag" type="text" value="个人收录" /></div>
+        <div class="field"><label>用途备注（供 Antigravity 自动调用参考）</label><input id="upDesc" type="text" placeholder="例如：适合AI教学开场或转折点" /></div>
+        <div class="field"><label>选择文件（PNG / JPG / WebP / Lottie JSON）</label><input id="upFile" type="file" required accept=".png,.jpg,.jpeg,.webp,.json" /></div>
+        <button class="btn-ink" type="submit" id="upSubmitBtn">写入外接盘并同步入库</button>
       </form>
     </div>
   </div>
 
-  <!-- ===== MAIN VAULT APPLICATION ===== -->
+  <!-- ===== LIGHTBOX INSPECTOR MODAL ===== -->
+  <div class="modal-mask" id="lightboxModal" onclick="if(event.target===this)closeLightbox()">
+    <div class="modal-box lightbox-box" id="lightboxContent"></div>
+  </div>
+
+  <!-- ===== MAIN WORKSPACE ===== -->
   <div id="appShell">
     <aside>
-      <div class="brand">
-        <div class="brand-title"><span class="brand-dot"></span>Motion Vault V4</div>
-        <div class="brand-sub">AI 教学 · 哲学 · 财经 · 励志<br/>GitHub Pages 就绪 · 零重复全场景库</div>
+      <div class="aside-top">
+        <div class="brand-row">
+          <div class="brand-name serif"><span class="seal-dot"></span>Motion Vault</div>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted);" id="verTag">V5</span>
+        </div>
+        <div class="brand-desc">Antigravity 剪辑引擎直连素材档案馆</div>
       </div>
 
-      <div class="user-box">
-        <div class="user-meta">
-          <div class="user-name" id="uiUserName">creator</div>
-          <div class="user-email" id="uiUserEmail">creator@motionvault.local</div>
+      <div class="aside-scroll">
+        <!-- Pinned Primary Shortcuts -->
+        <div>
+          <button class="nav-btn active" data-tab="overview">
+            <span class="nav-btn-left">
+              <svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>全部总览 · 灵感墙</span>
+            </span>
+            <span class="nav-cnt" id="cnt-all">0</span>
+          </button>
+          <button class="nav-btn" data-tab="used">
+            <span class="nav-btn-left">
+              <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              <span>我用过的素材</span>
+            </span>
+            <span class="nav-cnt" id="cnt-used">0</span>
+          </button>
+          <button class="nav-btn" data-tab="favorites">
+            <span class="nav-btn-left">
+              <svg class="svg-ic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>我的收藏夹</span>
+            </span>
+            <span class="nav-cnt" id="cnt-fav">0</span>
+          </button>
         </div>
-        <button class="logout-btn" onclick="handleLogout()">退出</button>
+
+        <!-- Collapsible Group 1: Lottie & Original FX -->
+        <div class="acc-group open" data-group="fx">
+          <button class="acc-trigger" onclick="toggleGroup(this)">
+            <span class="acc-trigger-left">
+              <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+              <span>Lottie 与原创动效</span>
+            </span>
+            <span class="mono" id="grp-fx">241</span>
+          </button>
+          <div class="acc-panel">
+            <button class="nav-btn" data-tab="lottie">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>LottieFiles 矢量动画</span></span>
+              <span class="nav-cnt" id="cnt-lottie">91</span>
+            </button>
+            <button class="nav-btn" data-tab="pro_ai">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg><span>AI 教学与科普动效</span></span>
+              <span class="nav-cnt">50</span>
+            </button>
+            <button class="nav-btn" data-tab="pro_image">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>图片动态化预设</span></span>
+              <span class="nav-cnt">50</span>
+            </button>
+            <button class="nav-btn" data-tab="pro_vector">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>原创矢量与通用动效</span></span>
+              <span class="nav-cnt">50</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Group 2: Visual Photography & Characters -->
+        <div class="acc-group open" data-group="visual">
+          <button class="acc-trigger" onclick="toggleGroup(this)">
+            <span class="acc-trigger-left">
+              <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+              <span>高清视觉与人物素材</span>
+            </span>
+            <span class="mono" id="grp-visual">285</span>
+          </button>
+          <div class="acc-panel">
+            <button class="nav-btn" data-tab="photo_philosophy">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>哲学与思想人文库</span></span>
+              <span class="nav-cnt" id="cnt-phil">0</span>
+            </button>
+            <button class="nav-btn" data-tab="characters">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>人物形象与虚拟立绘</span></span>
+              <span class="nav-cnt" id="cnt-char">0</span>
+            </button>
+            <button class="nav-btn" data-tab="photo_landmarks">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span>国内与世界标志建筑</span></span>
+              <span class="nav-cnt" id="cnt-lm">0</span>
+            </button>
+            <button class="nav-btn" data-tab="photo_tech_pc">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M2 20h20"/></svg><span>AI / 电脑 / 科技实拍</span></span>
+              <span class="nav-cnt" id="cnt-pc">0</span>
+            </button>
+            <button class="nav-btn" data-tab="photo_objects">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>核心物品隐喻特写</span></span>
+              <span class="nav-cnt" id="cnt-obj">0</span>
+            </button>
+            <button class="nav-btn" data-tab="photo_business_mood">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>财经商业与情绪空镜</span></span>
+              <span class="nav-cnt" id="cnt-bm">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Group 3: Video Backgrounds & Overlays -->
+        <div class="acc-group" data-group="video">
+          <button class="acc-trigger" onclick="toggleGroup(this)">
+            <span class="acc-trigger-left">
+              <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+              <span>动态视频与光效叠加</span>
+            </span>
+            <span class="mono" id="grp-video">14</span>
+          </button>
+          <div class="acc-panel">
+            <button class="nav-btn" data-tab="backgrounds">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="17 9 22 6 22 18 17 15 17 9"/></svg><span>动态实拍视频背景</span></span>
+              <span class="nav-cnt" id="cnt-bg">0</span>
+            </button>
+            <button class="nav-btn" data-tab="overlays">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg><span>电影漏光与粒子叠加</span></span>
+              <span class="nav-cnt" id="cnt-ov">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Group 4: Open-Source + Motion3 Dictionary (288) -->
+        <div class="acc-group" data-group="dict">
+          <button class="acc-trigger" onclick="toggleGroup(this)">
+            <span class="acc-trigger-left">
+              <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+              <span>开源与原创动效词典</span>
+            </span>
+            <span class="mono">288</span>
+          </button>
+          <div class="acc-panel">
+            <button class="nav-btn" data-tab="mp_motion"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8m-4-4h8"/></svg><span>动态图形 Motion</span></span><span class="nav-cnt">72</span></button>
+            <button class="nav-btn" data-tab="mp_camera"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>运镜与转场 Camera</span></span><span class="nav-cnt">48</span></button>
+            <button class="nav-btn" data-tab="mp_diagram"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>数据与图表 Diagram</span></span><span class="nav-cnt">24</span></button>
+            <button class="nav-btn" data-tab="mp_photo"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg><span>摄影与光影 Photo</span></span><span class="nav-cnt">24</span></button>
+            <button class="nav-btn" data-tab="mp_artstyle"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg><span>美术风格 ArtStyle</span></span><span class="nav-cnt">24</span></button>
+            <button class="nav-btn" data-tab="mp_ui_web"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span>界面与网页特效</span></span><span class="nav-cnt">96</span></button>
+          </div>
+        </div>
+
+        <!-- Collapsible Group 5: Audio & Publishing -->
+        <div class="acc-group" data-group="audio">
+          <button class="acc-trigger" onclick="toggleGroup(this)">
+            <span class="acc-trigger-left">
+              <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+              <span>声音资产与发布指南</span>
+            </span>
+            <span class="mono" id="grp-audio">17</span>
+          </button>
+          <div class="acc-panel">
+            <button class="nav-btn" data-tab="sfx"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>白名单拟真音效</span></span><span class="nav-cnt" id="cnt-sfx">0</span></button>
+            <button class="nav-btn" data-tab="bgm"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>免费商用配乐</span></span><span class="nav-cnt" id="cnt-bgm">0</span></button>
+            <button class="nav-btn" data-tab="fonts_github"><span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>字体与 GitHub 发布</span></span><span class="nav-cnt">DOC</span></button>
+          </div>
+        </div>
       </div>
 
-      <div>
-        <div class="nav-group-label">精选原创动效（零重复 150 项）</div>
-        <div class="nav-list">
-          <button class="nav-btn active" data-tab="overview"><span>✨ 全部总览（完整可刷）</span><span class="nav-count" id="cnt-all">0</span></button>
-          <button class="nav-btn" data-tab="pro_ai"><span>🤖 AI 教学与科普动效</span><span class="nav-count">50</span></button>
-          <button class="nav-btn" data-tab="pro_image"><span>🖼️ 图片动态化预设</span><span class="nav-count">50</span></button>
-          <button class="nav-btn" data-tab="pro_vector"><span>⚡ 原创矢量与通用动效</span><span class="nav-count">50</span></button>
-          <button class="nav-btn" data-tab="lottie"><span>🎞️ LottieFiles 免费动画</span><span class="nav-count" id="cnt-lottie">0</span></button>
-        </div>
-      </div>
-
-      <div>
-        <div class="nav-group-label">全场景高清视觉素材库</div>
-        <div class="nav-list">
-          <button class="nav-btn" data-tab="photo_philosophy"><span>🦉 哲学与思想人文库</span><span class="nav-count" id="cnt-phil">0</span></button>
-          <button class="nav-btn" data-tab="characters"><span>👤 人物形象与虚拟立绘</span><span class="nav-count" id="cnt-char">0</span></button>
-          <button class="nav-btn" data-tab="photo_landmarks"><span>🏛️ 国内与世界标志建筑</span><span class="nav-count" id="cnt-lm">0</span></button>
-          <button class="nav-btn" data-tab="photo_tech_pc"><span>💻 AI / 电脑 / 科技实拍</span><span class="nav-count" id="cnt-pc">0</span></button>
-          <button class="nav-btn" data-tab="photo_objects"><span>📦 核心物品隐喻特写</span><span class="nav-count" id="cnt-obj">0</span></button>
-          <button class="nav-btn" data-tab="photo_business_mood"><span>📈 财经商业与情绪空镜</span><span class="nav-count" id="cnt-bm">0</span></button>
-        </div>
-      </div>
-
-      <div>
-        <div class="nav-group-label">动态视频底与光效叠加</div>
-        <div class="nav-list">
-          <button class="nav-btn" data-tab="backgrounds"><span>🌃 动态实拍视频背景</span><span class="nav-count" id="cnt-bg">0</span></button>
-          <button class="nav-btn" data-tab="overlays"><span>✨ 电影漏光与粒子叠加</span><span class="nav-count" id="cnt-ov">0</span></button>
-        </div>
-      </div>
-
-      <div>
-        <div class="nav-group-label">开源 + 原创动效词典 (288)</div>
-        <div class="nav-list">
-          <button class="nav-btn" data-tab="mp_motion"><span>🎬 动态图形 (Motion)</span><span class="nav-count">72</span></button>
-          <button class="nav-btn" data-tab="mp_camera"><span>🎥 运镜与转场 (Camera)</span><span class="nav-count">48</span></button>
-          <button class="nav-btn" data-tab="mp_diagram"><span>📊 数据与图表 (Diagram)</span><span class="nav-count">24</span></button>
-          <button class="nav-btn" data-tab="mp_photo"><span>📷 摄影与光影 (Photo)</span><span class="nav-count">24</span></button>
-          <button class="nav-btn" data-tab="mp_artstyle"><span>🎨 美术风格 (ArtStyle)</span><span class="nav-count">24</span></button>
-          <button class="nav-btn" data-tab="mp_ui_web"><span>🖥️ 界面与网页特效</span><span class="nav-count">96</span></button>
-        </div>
-      </div>
-
-      <div>
-        <div class="nav-group-label">声音 · 字体 · GitHub 发布</div>
-        <div class="nav-list">
-          <button class="nav-btn" data-tab="sfx"><span>🔊 白名单拟真音效</span><span class="nav-count" id="cnt-sfx">0</span></button>
-          <button class="nav-btn" data-tab="bgm"><span>🎵 免费商用配乐</span><span class="nav-count" id="cnt-bgm">0</span></button>
-          <button class="nav-btn" data-tab="fonts_lottie"><span>🚀 字体 & GitHub 发布指南</span><span class="nav-count">GUIDE</span></button>
-        </div>
+      <!-- Account Management Entry in Sidebar Footer -->
+      <div class="aside-footer">
+        <button class="acct-trigger" id="acctNavBtn" onclick="openAccountTab()">
+          <div class="avatar-circle" id="uiAvatar">C</div>
+          <div class="acct-info">
+            <div class="acct-name" id="uiUserName">creator</div>
+            <div class="acct-sub">我的账户管理</div>
+          </div>
+          <svg class="svg-ic" style="color:var(--ink-muted);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </aside>
 
     <main>
       <div class="topbar">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input id="searchInput" type="text" placeholder="全局秒搜 785 项素材：故宫、广州塔、Lottie、虚拟人物、哲学、苏格拉底、动态图形..." />
+        <div class="search-wrap">
+          <svg class="svg-ic search-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder="全局秒搜 845 项资产：Lottie、哲学、故宫、苏格拉底、AI 对话、漏光…" />
         </div>
-        <div class="topbar-right">
-          <div id="statsPills" style="display:flex;gap:7px;flex-wrap:wrap;"></div>
-          <button class="upload-open-btn" onclick="openUploadModal()">➕ 收录新素材</button>
+        <div class="topbar-actions">
+          <span class="engine-pill" title="剪辑视频时由 Antigravity 自动检索并调用本库资产，无需手动复制粘贴">
+            <span class="engine-dot"></span>Antigravity 剪辑直连就绪
+          </span>
+          <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换暖纸 / 暗房主题">
+            <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </button>
+          <button class="btn-accent" onclick="openUploadModal()">+ 收录新素材</button>
         </div>
       </div>
       <div id="contentRoot"></div>
     </main>
-
-    <div class="basket">
-      <div style="display:flex;flex-direction:column;gap:3px;min-width:168px;">
-        <div style="font-size:13px;font-weight:800;color:var(--accent);">🎬 本条视频配方篮 (<span id="basketCount">0</span>)</div>
-        <div style="font-size:11px;color:var(--muted);">挑完复制发给 Antigravity 开剪</div>
-      </div>
-      <div class="basket-items" id="basketItems">
-        <span style="font-size:12px;color:var(--muted);">点击任意卡片的「＋ 加入配方」即可收藏组合…</span>
-      </div>
-      <div style="display:flex;gap:8px;flex-shrink:0;">
-        <button class="btn" id="clearBasketBtn" style="flex:none;padding:9px 14px;">清空</button>
-        <button class="btn primary" id="copyBasketBtn" style="flex:none;padding:9px 18px;">📋 复制配方给 Antigravity</button>
-      </div>
-    </div>
   </div>
 
-  <div class="toast" id="toast">已复制！</div>
+  <div class="toast" id="toast">已保存</div>
 
   <script src="./vendor/lottie.min.js"></script>
   <script src="./fx_ai.js"></script>
@@ -399,52 +685,60 @@
 
   <script>
     // ================================================================
-    // 1. DUAL-MODE AUTH SYSTEM (Local Python Server + GitHub Pages Fallback)
+    // 1. THEME + DUAL-MODE AUTH + ACCOUNT MANAGEMENT
     // ================================================================
+    const LS_USERS = 'mv_v5_users';
+    const LS_SESSION = 'mv_v5_session';
+    const LS_FAVS = 'mv_v5_favs';
+    const LS_USED = 'mv_v5_used_extra';
+    const LS_THEME = 'mv_v5_theme';
+    const LS_CUSTOM = 'mv_v5_custom_uploads';
+
     let authMode = 'login';
     let currentUser = null;
-    const LS_USERS = 'mv_v4_users';
-    const LS_SESSION = 'mv_v4_session';
-    const LS_CUSTOM_ITEMS = 'mv_v4_custom_uploads';
+    let sessionMode = 'static';
+    let sessionToken = '';
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem(LS_THEME, t);
+    }
+    applyTheme(localStorage.getItem(LS_THEME) || 'atelier');
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'atelier' ? 'filmroom' : 'atelier';
+      applyTheme(next);
+      showToast(next === 'atelier' ? '已切换：暖纸黑墨馆藏风格' : '已切换：暗房胶片放映风格');
+    }
 
     async function sha256Hex(text) {
       const buf = new TextEncoder().encode(text);
       const hash = await crypto.subtle.digest('SHA-256', buf);
       return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-
     async function ensureLocalDemoUser() {
       let arr = [];
       try { arr = JSON.parse(localStorage.getItem(LS_USERS) || '[]'); } catch (e) {}
       if (!arr.some(u => u.username === 'creator')) {
-        arr.push({
-          username: 'creator',
-          email: 'creator@motionvault.local',
-          pwHash: await sha256Hex('mv_salt::Vault2026!'),
-          role: 'owner'
-        });
+        arr.push({ username: 'creator', displayName: '主理人 Creator', email: 'creator@motionvault.local', pwHash: await sha256Hex('mv_salt::Vault2026!'), role: 'owner' });
         localStorage.setItem(LS_USERS, JSON.stringify(arr));
       }
       return arr;
     }
-
     function switchAuthMode(m) {
       authMode = m;
       document.getElementById('tabLoginBtn').classList.toggle('active', m === 'login');
       document.getElementById('tabRegBtn').classList.toggle('active', m === 'register');
       document.getElementById('fieldRegUser').style.display = m === 'register' ? 'flex' : 'none';
       document.getElementById('lblIdentifier').textContent = m === 'register' ? '邮箱地址' : '账号或邮箱';
-      document.getElementById('authIdentifier').placeholder = m === 'register' ? '输入你的邮箱，例如 name@gmail.com' : '输入用户名或邮箱';
-      document.getElementById('authSubmitBtn').textContent = m === 'register' ? '注 册 并 登 录' : '登 录 进 入 素 材 库';
+      document.getElementById('authSubmitBtn').textContent = m === 'register' ? '注册并进入档案馆' : '进入档案馆';
       document.getElementById('authError').textContent = '';
     }
-
     function quickFillDemo() {
       switchAuthMode('login');
       document.getElementById('authIdentifier').value = 'creator@motionvault.local';
       document.getElementById('authPassword').value = 'Vault2026!';
     }
-
     async function tryServerApi(url, method, body, token) {
       const headers = { 'Content-Type': 'application/json' };
       if (token) headers['Authorization'] = 'Bearer ' + token;
@@ -455,73 +749,67 @@
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
-      const errEl = document.getElementById('authError');
-      errEl.textContent = '';
+      const errEl = document.getElementById('authError'); errEl.textContent = '';
       const ident = document.getElementById('authIdentifier').value.trim();
       const pw = document.getElementById('authPassword').value;
       const regUser = document.getElementById('regUsername').value.trim();
-
-      if (authMode === 'register') {
-        if (regUser.length < 2 || !ident.includes('@') || pw.length < 6) {
-          errEl.textContent = '用户名至少2位，需填有效邮箱，密码至少6位';
-          return;
-        }
+      if (authMode === 'register' && (regUser.length < 2 || !ident.includes('@') || pw.length < 6)) {
+        errEl.textContent = '用户名至少2位、需有效邮箱、密码至少6位'; return;
       }
-
-      // 1) Try local backend first
       try {
-        const endpoint = authMode === 'login' ? './api/auth/login' : './api/auth/register';
-        const payload = authMode === 'login' ? { identifier: ident, password: pw } : { username: regUser, email: ident, password: pw };
-        const res = await tryServerApi(endpoint, 'POST', payload);
+        const ep = authMode === 'login' ? './api/auth/login' : './api/auth/register';
+        const pl = authMode === 'login' ? { identifier: ident, password: pw } : { username: regUser, email: ident, password: pw };
+        const res = await tryServerApi(ep, 'POST', pl);
         if (!res.data.ok) { errEl.textContent = res.data.error || '认证失败'; return; }
         localStorage.setItem(LS_SESSION, JSON.stringify({ token: res.data.token, user: res.data.user, mode: 'server' }));
-        enterApp(res.data.user);
+        enterApp(res.data.user, 'server', res.data.token);
         return;
       } catch (err) {
-        // 2) Graceful fallback for GitHub Pages static hosting
         const users = await ensureLocalDemoUser();
         const pwHash = await sha256Hex('mv_salt::' + pw);
         if (authMode === 'login') {
-          const found = users.find(u => u.username.toLowerCase() === ident.toLowerCase() || u.email.toLowerCase() === ident.toLowerCase());
-          if (!found) { errEl.textContent = '账号或邮箱不存在（可点下方一键填入或注册新账号）'; return; }
-          if (found.pwHash !== pwHash) { errEl.textContent = '密码错误'; return; }
-          const u = { username: found.username, email: found.email, role: found.role };
+          const f = users.find(u => u.username.toLowerCase() === ident.toLowerCase() || u.email.toLowerCase() === ident.toLowerCase());
+          if (!f) { errEl.textContent = '账号或邮箱不存在'; return; }
+          if (f.pwHash !== pwHash) { errEl.textContent = '密码错误'; return; }
+          const u = { username: f.username, displayName: f.displayName || f.username, email: f.email, role: f.role };
           localStorage.setItem(LS_SESSION, JSON.stringify({ token: 'static-' + Date.now(), user: u, mode: 'static' }));
-          enterApp(u);
+          enterApp(u, 'static', '');
         } else {
           if (users.some(u => u.username.toLowerCase() === regUser.toLowerCase() || u.email.toLowerCase() === ident.toLowerCase())) {
             errEl.textContent = '该用户名或邮箱已被注册'; return;
           }
-          const newU = { username: regUser, email: ident.toLowerCase(), pwHash, role: 'member' };
-          users.push(newU);
-          localStorage.setItem(LS_USERS, JSON.stringify(users));
-          const u = { username: newU.username, email: newU.email, role: newU.role };
+          const nu = { username: regUser, displayName: regUser, email: ident.toLowerCase(), pwHash, role: 'member' };
+          users.push(nu); localStorage.setItem(LS_USERS, JSON.stringify(users));
+          const u = { username: nu.username, displayName: nu.displayName, email: nu.email, role: nu.role };
           localStorage.setItem(LS_SESSION, JSON.stringify({ token: 'static-' + Date.now(), user: u, mode: 'static' }));
-          enterApp(u);
+          enterApp(u, 'static', '');
         }
       }
     }
 
-    function enterApp(user) {
-      currentUser = user;
-      document.getElementById('uiUserName').textContent = user.username;
-      document.getElementById('uiUserEmail').textContent = user.email;
+    function enterApp(user, mode, token) {
+      currentUser = user; sessionMode = mode || 'static'; sessionToken = token || '';
+      syncUserUI();
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('visible');
       initVaultApp();
     }
-
+    function syncUserUI() {
+      const name = currentUser.displayName || currentUser.username || 'creator';
+      document.getElementById('uiUserName').textContent = name;
+      document.getElementById('uiAvatar').textContent = name.charAt(0).toUpperCase();
+    }
     async function handleLogout() {
-      try {
-        const s = JSON.parse(localStorage.getItem(LS_SESSION) || '{}');
-        if (s.token && s.mode === 'server') await tryServerApi('./api/auth/logout', 'POST', {}, s.token);
-      } catch (e) {}
+      try { if (sessionMode === 'server' && sessionToken) await tryServerApi('./api/auth/logout', 'POST', {}, sessionToken); } catch (e) {}
       localStorage.removeItem(LS_SESSION);
       location.reload();
     }
-
     async function checkExistingSession() {
       await ensureLocalDemoUser();
+      if (window.VAULT_DATA?.stats) {
+        document.getElementById('authTotalNum').textContent = window.VAULT_DATA.stats.total;
+        document.getElementById('authLottieNum').textContent = window.VAULT_DATA.stats.lottieCount;
+      }
       const raw = localStorage.getItem(LS_SESSION);
       if (!raw) return;
       try {
@@ -529,160 +817,128 @@
         if (s.mode === 'server' && s.token) {
           try {
             const res = await tryServerApi('./api/auth/me', 'GET', null, s.token);
-            if (res.data.ok) { enterApp(res.data.user); return; }
-          } catch (e) {
-            if (s.user) { enterApp(s.user); return; }
-          }
-        } else if (s.user) {
-          enterApp(s.user);
+            if (res.data.ok) { enterApp(res.data.user, 'server', s.token); return; }
+          } catch (e) {}
         }
+        if (s.user) enterApp(s.user, s.mode || 'static', s.token || '');
       } catch (e) {}
     }
 
-    // ================================================================
-    // 2. MATERIAL UPLOAD MODAL (Server persistent + Static localStorage)
-    // ================================================================
-    function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
-    function closeUploadModal() { document.getElementById('uploadModal').classList.remove('open'); }
-
-    async function handleUploadSubmit(e) {
-      e.preventDefault();
-      const btn = document.getElementById('upSubmitBtn');
-      const file = document.getElementById('upFile').files[0];
-      if (!file) return;
-      btn.disabled = true; btn.textContent = '正在写入素材库…';
-      const cat = document.getElementById('upCategory').value;
-      const title = document.getElementById('upTitle').value.trim();
-      const tag = document.getElementById('upTag').value.trim() || '个人收藏';
-      const desc = document.getElementById('upDesc').value.trim() || '视频制作过程中随手收录的素材';
-
-      const dataUrl = await new Promise((res, rej) => {
-        const fr = new FileReader();
-        fr.onload = () => res(fr.result);
-        fr.onerror = rej;
-        fr.readAsDataURL(file);
-      });
-
-      try {
-        const s = JSON.parse(localStorage.getItem(LS_SESSION) || '{}');
-        const r = await tryServerApi('./api/upload', 'POST', {
-          category: cat, title, tag, desc, filename: file.name, dataBase64: dataUrl
-        }, s.token);
-        if (r.data && r.data.ok) {
-          showToast('✓ 已保存到外接盘并同步入库，正在刷新…');
-          setTimeout(() => location.reload(), 900);
-          return;
-        }
-        throw new Error('FALLBACK');
-      } catch (err) {
-        // Static GitHub Pages fallback: save into localStorage so user sees it right away!
-        const custom = JSON.parse(localStorage.getItem(LS_CUSTOM_ITEMS) || '[]');
-        custom.unshift({
-          id: 'USER-' + Date.now(), category: cat, title, tag, desc,
-          filename: file.name, relPath: dataUrl
-        });
-        localStorage.setItem(LS_CUSTOM_ITEMS, JSON.stringify(custom.slice(0, 30)));
-        showToast('✓ 已收录到当前浏览器素材库！');
-        closeUploadModal();
-        setTimeout(() => location.reload(), 600);
-      } finally {
-        btn.disabled = false; btn.textContent = '立即入库并刷新';
-      }
+    // Sidebar Accordion Toggle
+    function toggleGroup(btn) {
+      btn.closest('.acc-group').classList.toggle('open');
     }
 
     // ================================================================
-    // 3. MAIN VAULT ENGINE (785+ Assets, 100% Unique Animations, Lottie Live)
+    // 2. VAULT DATA, USED ASSETS & FAVORITES
     // ================================================================
-    let vaultInited = false;
     const D = window.VAULT_DATA;
     const PRO_FX = window.PRO_FX_CATALOG || [];
-    let currentTab = 'overview', searchQuery = '', activeSubFilter = 'ALL', overviewCategoryFilter = 'ALL', renderedCount = 0;
-    const BATCH_SIZE = 48;
-    const basket = new Map();
-    let ALL_ITEMS = [], philPhotos = [], lmPhotos = [], pcPhotos = [], objPhotos = [], bmPhotos = [];
+    let vaultInited = false;
+    let currentTab = 'overview', searchQuery = '', activeSubFilter = 'ALL', overviewFilter = 'ALL', renderedCount = 0;
+    const BATCH_SIZE = 44;
+
+    let favSet = new Set(JSON.parse(localStorage.getItem(LS_FAVS) || '[]'));
+    let usedMap = new Map(); // id -> {id, video, usedAt, note}
+    let ALL_ITEMS = [], ITEM_BY_ID = new Map(), CURATED_MASONRY = [];
 
     function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function jsEsc(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' '); }
-    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
-    function copyText(text, label) {
-      navigator.clipboard.writeText(text).then(() => showToast(label || '已复制！')).catch(() => {
-        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta); showToast(label || '已复制！');
+    function showToast(m) { const e = document.getElementById('toast'); e.textContent = m; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 2100); }
+    function copyText(t, l) {
+      navigator.clipboard.writeText(t).then(() => showToast(l || '已复制')).catch(() => {
+        const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+        document.execCommand('copy'); document.body.removeChild(a); showToast(l || '已复制');
       });
-    }
-    function toggleBasket(id, title, promptStr) {
-      if (basket.has(id)) basket.delete(id); else basket.set(id, { id, title, promptStr });
-      renderBasket();
-      document.querySelectorAll(`[data-pick-id="${CSS.escape(id)}"]`).forEach(btn => {
-        const pk = basket.has(id);
-        btn.textContent = pk ? '✓ 已在配方篮' : '＋ 加入配方';
-        btn.className = pk ? 'btn picked-btn' : 'btn primary';
-        btn.closest('.card, .audio-card')?.classList.toggle('picked', pk);
-      });
-    }
-    function renderBasket() {
-      document.getElementById('basketCount').textContent = basket.size;
-      const box = document.getElementById('basketItems');
-      if (!basket.size) { box.innerHTML = '<span style="font-size:12px;color:var(--muted);">点击任意卡片的「＋ 加入配方」即可收藏组合…</span>'; return; }
-      box.innerHTML = Array.from(basket.values()).map(i => `<span class="basket-tag">${esc(i.title)}<button onclick="toggleBasket('${jsEsc(i.id)}','','')">×</button></span>`).join('');
     }
 
-    // Viewport-only 60fps Canvas + Lazy Lottie Observer
+    function toggleFav(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (favSet.has(id)) favSet.delete(id); else favSet.add(id);
+      localStorage.setItem(LS_FAVS, JSON.stringify(Array.from(favSet)));
+      document.getElementById('cnt-fav').textContent = favSet.size;
+      showToast(favSet.has(id) ? '已加入收藏夹' : '已取消收藏');
+      if (currentTab === 'favorites') renderView();
+      else updateCardBadges(id);
+    }
+
+    async function toggleUsed(id, ev) {
+      if (ev) ev.stopPropagation();
+      const exists = usedMap.has(id);
+      if (exists) usedMap.delete(id);
+      else usedMap.set(id, { id, video: '手动标记常用素材', usedAt: new Date().toISOString().slice(0, 10), note: '剪辑高频调用素材' });
+      localStorage.setItem(LS_USED, JSON.stringify(Array.from(usedMap.values())));
+      document.getElementById('cnt-used').textContent = usedMap.size;
+      showToast(exists ? '已从「我用过的素材」移除' : '已记入「我用过的素材」');
+      try { if (sessionMode === 'server' && sessionToken) await tryServerApi('./api/used/toggle', 'POST', { id }, sessionToken); } catch (e) {}
+      if (currentTab === 'used') renderView();
+      else updateCardBadges(id);
+    }
+
+    function updateCardBadges(id) {
+      document.querySelectorAll(`[data-card-id="${CSS.escape(id)}"]`).forEach(card => {
+        card.classList.toggle('is-starred', favSet.has(id));
+        card.classList.toggle('is-used', usedMap.has(id));
+        const sb = card.querySelector('.js-star-btn'); if (sb) sb.classList.toggle('on-star', favSet.has(id));
+        const ub = card.querySelector('.js-used-btn'); if (ub) ub.classList.toggle('on-used', usedMap.has(id));
+      });
+    }
+
+    // Interleave categories organically for the Masonry Moodboard so Overview feels eclectic & rich!
+    function buildCuratedMasonry(all) {
+      const buckets = {};
+      all.forEach(e => { (buckets[e.cat] = buckets[e.cat] || []).push(e); });
+      const order = ['LottieFiles矢量动画', '哲学与思想人文', '人物形象与立绘', '国内与世界地标', 'AI教学动效', '动态图形与词典', '电脑与AI实拍', '图片动态化', '物品隐喻特写', '原创矢量动效', '财经与情绪空镜', '动态视频背景', '电影漏光叠加', '拟真音效', '商用配乐'];
+      const out = [];
+      let more = true, round = 0;
+      while (more) {
+        more = false;
+        for (const cat of order) {
+          const arr = buckets[cat];
+          if (arr && round < arr.length) { out.push(arr[round]); more = true; }
+        }
+        round++;
+      }
+      return out;
+    }
+
+    // Viewport-only 60fps Canvas & Lazy Lottie Observer
     const visibleCanvases = new Set();
     const mountedLotties = new WeakMap();
-    let mediaObserver = null;
+    let mediaObs = null;
 
     function observeMedia(container) {
-      if (!mediaObserver) {
-        mediaObserver = new IntersectionObserver(entries => {
+      if (!mediaObs) {
+        mediaObs = new IntersectionObserver(entries => {
           for (const e of entries) {
             const el = e.target;
             if (el.tagName === 'CANVAS') {
-              if (e.isIntersecting) visibleCanvases.add(el);
-              else visibleCanvases.delete(el);
+              if (e.isIntersecting) visibleCanvases.add(el); else visibleCanvases.delete(el);
             } else if (el.dataset.lottiePath) {
               if (e.isIntersecting) {
                 if (!mountedLotties.has(el) && window.lottie) {
-                  try {
-                    const anim = window.lottie.loadAnimation({
-                      container: el, renderer: 'svg', loop: true, autoplay: true, path: el.dataset.lottiePath
-                    });
-                    mountedLotties.set(el, anim);
-                  } catch (err) {}
-                } else if (mountedLotties.has(el)) {
-                  mountedLotties.get(el).play();
-                }
-              } else if (mountedLotties.has(el)) {
-                mountedLotties.get(el).pause();
-              }
+                  try { mountedLotties.set(el, window.lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: true, path: el.dataset.lottiePath })); } catch (err) {}
+                } else if (mountedLotties.has(el)) mountedLotties.get(el).play();
+              } else if (mountedLotties.has(el)) mountedLotties.get(el).pause();
             }
           }
-        }, { rootMargin: '200px' });
+        }, { rootMargin: '220px' });
       }
-      (container || document).querySelectorAll('canvas[data-mp-pack], canvas[data-profx-sub], .lottie-mount[data-lottie-path]').forEach(el => mediaObserver.observe(el));
+      (container || document).querySelectorAll('canvas[data-mp-pack], canvas[data-profx-sub], .lottie-mount[data-lottie-path]').forEach(el => mediaObs.observe(el));
     }
-
-    function resetMediaObserver() {
-      visibleCanvases.clear();
-      if (mediaObserver) mediaObserver.disconnect();
-      mediaObserver = null;
-      observeMedia(document);
-    }
+    function resetMediaObs() { visibleCanvases.clear(); if (mediaObs) mediaObs.disconnect(); mediaObs = null; }
 
     function tickCanvases(ts) {
       const sec = ts / 1000;
       for (const c of visibleCanvases) {
-        const ctx = c.getContext('2d');
-        if (!ctx) continue;
+        const ctx = c.getContext('2d'); if (!ctx) continue;
         ctx.save();
         if (c.dataset.profxSub && window.drawProFxCanvas) {
           try { window.drawProFxCanvas(ctx, c.width, c.height, sec, c.dataset.profxSub, Number(c.dataset.profxNum)); } catch (e) {}
         } else if (c.dataset.mpPack) {
           const pk = window.MotionPrompt && window.MotionPrompt.packs[c.dataset.mpPack];
           const idx = Number(c.dataset.mpIdx);
-          if (pk && pk.cells && pk.cells[idx]) {
-            try { pk.cells[idx](ctx, pk.width, pk.height, sec % (pk.cycle || 4.7)); } catch (e) {}
-          }
+          if (pk && pk.cells && pk.cells[idx]) { try { pk.cells[idx](ctx, pk.width, pk.height, sec % (pk.cycle || 4.7)); } catch (e) {} }
         }
         ctx.restore();
       }
@@ -690,236 +946,515 @@
     }
     requestAnimationFrame(tickCanvases);
 
-    function cardProFx(fx) {
-      const sl = { ai: 'AI 教学动效', image: '图片动态化', vector: '原创矢量动效' }, pk = basket.has(fx.id);
-      return `<div class="card ${pk ? 'picked' : ''}"><div class="preview-stage"><canvas width="420" height="170" data-profx-sub="${fx.sub}" data-profx-num="${fx.num}"></canvas></div><div class="card-body"><div class="card-top"><span class="badge gold">${fx.id}</span><span class="badge">${sl[fx.sub]}</span></div><div class="card-title">${esc(fx.title)}</div><div class="card-en">${esc(fx.en)}</div><div class="card-desc">${esc(fx.desc)}</div><div class="card-actions"><button class="btn" onclick="copyText('${jsEsc(fx.prompt)}','已复制指令')">复制指令</button><button class="btn ${pk ? 'picked-btn' : 'primary'}" data-pick-id="${fx.id}" onclick="toggleBasket('${jsEsc(fx.id)}','${jsEsc(fx.title)}','${jsEsc(fx.prompt)}')">${pk ? '✓ 已在配方篮' : '＋ 加入配方'}</button></div></div></div>`;
-    }
-    function cardLottie(lt) {
-      const pk = basket.has(lt.id), pr = `叠入免费 Lottie 矢量动画 [${lt.id} ${lt.title}] (${lt.filename})`;
-      return `<div class="card ${pk ? 'picked' : ''}"><div class="preview-stage lottie-box"><div class="lottie-mount" data-lottie-path="${lt.relPath}"></div></div><div class="card-body"><div class="card-top"><span class="badge gold">${esc(lt.tag)}</span><span class="badge green">Lottie JSON</span></div><div class="card-title">${esc(lt.title)}</div><div class="card-en">${esc(lt.filename)}</div><div class="card-desc">${esc(lt.desc)}</div><div class="card-actions"><button class="btn" onclick="copyText('${jsEsc(pr)}','已复制 Lottie 指令')">复制指令</button><button class="btn ${pk ? 'picked-btn' : 'primary'}" data-pick-id="${lt.id}" onclick="toggleBasket('${jsEsc(lt.id)}','${jsEsc(lt.title)}','${jsEsc(pr)}')">${pk ? '✓ 已在配方篮' : '＋ 加入配方'}</button></div></div></div>`;
-    }
-    function cardChar(c) {
-      const pk = basket.has(c.id), pr = `前景叠入人物立绘 [${c.id} ${c.title}] (${c.filename})`;
-      return `<div class="card ${pk ? 'picked' : ''}"><div class="preview-stage portrait-box"><img class="char-contain" src="${c.relPath}" loading="lazy" alt="${esc(c.title)}"/></div><div class="card-body"><div class="card-top"><span class="badge gold">${esc(c.tag)}</span><span class="badge green">免版权可商用</span></div><div class="card-title">${esc(c.title)}</div><div class="card-en">${esc(c.filename)}</div><div class="card-desc">${esc(c.desc)}</div><div class="card-actions"><button class="btn" onclick="copyText('${jsEsc(pr)}','已复制人物指令')">复制指令</button><button class="btn ${pk ? 'picked-btn' : 'primary'}" data-pick-id="${c.id}" onclick="toggleBasket('${jsEsc(c.id)}','${jsEsc(c.title)}','${jsEsc(pr)}')">${pk ? '✓ 已在配方篮' : '＋ 加入配方'}</button></div></div></div>`;
-    }
-    function cardPhoto(p) {
-      const pk = basket.has(p.id), pr = `使用高清素材 [${p.id} ${p.title}] (${p.filename})`;
-      return `<div class="card ${pk ? 'picked' : ''}"><div class="preview-stage tall"><img class="photo-cover" src="${p.relPath}" loading="lazy" alt="${esc(p.title)}"/></div><div class="card-body"><div class="card-top"><span class="badge gold">${esc(p.subZh)}</span><span class="badge">${esc(p.tag)}</span></div><div class="card-title">${esc(p.title)}</div><div class="card-en">${esc(p.filename)}</div><div class="card-desc">${esc(p.desc)}</div><div class="card-actions"><button class="btn" onclick="copyText('${jsEsc(pr)}','已复制素材指令')">复制指令</button><button class="btn ${pk ? 'picked-btn' : 'primary'}" data-pick-id="${p.id}" onclick="toggleBasket('${jsEsc(p.id)}','${jsEsc(p.title)}','${jsEsc(pr)}')">${pk ? '✓ 已在配方篮' : '＋ 加入配方'}</button></div></div></div>`;
-    }
-    function cardVideo(v, ov) {
-      const pk = basket.has(v.id), pr = ov ? `叠入电影光效层 [${v.id} ${v.title}] (${v.filename}, screen)` : `背景底层使用动态视频 [${v.id} ${v.title}] (${v.filename})`;
-      return `<div class="card ${pk ? 'picked' : ''}"><div class="preview-stage tall">${ov ? '<div class="blend-demo-bg">SCREEN</div>' : ''}<video class="${ov ? 'overlay-vid' : ''}" src="${v.relPath}" muted loop playsinline autoplay preload="metadata"></video></div><div class="card-body"><div class="card-top"><span class="badge green">${ov ? 'Screen 叠加层' : '动态视频底'}</span><span class="badge">${v.sizeMb} MB</span></div><div class="card-title">${esc(v.title)}</div><div class="card-en">${esc(v.filename)}</div><div class="card-actions"><button class="btn" onclick="copyText('${jsEsc(pr)}','已复制视频指令')">复制指令</button><button class="btn ${pk ? 'picked-btn' : 'primary'}" data-pick-id="${v.id}" onclick="toggleBasket('${jsEsc(v.id)}','${jsEsc(v.title)}','${jsEsc(pr)}')">${pk ? '✓ 已在配方篮' : '＋ 加入配方'}</button></div></div></div>`;
-    }
-    function cardMp(el) {
-      const k = `MP-${el.id}`, pk = basket.has(k), pr = `采用动效 #${el.id} ${el.nameZh} (${el.nameEn})：${el.askZh}`;
-      return `<div class="card ${pk ? 'picked' : ''}"><div class="preview-stage"><canvas width="${el.width}" height="${el.height}" data-mp-pack="${el.pack}" data-mp-idx="${el.cellIndex}"></canvas></div><div class="card-body"><div class="card-top"><span class="badge">#${el.id} · ${esc(el.groupZh)}</span><span class="badge gold">${esc(el.subCategory)}</span></div><div class="card-title">${esc(el.nameZh)}</div><div class="card-en">${esc(el.nameEn)}</div><div class="card-desc">${esc(el.meaningZh)}</div><div class="card-actions"><button class="btn" onclick="copyText('${jsEsc(pr)}','已复制 #${el.id} 提示词')">复制提示词</button><button class="btn ${pk ? 'picked-btn' : 'primary'}" data-pick-id="${k}" onclick="toggleBasket('${k}','#${el.id} ${jsEsc(el.nameZh)}','${jsEsc(pr)}')">${pk ? '✓ 已在配方篮' : '＋ 加入配方'}</button></div></div></div>`;
-    }
-    function cardAudio(s, bgm) {
-      const pk = basket.has(s.id), ti = bgm ? s.title : s.filename, pr = bgm ? `主配乐使用 [${s.title}] (${s.filename})` : `加入白名单音效 [${s.id} ${s.categoryZh}] (${s.filename})`;
-      return `<div class="audio-card ${pk ? 'picked' : ''}"><div class="card-top"><span class="badge gold">${esc(bgm ? s.bpm : s.categoryZh)}</span><span class="badge green">Mixkit 免署名</span></div><div class="card-title" style="font-size:14px;">${esc(ti)}</div>${bgm ? `<div class="card-desc">${esc(s.usage)}</div>` : ''}<audio controls preload="none" src="${s.relPath}"></audio><div class="card-actions"><button class="btn" onclick="copyText('${jsEsc(pr)}','已复制音频指令')">复制</button><button class="btn ${pk ? 'picked-btn' : 'primary'}" data-pick-id="${s.id}" onclick="toggleBasket('${jsEsc(s.id)}','${jsEsc(ti)}','${jsEsc(pr)}')">${pk ? '✓ 已在配方篮' : '＋ 加入配方'}</button></div></div>`;
-    }
-    function renderUnifiedItem(e) {
-      switch (e.kind) {
-        case 'profx': return cardProFx(e.item);
-        case 'lottie': return cardLottie(e.item);
-        case 'photo': return cardPhoto(e.item);
-        case 'char': return cardChar(e.item);
-        case 'bg': return cardVideo(e.item, false);
-        case 'ov': return cardVideo(e.item, true);
-        case 'mp': return cardMp(e.item);
-        case 'sfx': return cardAudio(e.item, false);
-        case 'bgm': return cardAudio(e.item, true);
-      }
-      return '';
+    // ================================================================
+    // 3. EDITORIAL CARD RENDERERS (Organic proportions, zero button clutter)
+    // ================================================================
+    function floatingTools(id) {
+      const st = favSet.has(id), us = usedMap.has(id);
+      return `<div class="stage-tools">
+        <button class="tool-dot js-star-btn ${st ? 'on-star' : ''}" title="收藏素材" onclick="toggleFav('${jsEsc(id)}', event)">
+          <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <button class="tool-dot js-used-btn ${us ? 'on-used' : ''}" title="标记为已用素材" onclick="toggleUsed('${jsEsc(id)}', event)">
+          <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </div>`;
     }
 
-    let activeStreamList = [], scrollSentinelObs = null;
-    function mountProgressiveStream(cid, list) {
-      activeStreamList = list; renderedCount = 0;
-      const g = document.getElementById(cid); if (!g) return;
-      g.innerHTML = ''; appendNextBatch(cid);
-      const s = document.getElementById('scrollSentinel');
-      if (scrollSentinelObs) scrollSentinelObs.disconnect();
-      if (s) {
-        scrollSentinelObs = new IntersectionObserver(es => {
-          if (es[0].isIntersecting && renderedCount < activeStreamList.length) appendNextBatch(cid);
-        }, { rootMargin: '420px' });
-        scrollSentinelObs.observe(s);
+    function renderEditorialCard(entry, isMasonry) {
+      const it = entry.item;
+      const id = entry.uid;
+      const st = favSet.has(id), us = usedMap.has(id);
+      const usedInfo = usedMap.get(id);
+      const cls = `pin-card ${st ? 'is-starred' : ''} ${us ? 'is-used' : ''}`;
+      const usedNoteHtml = (currentTab === 'used' && usedInfo)
+        ? `<div class="used-video-note">已用于：${esc(usedInfo.video)}（${esc(usedInfo.usedAt)}）</div>` : '';
+
+      if (entry.kind === 'sfx' || entry.kind === 'bgm') {
+        const isBgm = entry.kind === 'bgm';
+        return `<div class="${cls}" data-card-id="${esc(id)}" onclick="openLightbox('${jsEsc(id)}')">
+          <div class="audio-strip">
+            <div class="pin-meta"><span class="pin-cat">${isBgm ? '商用配乐' : '拟真音效'}</span><span class="mono">${esc(isBgm ? it.bpm : it.categoryZh)}</span></div>
+            <div class="pin-title">${esc(isBgm ? it.title : it.filename)}</div>
+            <audio controls preload="none" src="${it.relPath}" onclick="event.stopPropagation()"></audio>
+            ${usedNoteHtml}
+          </div>
+        </div>`;
+      }
+
+      let stageHtml = '';
+      if (entry.kind === 'profx') {
+        stageHtml = `<div class="stage ratio-wide">${floatingTools(id)}<canvas width="420" height="170" data-profx-sub="${it.sub}" data-profx-num="${it.num}"></canvas></div>`;
+      } else if (entry.kind === 'mp') {
+        stageHtml = `<div class="stage ratio-wide">${floatingTools(id)}<canvas width="${it.width}" height="${it.height}" data-mp-pack="${it.pack}" data-mp-idx="${it.cellIndex}"></canvas></div>`;
+      } else if (entry.kind === 'lottie') {
+        const tallCls = isMasonry && (it.filename.length % 2 === 0) ? 'tall-lottie' : '';
+        stageHtml = `<div class="stage ratio-lottie ${tallCls}">${floatingTools(id)}<div class="lottie-mount" data-lottie-path="${it.relPath}"></div></div>`;
+      } else if (entry.kind === 'char') {
+        stageHtml = `<div class="stage ${isMasonry ? 'ratio-square' : 'ratio-square'}">${floatingTools(id)}<img class="fit-contain" src="${it.relPath}" loading="lazy" alt="${esc(it.title)}"/></div>`;
+      } else if (entry.kind === 'photo') {
+        const rCls = isMasonry ? 'ratio-auto' : 'ratio-video';
+        stageHtml = `<div class="stage ${rCls}">${floatingTools(id)}<img class="${isMasonry ? '' : 'fit-cover'}" src="${it.relPath}" loading="lazy" alt="${esc(it.title)}"/></div>`;
+      } else if (entry.kind === 'bg' || entry.kind === 'ov') {
+        const isOv = entry.kind === 'ov';
+        stageHtml = `<div class="stage ratio-video">${floatingTools(id)}${isOv ? '<div class="blend-demo-bg">SCREEN OVERLAY</div>' : ''}<video class="${isOv ? 'overlay-vid' : ''}" src="${it.relPath}" muted loop playsinline autoplay preload="metadata"></video></div>`;
+      }
+
+      const title = it.title || it.nameZh || it.filename;
+      const subTag = it.tag || it.subCategory || it.en || it.nameEn || '';
+      const desc = it.desc || it.meaningZh || '';
+
+      return `<div class="${cls}" data-card-id="${esc(id)}" onclick="openLightbox('${jsEsc(id)}')">
+        ${stageHtml}
+        <div class="pin-caption">
+          <div class="pin-meta">
+            <span class="pin-cat">${esc(entry.cat)}</span>
+            ${us ? '<span class="pin-used-tag">已用过</span>' : `<span class="mono">${esc(subTag).slice(0, 18)}</span>`}
+          </div>
+          <div class="pin-title">${esc(title)}</div>
+          ${desc ? `<div class="pin-desc">${esc(desc).slice(0, 68)}</div>` : ''}
+          ${usedNoteHtml}
+        </div>
+      </div>`;
+    }
+
+    // ================================================================
+    // 4. LIGHTBOX FULL-SIZE INSPECTOR
+    // ================================================================
+    let lbLottie = null;
+    function openLightbox(uid) {
+      const entry = ITEM_BY_ID.get(uid);
+      if (!entry) return;
+      const it = entry.item;
+      const st = favSet.has(uid), us = usedMap.has(uid);
+      const usedInfo = usedMap.get(uid);
+
+      let media = '';
+      if (entry.kind === 'photo' || entry.kind === 'char') {
+        media = `<img src="${it.relPath}" alt="${esc(it.title)}"/>`;
+      } else if (entry.kind === 'bg' || entry.kind === 'ov') {
+        media = `<video src="${it.relPath}" controls autoplay loop muted style="max-height:56vh;"></video>`;
+      } else if (entry.kind === 'sfx' || entry.kind === 'bgm') {
+        media = `<div style="padding:48px 32px;width:100%;max-width:460px;"><audio controls autoplay src="${it.relPath}" style="width:100%;"></audio></div>`;
+      } else if (entry.kind === 'lottie') {
+        media = `<div class="lottie-mount" id="lbLottieMount"></div>`;
+      } else if (entry.kind === 'profx') {
+        media = `<canvas width="640" height="280" data-profx-sub="${it.sub}" data-profx-num="${it.num}"></canvas>`;
+      } else if (entry.kind === 'mp') {
+        media = `<canvas width="${it.width}" height="${it.height}" data-mp-pack="${it.pack}" data-mp-idx="${it.cellIndex}"></canvas>`;
+      }
+
+      const title = it.title || it.nameZh || it.filename;
+      const desc = it.desc || it.meaningZh || it.usage || 'Antigravity 剪辑引擎可按剧本情绪自动匹配并调用此资产。';
+      const pathText = it.absPath || it.relPath || it.id;
+
+      document.getElementById('lightboxContent').innerHTML = `
+        <div class="lightbox-stage" style="${entry.kind === 'lottie' || entry.kind === 'char' ? 'background:var(--stage-light);' : ''}">${media}</div>
+        <div class="lightbox-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">${esc(entry.cat)} · <span class="mono">${esc(uid)}</span></div>
+              <h2 class="serif" style="font-size:22px;">${esc(title)}</h2>
+            </div>
+            <button class="icon-btn" onclick="closeLightbox()">×</button>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.6;">${esc(desc)}</p>
+          ${usedInfo ? `<div style="font-size:12px;color:var(--pine);background:var(--pine-soft);padding:8px 12px;border-radius:8px;font-weight:600;">已调用记录：${esc(usedInfo.video)} · ${esc(usedInfo.note)}（${esc(usedInfo.usedAt)}）</div>` : ''}
+          <div style="font-size:12px;color:var(--ink-muted);" class="mono">索引路径：${esc(pathText)}</div>
+          <div class="lightbox-foot">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-outline" onclick="toggleFav('${jsEsc(uid)}');openLightbox('${jsEsc(uid)}')">${st ? '★ 已在收藏夹' : '☆ 加入收藏夹'}</button>
+              <button class="btn-outline" onclick="toggleUsed('${jsEsc(uid)}').then(()=>openLightbox('${jsEsc(uid)}'))">${us ? '✓ 已标记用过' : '○ 标记为已用'}</button>
+            </div>
+            <button class="btn-outline" onclick="copyText('${jsEsc(uid)} ${jsEsc(title)}', '已复制素材编号（可选指定）')">复制编号</button>
+          </div>
+        </div>`;
+
+      document.getElementById('lightboxModal').classList.add('open');
+      if (entry.kind === 'lottie' && window.lottie) {
+        if (lbLottie) { try { lbLottie.destroy(); } catch (e) {} }
+        lbLottie = window.lottie.loadAnimation({ container: document.getElementById('lbLottieMount'), renderer: 'svg', loop: true, autoplay: true, path: it.relPath });
+      } else {
+        observeMedia(document.getElementById('lightboxContent'));
       }
     }
-    function appendNextBatch(cid, cnt) {
-      const g = document.getElementById(cid); if (!g) return;
-      const sl = activeStreamList.slice(renderedCount, renderedCount + (cnt || BATCH_SIZE));
-      if (!sl.length) return;
-      const d = document.createElement('div'); d.innerHTML = sl.map(renderUnifiedItem).join('');
-      const f = document.createDocumentFragment(); while (d.firstChild) f.appendChild(d.firstChild);
-      g.appendChild(f); renderedCount += sl.length; observeMedia(g);
-      const st = document.getElementById('loadMoreStatus'), b1 = document.getElementById('loadMoreBtn'), b2 = document.getElementById('loadAllBtn');
-      if (st) st.textContent = renderedCount >= activeStreamList.length ? `✓ 已完整展开全部 ${activeStreamList.length} 项` : `当前已加载 ${renderedCount} / ${activeStreamList.length} 项（向下滚动自动加载更多）`;
-      if (renderedCount >= activeStreamList.length) { if (b1) b1.style.display = 'none'; if (b2) b2.style.display = 'none'; }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+      if (lbLottie) { try { lbLottie.destroy(); } catch (e) {} lbLottie = null; }
     }
+
+    // ================================================================
+    // 5. PROGRESSIVE STREAM & VIEWS (Masonry Overview + Used + Account)
+    // ================================================================
+    let streamList = [], streamMasonry = false, sentinelObs = null;
+
+    function mountStream(containerId, list, isMasonry) {
+      streamList = list; streamMasonry = isMasonry; renderedCount = 0;
+      const el = document.getElementById(containerId); if (!el) return;
+      el.innerHTML = '';
+      appendBatch(containerId);
+      const sent = document.getElementById('scrollSentinel');
+      if (sentinelObs) sentinelObs.disconnect();
+      if (sent) {
+        sentinelObs = new IntersectionObserver(es => {
+          if (es[0].isIntersecting && renderedCount < streamList.length) appendBatch(containerId);
+        }, { rootMargin: '480px' });
+        sentinelObs.observe(sent);
+      }
+    }
+    function appendBatch(containerId, count) {
+      const el = document.getElementById(containerId); if (!el) return;
+      const slice = streamList.slice(renderedCount, renderedCount + (count || BATCH_SIZE));
+      if (!slice.length) return;
+      const d = document.createElement('div');
+      d.innerHTML = slice.map(e => renderEditorialCard(e, streamMasonry)).join('');
+      const f = document.createDocumentFragment();
+      while (d.firstChild) f.appendChild(d.firstChild);
+      el.appendChild(f);
+      renderedCount += slice.length;
+      observeMedia(el);
+      const st = document.getElementById('loadMoreStatus'), b1 = document.getElementById('loadMoreBtn'), b2 = document.getElementById('loadAllBtn');
+      if (st) st.textContent = renderedCount >= streamList.length ? `已完整呈献全部 ${streamList.length} 项馆藏` : `已加载 ${renderedCount} / ${streamList.length} 项 · 向下滑动继续探索`;
+      if (renderedCount >= streamList.length) { if (b1) b1.style.display = 'none'; if (b2) b2.style.display = 'none'; }
+    }
+
+    function openAccountTab() {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('acctNavBtn').classList.add('active');
+      currentTab = 'account'; searchQuery = ''; document.getElementById('searchInput').value = '';
+      renderView(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAccountView(root) {
+      const curTheme = document.documentElement.getAttribute('data-theme') || 'atelier';
+      root.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="serif">我的账户管理</h1>
+            <p>管理你的登录凭据、密码安全、档案馆界面格调与个人素材调用记录。</p>
+          </div>
+          <button class="btn-outline" style="color:var(--accent);border-color:var(--accent);" onclick="handleLogout()">退出当前登录</button>
+        </div>
+        <div class="acct-layout">
+          <div class="panel-sheet">
+            <h2 class="serif">基本资料与身份</h2>
+            <p class="hint">当前运行模式：<b>${sessionMode === 'server' ? '本地持久化后端（外接盘 users.json）' : 'GitHub Pages 静态加密模式'}</b></p>
+            <form onsubmit="handleSaveProfile(event)">
+              <div class="field"><label>登录账号（不可更改）</label><input type="text" value="${esc(currentUser.username)}" disabled style="opacity:0.65;" /></div>
+              <div class="field"><label>显示昵称</label><input id="pfDisplay" type="text" value="${esc(currentUser.displayName || currentUser.username)}" required /></div>
+              <div class="field"><label>绑定邮箱</label><input id="pfEmail" type="email" value="${esc(currentUser.email)}" required /></div>
+              <button class="btn-ink" type="submit">保存资料</button>
+            </form>
+          </div>
+
+          <div class="panel-sheet">
+            <h2 class="serif">修改登录密码</h2>
+            <p class="hint">修改后立即生效（本地采用 PBKDF2-SHA256 加盐加密存储）。</p>
+            <form onsubmit="handleChangePassword(event)">
+              <div class="field"><label>当前原密码</label><input id="pwOld" type="password" required placeholder="输入当前密码" /></div>
+              <div class="field"><label>新密码（至少 6 位）</label><input id="pwNew" type="password" required minlength="6" placeholder="输入新密码" /></div>
+              <div class="field"><label>确认新密码</label><input id="pwNew2" type="password" required minlength="6" placeholder="再次输入新密码" /></div>
+              <button class="btn-ink" type="submit">更新密码</button>
+            </form>
+          </div>
+
+          <div class="panel-sheet">
+            <h2 class="serif">馆藏偏好与数据备份</h2>
+            <div class="kv-row"><span>总库可用资产</span><span class="mono">${ALL_ITEMS.length} 项</span></div>
+            <div class="kv-row"><span>我用过的素材</span><span class="mono">${usedMap.size} 项</span></div>
+            <div class="kv-row"><span>我的收藏夹</span><span class="mono">${favSet.size} 项</span></div>
+            <div class="kv-row"><span>当前界面格调</span><span>${curTheme === 'atelier' ? '暖纸黑墨 · 档案馆' : '暗房胶片 · 放映室'}</span></div>
+            <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+              <button class="btn-outline" onclick="toggleTheme();renderView();">切换视觉主题</button>
+              <button class="btn-outline" onclick="exportUserBackup()">导出收藏与使用记录 JSON</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    async function handleSaveProfile(e) {
+      e.preventDefault();
+      const displayName = document.getElementById('pfDisplay').value.trim();
+      const email = document.getElementById('pfEmail').value.trim().toLowerCase();
+      try {
+        if (sessionMode === 'server') {
+          const r = await tryServerApi('./api/auth/profile', 'POST', { displayName, email }, sessionToken);
+          if (!r.data.ok) { showToast(r.data.error || '保存失败'); return; }
+          currentUser = r.data.user;
+        } else {
+          const users = await ensureLocalDemoUser();
+          const u = users.find(x => x.username === currentUser.username);
+          if (u) { u.displayName = displayName; u.email = email; localStorage.setItem(LS_USERS, JSON.stringify(users)); }
+          currentUser.displayName = displayName; currentUser.email = email;
+        }
+        const s = JSON.parse(localStorage.getItem(LS_SESSION) || '{}'); s.user = currentUser;
+        localStorage.setItem(LS_SESSION, JSON.stringify(s));
+        syncUserUI(); showToast('✓ 个人资料已更新');
+      } catch (err) { showToast('保存异常，请重试'); }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const oldPassword = document.getElementById('pwOld').value;
+      const newPassword = document.getElementById('pwNew').value;
+      const p2 = document.getElementById('pwNew2').value;
+      if (newPassword !== p2) { showToast('两次输入的新密码不一致'); return; }
+      try {
+        if (sessionMode === 'server') {
+          const r = await tryServerApi('./api/auth/change-password', 'POST', { oldPassword, newPassword }, sessionToken);
+          if (!r.data.ok) { showToast(r.data.error || '原密码不正确'); return; }
+        } else {
+          const users = await ensureLocalDemoUser();
+          const u = users.find(x => x.username === currentUser.username);
+          const oldH = await sha256Hex('mv_salt::' + oldPassword);
+          if (!u || u.pwHash !== oldH) { showToast('原密码不正确'); return; }
+          u.pwHash = await sha256Hex('mv_salt::' + newPassword);
+          localStorage.setItem(LS_USERS, JSON.stringify(users));
+        }
+        e.target.reset(); showToast('✓ 密码修改成功');
+      } catch (err) { showToast('修改失败，请检查原密码'); }
+    }
+
+    function exportUserBackup() {
+      const payload = { user: currentUser, exportedAt: new Date().toISOString(), favorites: Array.from(favSet), usedAssets: Array.from(usedMap.values()) };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'motion-vault-backup.json'; a.click();
+      showToast('已导出备份文件');
+    }
+
     function matchesSearch(e, q) {
       const it = e.item;
-      return `${e.cat} ${it.id || ''} ${it.title || ''} ${it.nameZh || ''} ${it.nameEn || ''} ${it.en || ''} ${it.tag || ''} ${it.subZh || ''} ${it.subCategory || ''} ${it.desc || ''} ${it.meaningZh || ''} ${it.filename || ''} ${it.usage || ''}`.toLowerCase().includes(q.toLowerCase());
+      return `${e.cat} ${e.uid} ${it.title || ''} ${it.nameZh || ''} ${it.nameEn || ''} ${it.en || ''} ${it.tag || ''} ${it.subZh || ''} ${it.subCategory || ''} ${it.desc || ''} ${it.meaningZh || ''} ${it.filename || ''}`.toLowerCase().includes(q.toLowerCase());
     }
 
     function renderView() {
       const root = document.getElementById('contentRoot');
-      if (scrollSentinelObs) { scrollSentinelObs.disconnect(); scrollSentinelObs = null; }
-      resetMediaObserver();
+      if (sentinelObs) { sentinelObs.disconnect(); sentinelObs = null; }
+      resetMediaObs();
+
+      if (currentTab === 'account' && !searchQuery) { renderAccountView(root); return; }
 
       if (searchQuery) {
-        const hits = ALL_ITEMS.filter(e => matchesSearch(e, searchQuery));
-        root.innerHTML = `<div class="section-head"><h2>🔍 全局搜索：「${esc(searchQuery)}」</h2><p>在全库 ${ALL_ITEMS.length} 项中命中 ${hits.length} 项</p></div><div class="grid" id="streamGrid"></div><div class="load-more-wrap" id="scrollSentinel"><div id="loadMoreStatus" style="font-size:12px;color:var(--muted);"></div><div style="display:flex;gap:10px;"><button class="load-more-btn" id="loadMoreBtn" onclick="appendNextBatch('streamGrid')">⬇️ 继续加载</button><button class="load-more-btn" id="loadAllBtn" onclick="appendNextBatch('streamGrid',9999)">⚡ 全部展开</button></div></div>`;
-        if (hits.length) mountProgressiveStream('streamGrid', hits);
-        else document.getElementById('streamGrid').innerHTML = '<p style="color:var(--muted);padding:32px 0;">未找到匹配素材，换个关键词试试～</p>';
+        const hits = CURATED_MASONRY.filter(e => matchesSearch(e, searchQuery));
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">搜索「${esc(searchQuery)}」</h1><p>全库 ${ALL_ITEMS.length} 项馆藏中共命中 ${hits.length} 项</p></div></div>
+          <div class="masonry-board" id="streamContainer"></div>
+          <div class="load-more-wrap" id="scrollSentinel"><div id="loadMoreStatus" style="font-size:12.5px;color:var(--ink-muted);"></div><div style="display:flex;gap:10px;"><button class="btn-outline" id="loadMoreBtn" onclick="appendBatch('streamContainer')">加载更多</button><button class="btn-outline" id="loadAllBtn" onclick="appendBatch('streamContainer',9999)">展开全部</button></div></div>`;
+        if (hits.length) mountStream('streamContainer', hits, true);
+        else document.getElementById('streamContainer').innerHTML = '<p style="color:var(--ink-muted);padding:30px 0;">没有找到匹配的素材，换个关键词试试。</p>';
         return;
       }
 
       if (currentTab === 'overview') {
-        const cats = ['ALL', 'AI教学动效', '图片动态化', '原创矢量动效', 'LottieFiles免费动画', '哲学与思想人文', '人物形象与立绘', '国内与世界地标', '电脑与AI实拍', '物品隐喻特写', '财经与情绪空镜', '动态视频背景', '电影漏光叠加', '动效词典288', '拟真音效', '商用配乐'];
-        const list = overviewCategoryFilter === 'ALL' ? ALL_ITEMS : ALL_ITEMS.filter(x => x.cat === overviewCategoryFilter);
-        root.innerHTML = `<div class="overview-bar"><h2>✨ 全部总览 · 全库 ${ALL_ITEMS.length} 项零重复完整可刷</h2><p>150 项原创动效逐项独立编码零重复 ＋ 72 项动态图形 ＋ 31 项 LottieFiles 免费动画 ＋ 156 项哲学素材 ＋ 41 位人物 ＋ 国内与世界地标</p><div class="sub-filter-bar" style="margin-bottom:0;">${cats.map(c => { const n = c === 'ALL' ? ALL_ITEMS.length : ALL_ITEMS.filter(x => x.cat === c).length; return `<button class="chip ${overviewCategoryFilter === c ? 'active' : ''}" onclick="setOverviewCat('${jsEsc(c)}')">${c === 'ALL' ? '全部显示' : c} (${n})</button>`; }).join('')}</div></div><div class="grid" id="streamGrid"></div><div class="load-more-wrap" id="scrollSentinel"><div id="loadMoreStatus" style="font-size:12px;color:var(--muted);"></div><div style="display:flex;gap:10px;"><button class="load-more-btn" id="loadMoreBtn" onclick="appendNextBatch('streamGrid')">⬇️ 继续加载下 48 项</button><button class="load-more-btn" id="loadAllBtn" onclick="appendNextBatch('streamGrid',9999)">⚡ 一键展开全部</button></div></div>`;
-        mountProgressiveStream('streamGrid', list); return;
+        const cats = ['ALL', 'LottieFiles矢量动画', '哲学与思想人文', '人物形象与立绘', '国内与世界地标', 'AI教学动效', '图片动态化', '原创矢量动效', '动态图形与词典', '电脑与AI实拍', '物品隐喻特写', '财经与情绪空镜', '动态视频背景', '电影漏光叠加', '拟真音效', '商用配乐'];
+        const list = overviewFilter === 'ALL' ? CURATED_MASONRY : CURATED_MASONRY.filter(x => x.cat === overviewFilter);
+        root.innerHTML = `
+          <div class="page-header">
+            <div>
+              <h1 class="serif">全部馆藏 · 灵感瀑布流</h1>
+              <p>共 ${ALL_ITEMS.length} 项零重复资产，按自然比例自由排布。Antigravity 在为你剪辑每一条视频时将直接从此库智能检索调用，点击任意卡片可全屏检视。</p>
+            </div>
+          </div>
+          <div class="filter-strip">
+            ${cats.map(c => {
+              const cnt = c === 'ALL' ? CURATED_MASONRY.length : CURATED_MASONRY.filter(x => x.cat === c).length;
+              return `<button class="chip ${overviewFilter === c ? 'active' : ''}" onclick="setOverviewFilter('${jsEsc(c)}')">${c === 'ALL' ? '混排全览' : c} · ${cnt}</button>`;
+            }).join('')}
+          </div>
+          <div class="masonry-board" id="streamContainer"></div>
+          <div class="load-more-wrap" id="scrollSentinel">
+            <div id="loadMoreStatus" style="font-size:12.5px;color:var(--ink-muted);"></div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn-outline" id="loadMoreBtn" onclick="appendBatch('streamContainer')">继续加载</button>
+              <button class="btn-outline" id="loadAllBtn" onclick="appendBatch('streamContainer',9999)">一次展开全部</button>
+            </div>
+          </div>`;
+        mountStream('streamContainer', list, true);
+        return;
       }
 
-      if (currentTab === 'pro_ai' || currentTab === 'pro_image' || currentTab === 'pro_vector') {
-        const sub = currentTab.replace('pro_', ''), items = PRO_FX.filter(x => x.sub === sub);
-        const ts = { ai: ['🤖 AI 教学与科普动效 (50 · 零重复)', '50 个独立手写 Canvas 动画，逐项专属定制'], image: ['🖼️ 图片动态化预设 (50 · 零重复)', '50 种独立图片动态与镜头处理预设'], vector: ['⚡ 原创矢量与通用动效 (50 · 零重复)', '50 种独立矢量标注、模型、图表与节奏动效'] }[sub];
-        root.innerHTML = `<div class="section-head"><h2>${ts[0]}</h2><p>${ts[1]}</p></div><div class="grid">${items.map(cardProFx).join('')}</div>`;
+      if (currentTab === 'used') {
+        const list = Array.from(usedMap.keys()).map(id => ITEM_BY_ID.get(id)).filter(Boolean);
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">我用过的素材</h1><p>自动记录你在往期成片中实际调用过的配乐、动效、视频底与人物立绘，方便复用统一频道风格（共 ${list.length} 项）。</p></div></div>
+          ${list.length ? `<div class="catalog-grid">${list.map(e => renderEditorialCard(e, false)).join('')}</div>` : '<p style="color:var(--ink-muted);padding:30px 0;">暂无记录，点击任意素材右上角「✓」即可标记为已用。</p>'}`;
+        observeMedia(root); return;
+      }
+
+      if (currentTab === 'favorites') {
+        const list = Array.from(favSet).map(id => ITEM_BY_ID.get(id)).filter(Boolean);
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">我的收藏夹</h1><p>你随手点星标记的偏爱素材，剪辑时优先参考（共 ${list.length} 项）。</p></div></div>
+          ${list.length ? `<div class="masonry-board">${list.map(e => renderEditorialCard(e, true)).join('')}</div>` : '<p style="color:var(--ink-muted);padding:30px 0;">收藏夹还是空的，逛灵感墙时点卡片右上角「☆」即可收藏。</p>'}`;
         observeMedia(root); return;
       }
 
       if (currentTab === 'lottie') {
-        root.innerHTML = `<div class="section-head"><h2>🎞️ LottieFiles 免费精选矢量动画 (${D.lottie.length})</h2><p>直接收录来自 lottiefiles.com 官方免费精选 JSON（Simple License / MIT），支持网页与 Remotion 矢量无损叠加，也支持右上角「➕ 收录新素材」继续导入你的 .json！</p></div><div class="grid">${D.lottie.map(cardLottie).join('')}</div>`;
+        const list = ALL_ITEMS.filter(x => x.kind === 'lottie');
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">LottieFiles 免费矢量动画 (${list.length})</h1><p>已扩容收录 ${list.length} 项来自 LottieFiles 官方免费精选/热门库的矢量 JSON 动画，无损透明叠加、支持 Remotion 直接渲染。</p></div></div>
+          <div class="masonry-board" id="streamContainer"></div>
+          <div class="load-more-wrap" id="scrollSentinel"><div id="loadMoreStatus" style="font-size:12.5px;color:var(--ink-muted);"></div><div style="display:flex;gap:10px;"><button class="btn-outline" id="loadMoreBtn" onclick="appendBatch('streamContainer')">加载更多</button><button class="btn-outline" id="loadAllBtn" onclick="appendBatch('streamContainer',9999)">展开全部 ${list.length} 项</button></div></div>`;
+        mountStream('streamContainer', list, true); return;
+      }
+
+      if (currentTab.startsWith('pro_')) {
+        const sub = currentTab.replace('pro_', '');
+        const list = ALL_ITEMS.filter(x => x.kind === 'profx' && x.item.sub === sub);
+        const hMap = { ai: ['AI 教学与科普动效 (50)', '50 个独立编写的 AI 教学专属实时动效，零模板复用。'], image: ['图片动态化预设 (50)', '50 种让静态插画、地标和哲学名画活起来的镜头与转场预设。'], vector: ['原创矢量与通用动效 (50)', '50 种手绘标注、哲学模型、数据图表与节奏强化动效。'] }[sub];
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">${hMap[0]}</h1><p>${hMap[1]}</p></div></div><div class="catalog-grid">${list.map(e => renderEditorialCard(e, false)).join('')}</div>`;
         observeMedia(root); return;
       }
 
-      if (currentTab.startsWith('photo_')) {
-        const sub = currentTab.replace('photo_', ''), allSub = D.photos.filter(p => p.sub === sub);
-        const tags = ['ALL', ...Array.from(new Set(allSub.map(x => x.tag)))];
-        const fl = activeSubFilter === 'ALL' ? allSub : allSub.filter(x => x.tag === activeSubFilter);
-        root.innerHTML = `<div class="section-head"><h2>${allSub[0]?.subZh || sub} (${fl.length}/${allSub.length})</h2><p>点击标签筛选子类，或点击右上角「➕ 收录新素材」随时扩充</p></div><div class="sub-filter-bar">${tags.map(t => `<button class="chip ${activeSubFilter === t ? 'active' : ''}" onclick="setSubFilter('${jsEsc(t)}')">${t === 'ALL' ? '全部 (' + allSub.length + ')' : t}</button>`).join('')}</div><div class="grid">${fl.map(cardPhoto).join('')}</div>`;
-        return;
-      }
-
-      if (currentTab === 'characters') {
-        const tags = ['ALL', ...Array.from(new Set(D.characters.map(x => x.tag)))];
-        const fl = activeSubFilter === 'ALL' ? D.characters : D.characters.filter(x => x.tag === activeSubFilter);
-        root.innerHTML = `<div class="section-head"><h2>👤 人物形象与虚拟立绘库 (${fl.length}/${D.characters.length})</h2><p>新增 21 位不重样虚拟插画人物（手绘水粉男女 AI 博主、苏格拉底、Open Peeps、Notion 线稿、扁平插画、AI 机器人等）</p></div><div class="sub-filter-bar">${tags.map(t => `<button class="chip ${activeSubFilter === t ? 'active' : ''}" onclick="setSubFilter('${jsEsc(t)}')">${t === 'ALL' ? '全部 (' + D.characters.length + ')' : t}</button>`).join('')}</div><div class="grid">${fl.map(cardChar).join('')}</div>`;
-        return;
+      if (currentTab.startsWith('photo_') || currentTab === 'characters') {
+        const isChar = currentTab === 'characters';
+        const sub = currentTab.replace('photo_', '');
+        const allSub = isChar ? ALL_ITEMS.filter(x => x.kind === 'char') : ALL_ITEMS.filter(x => x.kind === 'photo' && x.item.sub === sub);
+        const tags = ['ALL', ...Array.from(new Set(allSub.map(x => x.item.tag)))];
+        const fl = activeSubFilter === 'ALL' ? allSub : allSub.filter(x => x.item.tag === activeSubFilter);
+        const heading = isChar ? `人物形象与虚拟立绘 (${fl.length}/${allSub.length})` : `${allSub[0]?.item.subZh || sub} (${fl.length}/${allSub.length})`;
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">${heading}</h1><p>支持点击标签细筛，点击任意作品全屏查看原图。</p></div></div>
+          <div class="filter-strip">${tags.map(t => `<button class="chip ${activeSubFilter === t ? 'active' : ''}" onclick="setSubFilter('${jsEsc(t)}')">${t === 'ALL' ? '全部 · ' + allSub.length : t}</button>`).join('')}</div>
+          <div class="masonry-board" id="streamContainer"></div>
+          <div class="load-more-wrap" id="scrollSentinel"><div id="loadMoreStatus" style="font-size:12.5px;color:var(--ink-muted);"></div><div style="display:flex;gap:10px;"><button class="btn-outline" id="loadMoreBtn" onclick="appendBatch('streamContainer')">加载更多</button><button class="btn-outline" id="loadAllBtn" onclick="appendBatch('streamContainer',9999)">展开全部</button></div></div>`;
+        mountStream('streamContainer', fl, true); return;
       }
 
       if (currentTab === 'backgrounds' || currentTab === 'overlays') {
-        const ov = currentTab === 'overlays', l = ov ? D.overlays : D.backgrounds;
-        root.innerHTML = `<div class="section-head"><h2>${ov ? `✨ 电影漏光与粒子叠加 (${l.length})` : `🌃 动态实拍视频背景 (${l.length})`}</h2></div><div class="grid">${l.map(v => cardVideo(v, ov)).join('')}</div>`;
+        const isOv = currentTab === 'overlays';
+        const list = ALL_ITEMS.filter(x => x.kind === (isOv ? 'ov' : 'bg'));
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">${isOv ? `电影漏光与粒子叠加 (${list.length})` : `动态实拍视频背景 (${list.length})`}</h1><p>Mixkit 免署名高清实拍视频，自动循环播放。</p></div></div>
+          <div class="catalog-grid">${list.map(e => renderEditorialCard(e, false)).join('')}</div>`;
         return;
       }
 
       if (currentTab.startsWith('mp_')) {
-        const g = currentTab.replace('mp_', ''), its = D.motionPrompt.filter(x => x.group === g);
-        const subs = ['ALL', ...Array.from(new Set(its.map(x => x.subCategory)))];
-        const fl = activeSubFilter === 'ALL' ? its : its.filter(x => x.subCategory === activeSubFilter);
-        root.innerHTML = `<div class="section-head"><h2>🎬 ${its[0]?.groupZh || g} (${fl.length}/${its.length})</h2><p>${g === 'motion' ? '已新增 24 个原创 Apple 风格 Motion3 动态图形（总计 72 项，零重复）！' : '实时 60fps Canvas 渲染'}</p></div><div class="sub-filter-bar">${subs.map(s => `<button class="chip ${activeSubFilter === s ? 'active' : ''}" onclick="setSubFilter('${jsEsc(s)}')">${s === 'ALL' ? '全部子类' : s}</button>`).join('')}</div><div class="grid">${fl.map(cardMp).join('')}</div>`;
+        const grp = currentTab.replace('mp_', '');
+        const allG = ALL_ITEMS.filter(x => x.kind === 'mp' && x.item.group === grp);
+        const subs = ['ALL', ...Array.from(new Set(allG.map(x => x.item.subCategory)))];
+        const fl = activeSubFilter === 'ALL' ? allG : allG.filter(x => x.item.subCategory === activeSubFilter);
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">${allG[0]?.item.groupZh || grp} (${fl.length}/${allG.length})</h1><p>60fps 实时 Canvas 动效词典${grp === 'motion' ? '（含新增 24 项原创 Motion3 动态图形，总计 72 项）' : ''}。</p></div></div>
+          <div class="filter-strip">${subs.map(s => `<button class="chip ${activeSubFilter === s ? 'active' : ''}" onclick="setSubFilter('${jsEsc(s)}')">${s === 'ALL' ? '全部子类' : s}</button>`).join('')}</div>
+          <div class="catalog-grid">${fl.map(e => renderEditorialCard(e, false)).join('')}</div>`;
         observeMedia(root); return;
       }
 
       if (currentTab === 'sfx' || currentTab === 'bgm') {
-        const bgm = currentTab === 'bgm', l = bgm ? D.bgm : D.sfx;
-        root.innerHTML = `<div class="section-head"><h2>${bgm ? `🎵 免费商用配乐 (${l.length})` : `🔊 白名单拟真音效 (${l.length})`}</h2></div><div class="audio-grid">${l.map(x => cardAudio(x, bgm)).join('')}</div>`;
+        const list = ALL_ITEMS.filter(x => x.kind === currentTab);
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">${currentTab === 'bgm' ? `免费商用配乐 (${list.length})` : `白名单拟真音效 (${list.length})`}</h1><p>全部来自 Mixkit 免署名商用库，Antigravity 剪辑时自动按节拍与情绪调用。</p></div></div>
+          <div class="catalog-grid">${list.map(e => renderEditorialCard(e, false)).join('')}</div>`;
         return;
       }
 
-      if (currentTab === 'fonts_lottie') {
-        root.innerHTML = `
-          <div class="section-head"><h2>🚀 免费字体 & 一键发布到 GitHub Pages</h2></div>
-          <div class="grid" style="margin-bottom:20px;">
-            <div class="card"><div class="card-body"><span class="badge green" style="align-self:flex-start;">SIL OFL 1.1</span><div style="font-size:26px;font-weight:900;margin:8px 0;">思源黑体 Bold · AI 教学与财经口播</div><div class="card-desc">assets/fonts/NotoSansSC-Bold.ttf</div></div></div>
-            <div class="card"><div class="card-body"><span class="badge green" style="align-self:flex-start;">SIL OFL 1.1</span><div style="font-size:26px;font-weight:900;font-family:Songti SC,serif;margin:8px 0;">思源宋体 Bold · 未经审视的人生不值得过</div><div class="card-desc">assets/fonts/NotoSerifSC-Bold.ttf</div></div></div>
-          </div>
-          <div class="card"><div class="card-body">
-            <div class="card-title">如何一键发布到你的 GitHub（GitHub Pages）？</div>
-            <div class="card-desc" style="margin-top:8px;line-height:1.8;">
-              本目录已做成完全自包含的静态站点（所有图片、Lottie JSON、动效脚本均使用相对路径 <code>./web_assets/</code>，并已内置 <code>.nojekyll</code>、<code>.gitignore</code> 与 GitHub Actions 自动部署工作流）：<br/>
-              1. 在 GitHub 新建一个仓库（例如 <code>motion-vault</code>）<br/>
-              2. 在终端运行：<br/>
-              <code>cd /Volumes/扩展存储/antigravity/motion-vault</code><br/>
-              <code>git remote add origin https://github.com/你的用户名/motion-vault.git</code><br/>
-              <code>git push -u origin main</code><br/>
-              3. 打开仓库 Settings → Pages → Source 选 <b>GitHub Actions</b>，等待 1 分钟即可通过公网网址访问，账号密码登录功能在 GitHub Pages 上同样生效！
+      if (currentTab === 'fonts_github') {
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">免费商用字体与 GitHub Pages 发布</h1><p>全站已采用相对路径打包，可直接推送到你的 GitHub 仓库开启免费公网访问。</p></div></div>
+          <div class="acct-layout">
+            <div class="panel-sheet"><h2 class="serif">SIL OFL 1.1 免费商用字体</h2>
+              <div style="font-size:24px;font-weight:800;margin:10px 0;">思源黑体 Bold · AI 教学与财经口播</div>
+              <div class="serif" style="font-size:24px;font-weight:700;margin:10px 0;">思源宋体 Bold · 未经审视的人生不值得过</div>
+              <p class="hint" style="margin-top:12px;">已内置于 <code>auto-edit/assets/fonts/</code>，中英文商用 100% 免费无侵权风险。</p>
             </div>
-          </div></div>`;
+            <div class="panel-sheet"><h2 class="serif">三步发布到 GitHub Pages</h2>
+              <p class="hint" style="line-height:1.8;">
+                1. 在 GitHub 新建仓库（例如 <code>motion-vault</code>）<br/>
+                2. 终端执行：<br/>
+                <code class="mono">cd /Volumes/扩展存储/antigravity/motion-vault</code><br/>
+                <code class="mono">git remote add origin https://github.com/你的用户名/motion-vault.git</code><br/>
+                <code class="mono">git push -u origin main</code><br/>
+                3. 在仓库 Settings → Pages → Source 选 <b>GitHub Actions</b>，1 分钟即可公网访问。
+              </p>
+            </div>
+          </div>`;
       }
     }
 
     function setSubFilter(s) { activeSubFilter = s; renderView(); }
-    function setOverviewCat(c) { overviewCategoryFilter = c; renderView(); }
+    function setOverviewFilter(c) { overviewFilter = c; renderView(); }
+    function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
+    function closeUploadModal() { document.getElementById('uploadModal').classList.remove('open'); }
+
+    async function handleUploadSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('upSubmitBtn');
+      const file = document.getElementById('upFile').files[0]; if (!file) return;
+      btn.disabled = true; btn.textContent = '正在写入外接盘…';
+      const cat = document.getElementById('upCategory').value;
+      const title = document.getElementById('upTitle').value.trim();
+      const tag = document.getElementById('upTag').value.trim() || '个人收录';
+      const desc = document.getElementById('upDesc').value.trim() || '创作过程中收录的素材';
+      const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
+      try {
+        const r = await tryServerApi('./api/upload', 'POST', { category: cat, title, tag, desc, filename: file.name, dataBase64: dataUrl }, sessionToken);
+        if (r.data && r.data.ok) { showToast('✓ 已同步写入外接盘，正在刷新…'); setTimeout(() => location.reload(), 800); return; }
+        throw new Error('FALLBACK');
+      } catch (err) {
+        const arr = JSON.parse(localStorage.getItem(LS_CUSTOM) || '[]');
+        arr.unshift({ id: 'USER-' + Date.now(), category: cat, title, tag, desc, filename: file.name, relPath: dataUrl });
+        localStorage.setItem(LS_CUSTOM, JSON.stringify(arr.slice(0, 30)));
+        showToast('✓ 已收录到当前浏览器库'); closeUploadModal(); setTimeout(() => location.reload(), 500);
+      } finally { btn.disabled = false; btn.textContent = '写入外接盘并同步入库'; }
+    }
 
     function initVaultApp() {
       if (vaultInited) return;
       vaultInited = true;
 
-      // Merge any static-mode browser-uploaded items
+      // Seed used assets from vault_data.js + local overrides
+      (D.usedAssets || []).forEach(u => usedMap.set(u.id, u));
+      try { JSON.parse(localStorage.getItem(LS_USED) || '[]').forEach(u => usedMap.set(u.id, u)); } catch (e) {}
+
+      // Merge any static-mode custom uploads
       try {
-        const custom = JSON.parse(localStorage.getItem(LS_CUSTOM_ITEMS) || '[]');
-        custom.forEach(it => {
+        JSON.parse(localStorage.getItem(LS_CUSTOM) || '[]').forEach(it => {
           if (it.category === 'characters') D.characters.unshift(it);
           else if (it.category === 'lottie') D.lottie.unshift(it);
           else D.photos.unshift({ ...it, sub: it.category, subZh: '个人收录' });
         });
       } catch (e) {}
 
-      philPhotos = D.photos.filter(p => p.sub === 'philosophy');
-      lmPhotos = D.photos.filter(p => p.sub === 'landmarks');
-      pcPhotos = D.photos.filter(p => p.sub === 'tech_pc');
-      objPhotos = D.photos.filter(p => p.sub === 'objects');
-      bmPhotos = D.photos.filter(p => p.sub === 'business_mood');
+      const phil = D.photos.filter(p => p.sub === 'philosophy');
+      const lm = D.photos.filter(p => p.sub === 'landmarks');
+      const pc = D.photos.filter(p => p.sub === 'tech_pc');
+      const obj = D.photos.filter(p => p.sub === 'objects');
+      const bm = D.photos.filter(p => p.sub === 'business_mood');
 
       ALL_ITEMS = [
-        ...PRO_FX.map(x => ({ kind: 'profx', cat: x.sub === 'ai' ? 'AI教学动效' : (x.sub === 'image' ? '图片动态化' : '原创矢量动效'), item: x })),
-        ...D.lottie.map(x => ({ kind: 'lottie', cat: 'LottieFiles免费动画', item: x })),
-        ...philPhotos.map(x => ({ kind: 'photo', cat: '哲学与思想人文', item: x })),
-        ...D.characters.map(x => ({ kind: 'char', cat: '人物形象与立绘', item: x })),
-        ...lmPhotos.map(x => ({ kind: 'photo', cat: '国内与世界地标', item: x })),
-        ...pcPhotos.map(x => ({ kind: 'photo', cat: '电脑与AI实拍', item: x })),
-        ...objPhotos.map(x => ({ kind: 'photo', cat: '物品隐喻特写', item: x })),
-        ...bmPhotos.map(x => ({ kind: 'photo', cat: '财经与情绪空镜', item: x })),
-        ...D.backgrounds.map(x => ({ kind: 'bg', cat: '动态视频背景', item: x })),
-        ...D.overlays.map(x => ({ kind: 'ov', cat: '电影漏光叠加', item: x })),
-        ...D.motionPrompt.map(x => ({ kind: 'mp', cat: '动效词典288', item: x })),
-        ...D.sfx.map(x => ({ kind: 'sfx', cat: '拟真音效', item: x })),
-        ...D.bgm.map(x => ({ kind: 'bgm', cat: '商用配乐', item: x })),
+        ...D.lottie.map(x => ({ uid: x.id, kind: 'lottie', cat: 'LottieFiles矢量动画', item: x })),
+        ...PRO_FX.map(x => ({ uid: x.id, kind: 'profx', cat: x.sub === 'ai' ? 'AI教学动效' : (x.sub === 'image' ? '图片动态化' : '原创矢量动效'), item: x })),
+        ...phil.map(x => ({ uid: x.id, kind: 'photo', cat: '哲学与思想人文', item: x })),
+        ...D.characters.map(x => ({ uid: x.id, kind: 'char', cat: '人物形象与立绘', item: x })),
+        ...lm.map(x => ({ uid: x.id, kind: 'photo', cat: '国内与世界地标', item: x })),
+        ...pc.map(x => ({ uid: x.id, kind: 'photo', cat: '电脑与AI实拍', item: x })),
+        ...obj.map(x => ({ uid: x.id, kind: 'photo', cat: '物品隐喻特写', item: x })),
+        ...bm.map(x => ({ uid: x.id, kind: 'photo', cat: '财经与情绪空镜', item: x })),
+        ...D.backgrounds.map(x => ({ uid: x.id, kind: 'bg', cat: '动态视频背景', item: x })),
+        ...D.overlays.map(x => ({ uid: x.id, kind: 'ov', cat: '电影漏光叠加', item: x })),
+        ...D.motionPrompt.map(x => ({ uid: 'MP-' + x.id, kind: 'mp', cat: '动态图形与词典', item: x })),
+        ...D.sfx.map(x => ({ uid: x.id, kind: 'sfx', cat: '拟真音效', item: x })),
+        ...D.bgm.map(x => ({ uid: x.id, kind: 'bgm', cat: '商用配乐', item: x })),
       ];
+      ALL_ITEMS.forEach(e => ITEM_BY_ID.set(e.uid, e));
+      CURATED_MASONRY = buildCuratedMasonry(ALL_ITEMS);
 
       document.getElementById('cnt-all').textContent = ALL_ITEMS.length;
+      document.getElementById('cnt-used').textContent = usedMap.size;
+      document.getElementById('cnt-fav').textContent = favSet.size;
       document.getElementById('cnt-lottie').textContent = D.lottie.length;
-      document.getElementById('cnt-phil').textContent = philPhotos.length;
+      document.getElementById('grp-fx').textContent = D.lottie.length + PRO_FX.length;
+      document.getElementById('cnt-phil').textContent = phil.length;
       document.getElementById('cnt-char').textContent = D.characters.length;
-      document.getElementById('cnt-lm').textContent = lmPhotos.length;
-      document.getElementById('cnt-pc').textContent = pcPhotos.length;
-      document.getElementById('cnt-obj').textContent = objPhotos.length;
-      document.getElementById('cnt-bm').textContent = bmPhotos.length;
+      document.getElementById('cnt-lm').textContent = lm.length;
+      document.getElementById('cnt-pc').textContent = pc.length;
+      document.getElementById('cnt-obj').textContent = obj.length;
+      document.getElementById('cnt-bm').textContent = bm.length;
+      document.getElementById('grp-visual').textContent = D.photos.length + D.characters.length;
       document.getElementById('cnt-bg').textContent = D.backgrounds.length;
       document.getElementById('cnt-ov').textContent = D.overlays.length;
+      document.getElementById('grp-video').textContent = D.backgrounds.length + D.overlays.length;
       document.getElementById('cnt-sfx').textContent = D.sfx.length;
       document.getElementById('cnt-bgm').textContent = D.bgm.length;
+      document.getElementById('grp-audio').textContent = D.sfx.length + D.bgm.length;
 
-      document.getElementById('statsPills').innerHTML = `
-        <span class="pill">总库 <strong>${ALL_ITEMS.length}</strong> 项</span>
-        <span class="pill">动效 <strong>${PRO_FX.length + D.motionPrompt.length + D.lottie.length}</strong></span>
-        <span class="pill">人物 <strong>${D.characters.length}</strong> · 哲学 <strong>${philPhotos.length}</strong></span>
-      `;
-
-      document.getElementById('clearBasketBtn').onclick = () => { basket.clear(); renderBasket(); renderView(); };
-      document.getElementById('copyBasketBtn').onclick = () => {
-        if (!basket.size) return showToast('先点几张卡片「＋ 加入配方」吧！');
-        const lines = ['请按以下我从 Motion Vault V4 挑选的素材与动效配方剪辑本条视频：'];
-        Array.from(basket.values()).forEach((it, idx) => lines.push(`${idx + 1}. [${it.id}] ${it.title} — ${it.promptStr}`));
-        copyText(lines.join('\n'), `已复制 ${basket.size} 项剪辑配方！`);
-      };
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+          document.getElementById('acctNavBtn').classList.remove('active');
           btn.classList.add('active');
           currentTab = btn.dataset.tab; activeSubFilter = 'ALL'; searchQuery = '';
           document.getElementById('searchInput').value = '';

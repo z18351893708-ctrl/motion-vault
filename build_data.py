@@ -306,6 +306,9 @@ def main():
             "relPath": sync_web_file(p, "bgm", max_mb=8.0), "absPath": str(p),
         })
 
+    used_path = VAULT / "data/used_assets.json"
+    used_assets = json.loads(used_path.read_text(encoding="utf-8")).get("used", []) if used_path.exists() else []
+
     pro_fx_count = 150
     phil_count = sum(1 for p in photos if p["sub"] == "philosophy")
     total = len(mp_items) + pro_fx_count + len(lottie_list) + len(characters) + len(photos) + len(backgrounds) + len(overlays) + len(sfx_list) + len(bgm_list)
@@ -324,7 +327,9 @@ def main():
             "overlayCount": len(overlays),
             "sfxCount": len(sfx_list),
             "bgmCount": len(bgm_list),
+            "usedCount": len(used_assets),
         },
+        "usedAssets": used_assets,
         "characters": characters,
         "photos": photos,
         "lottie": lottie_list,

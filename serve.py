@@ -29,6 +29,7 @@ VAULT = ROOT / "motion-vault"
 ASSETS = ROOT / "auto-edit/assets"
 USERS_FILE = VAULT / "data/users.json"
 MANIFEST_FILE = VAULT / "data/v3_manifest.json"
+USED_FILE = VAULT / "data/used_assets.json"
 SESSIONS = {}  # token -> {username, email, role, exp}
 
 
@@ -153,6 +154,65 @@ class VaultHandler(SimpleHTTPRequestHandler):
             if auth.startswith("Bearer "):
                 SESSIONS.pop(auth[7:].strip(), None)
             return self._send_json(200, {"ok": True})
+
+        if self.path == "/motion-vault/api/auth/change-password":
+            sess = self._get_session()
+            if not sess:
+                return self._send_json(401, {"ok": False, "error": "请先登录"})
+            body = self._read_json()
+            old_pw = body.get("oldPassword") or ""
+            new_pw = body.get("newPassword") or ""
+            if len(new_pw) < 6:
+                return self._send_json(400, {"ok": False, "error": "新密码至少需要 6 位"})
+            users_data = load_users()
+            u = find_user(users_data, sess["username"])
+            if not u:
+                return self._send_json(404, {"ok": False, "error": "用户不存在"})
+            _, h = hash_pw(old_pw, u["salt"])
+            if not hmac.compare_digest(h, u["pwHash"]):
+                return self._send_json(400, {"ok": False, "error": "原密码不正确"})
+            salt, nh = hash_pw(new_pw)
+            u["salt"], u["pwHash"] = salt, nh
+            save_users(users_data)
+            return self._send_json(200, {"ok": True})
+
+        if self.path == "/motion-vault/api/auth/profile":
+            sess = self._get_session()
+            if not sess:
+                return self._send_json(401, {"ok": False, "error": "请先登录"})
+            body = self._read_json()
+            new_email = (body.get("email") or "").strip().lower()
+            new_display = (body.get("displayName") or "").strip()[:28]
+            users_data = load_users()
+            u = find_user(users_data, sess["username"])
+            if not u:
+                return self._send_json(404, {"ok": False, "error": "用户不存在"})
+            if new_email and "@" in new_email:
+                u["email"] = new_email
+                sess["email"] = new_email
+            if new_display:
+                u["displayName"] = new_display
+                sess["displayName"] = new_display
+            save_users(users_data)
+            return self._send_json(200, {"ok": True, "user": {"username": u["username"], "email": u["email"], "displayName": u.get("displayName", u["username"]), "role": u.get("role", "member")}})
+
+        if self.path == "/motion-vault/api/used/toggle":
+            if not self._get_session():
+                return self._send_json(401, {"ok": False, "error": "请先登录"})
+            body = self._read_json()
+            aid = (body.get("id") or "").strip()
+            video = (body.get("video") or "手动标记常用").strip()[:60]
+            note = (body.get("note") or "剪辑项目已调用").strip()[:80]
+            used_data = json.loads(USED_FILE.read_text(encoding="utf-8")) if USED_FILE.exists() else {"used": []}
+            arr = used_data.get("used", [])
+            exists = any(x.get("id") == aid for x in arr)
+            if exists:
+                arr = [x for x in arr if x.get("id") != aid]
+            else:
+                arr.insert(0, {"id": aid, "video": video, "usedAt": time.strftime("%Y-%m-%d"), "note": note})
+            used_data["used"] = arr
+            USED_FILE.write_text(json.dumps(used_data, ensure_ascii=False, indent=2), encoding="utf-8")
+            return self._send_json(200, {"ok": True, "used": not exists, "list": arr})
 
         if self.path == "/motion-vault/api/upload":
             if not self._get_session():
