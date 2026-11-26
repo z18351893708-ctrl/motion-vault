@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+data/users.json
+data/_*.jpg
+fetch_*.py
+topup_*.py
+*.tmp

@@ -1,0 +1,1486 @@
+{
+  "philosophy": {
+    "phil_08_zeno_bust.jpg": {
+      "title": "芝诺斯多葛学派创始人像",
+      "tag": "斯多葛学派",
+      "desc": "斯多葛学派源头，理性控制情绪"
+    },
+    "phil_03_aristotle_bust.jpg": {
+      "title": "亚里士多德大理石像",
+      "tag": "哲学家雕像",
+      "desc": "形式逻辑与第一性原理奠基人"
+    },
+    "phil_05_seneca_bust.jpg": {
+      "title": "塞涅卡与苏格拉底双面像",
+      "tag": "斯多葛学派",
+      "desc": "斯多葛哲学时间观与逆境智慧"
+    },
+    "phil_01_socrates_bust.jpg": {
+      "title": "苏格拉底大理石雕像",
+      "tag": "哲学家雕像",
+      "desc": "卢浮宫馆藏古希腊哲学之父雕像，反问法与第一性原理"
+    },
+    "phil_04_marcus_aurelius.jpg": {
+      "title": "马可·奥勒留雕像",
+      "tag": "斯多葛学派",
+      "desc": "《沉思录》作者，罗马哲学家皇帝，情绪稳定与内在秩序"
+    },
+    "phil_06_epicurus_bust.jpg": {
+      "title": "伊壁鸠鲁大理石像",
+      "tag": "古希腊哲学",
+      "desc": "探讨真正幸福、克制欲望与内心宁静"
+    },
+    "phil_02_plato_bust.jpg": {
+      "title": "柏拉图古典胸像",
+      "tag": "哲学家雕像",
+      "desc": "理想国与洞穴寓言，适合探讨本质与表象"
+    },
+    "phil_07_cicero_bust.jpg": {
+      "title": "西塞罗古典雕像",
+      "tag": "古罗马哲学",
+      "desc": "雄辩术、公民理性与古典人文精神"
+    },
+    "phil_09_heraclitus.jpg": {
+      "title": "赫拉克利特经典画像",
+      "tag": "古希腊哲学",
+      "desc": "「人不能两次踏进同一条河流」，变化与流动哲学"
+    },
+    "phil_10_diogenes.jpg": {
+      "title": "第欧根尼古典油画",
+      "tag": "犬儒学派",
+      "desc": "极简主义鼻祖，破除物质执念与社会规训"
+    },
+    "cma_phil_001.jpg": {
+      "title": "古典哲学家艺术 · A Philosopher",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Pierre Puget）"
+    },
+    "cma_phil_002.jpg": {
+      "title": "古典哲学家艺术 · Head of a Philosopher",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Vincenzo Gemito）"
+    },
+    "cma_phil_010.jpg": {
+      "title": "古典哲学家艺术 · A Bearded Man Wearing a Hat",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Rembrandt van Rijn）"
+    },
+    "cma_phil_006.jpg": {
+      "title": "古典哲学家艺术 · The Alchymist, in Search of the Philosopher's St",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（William Pether）"
+    },
+    "cma_phil_004.jpg": {
+      "title": "古典哲学家艺术 · Frog-Shaped Guttus (Oil Flask)",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像"
+    },
+    "cma_phil_003.jpg": {
+      "title": "古典哲学家艺术 · A Philosopher",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Walter Gay）"
+    },
+    "cma_phil_009.jpg": {
+      "title": "古典哲学家艺术 · Scherzi di Fantasia:  The Philosopher",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Giovanni Battista Tiepolo）"
+    },
+    "cma_phil_012.jpg": {
+      "title": "古典哲学家艺术 · Roman Ruins, Villa Pamfili",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Hubert Robert）"
+    },
+    "cma_phil_005.jpg": {
+      "title": "古典哲学家艺术 · The Philosopher",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Alphonse Legros）"
+    },
+    "cma_phil_013.jpg": {
+      "title": "东方贤者与高士 · The Five Sages Terrace, from Twelve Views of Tig",
+      "tag": "东方哲学艺术",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方高士、隐士与思想意境（Shen Zhou）"
+    },
+    "cma_phil_014.jpg": {
+      "title": "东方贤者与高士 · Sacrificial Fire, from the \"Tula Ram\" Bhagavata ",
+      "tag": "东方哲学艺术",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方高士、隐士与思想意境"
+    },
+    "cma_phil_008.jpg": {
+      "title": "古典哲学家艺术 · Various Caprices:  The Philosopher Holding a Boo",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Giovanni Battista Tiepolo）"
+    },
+    "cma_phil_016.jpg": {
+      "title": "东方贤者与高士 · Seven Sages of the Bamboo Grove; Four Elders of ",
+      "tag": "东方哲学艺术",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方高士、隐士与思想意境（Kano Tan’yū）"
+    },
+    "cma_phil_011.jpg": {
+      "title": "古典哲学家艺术 · The Philosopher",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：哲学家沉思与经典肖像（Édouard Manet）"
+    },
+    "cma_phil_017.jpg": {
+      "title": "东方贤者与高士 · Four Elders of Mt. Shang",
+      "tag": "东方哲学艺术",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方高士、隐士与思想意境（Kano Tan’yū）"
+    },
+    "cma_phil_015.jpg": {
+      "title": "东方贤者与高士 · Seven Sages of the Bamboo Grove",
+      "tag": "东方哲学艺术",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方高士、隐士与思想意境（Kano Tan’yū）"
+    },
+    "cma_phil_018.jpg": {
+      "title": "古希腊罗马大理石像 · Portrait Bust of a Man",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典大理石雕塑与理性精神"
+    },
+    "cma_phil_019.jpg": {
+      "title": "古希腊罗马大理石像 · Portrait Bust of a Girl",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典大理石雕塑与理性精神"
+    },
+    "cma_phil_020.jpg": {
+      "title": "古希腊罗马大理石像 · Portrait Bust of the Empress Claudia Octavia",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典大理石雕塑与理性精神"
+    },
+    "cma_phil_021.jpg": {
+      "title": "古希腊罗马大理石像 · Portrait Head of a Man",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典大理石雕塑与理性精神"
+    },
+    "cma_phil_029.jpg": {
+      "title": "水墨山水意境名画 · Mountains of the Immortals",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：宋元明清山水留白与天人合一（Chen Ruyan）"
+    },
+    "cma_phil_031.jpg": {
+      "title": "水墨山水意境名画 · Mountain Market, Clear with Rising Mist",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：宋元明清山水留白与天人合一"
+    },
+    "cma_phil_023.jpg": {
+      "title": "古希腊罗马大理石像 · Head of a Bearded Man",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典大理石雕塑与理性精神"
+    },
+    "cma_phil_024.jpg": {
+      "title": "古希腊罗马大理石像 · Woman with a Tambourine, in Neoclassical Costume",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典大理石雕塑与理性精神"
+    },
+    "cma_phil_022.jpg": {
+      "title": "古希腊罗马大理石像 · Portrait of a Young Girl",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典大理石雕塑与理性精神"
+    },
+    "cma_phil_025.jpg": {
+      "title": "沉思与顿悟名作 · Meditation",
+      "tag": "存在与沉思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静思、内观与认知觉醒（Nicolas-François Chifflart）"
+    },
+    "cma_phil_028.jpg": {
+      "title": "水墨山水意境名画 · Landscape after Guo Zhongshu",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：宋元明清山水留白与天人合一（Bada Shanren）"
+    },
+    "ov_phil_001.jpg": {
+      "title": "古老图书馆典籍实拍 #1 (The Thames Tunnel: a tunnel book)",
+      "tag": "知识殿堂",
+      "desc": "高清免版权摄影：经典图书馆与万卷典籍，适合读书/认知/知识库视频 [BY-SA]"
+    },
+    "cma_phil_030.jpg": {
+      "title": "水墨山水意境名画 · The Mountain of Five Cataracts",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：宋元明清山水留白与天人合一（Chen Hongshou）"
+    },
+    "cma_phil_033.jpg": {
+      "title": "水墨山水意境名画 · Streams and Mountains",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：宋元明清山水留白与天人合一（Xu Ben）"
+    },
+    "ov_phil_003.jpg": {
+      "title": "古老图书馆典籍实拍 #3 (Books in Black and White.)",
+      "tag": "知识殿堂",
+      "desc": "高清免版权摄影：经典图书馆与万卷典籍，适合读书/认知/知识库视频 [BY]"
+    },
+    "cma_phil_034.jpg": {
+      "title": "水墨山水意境名画 · Tall Bamboo and Distant Mountains, after Wang Me",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：宋元明清山水留白与天人合一（Wang Hui）"
+    },
+    "ov_phil_008.jpg": {
+      "title": "古典大理石雕塑实拍 #1 (the dying gaul)",
+      "tag": "古典哲学雕像",
+      "desc": "高清免版权摄影：古希腊罗马雕像光影，适合哲学思辨与第一性原理 [BY]"
+    },
+    "ov_phil_002.jpg": {
+      "title": "古老图书馆典籍实拍 #2 (Books)",
+      "tag": "知识殿堂",
+      "desc": "高清免版权摄影：经典图书馆与万卷典籍，适合读书/认知/知识库视频 [BY]"
+    },
+    "ov_phil_005.jpg": {
+      "title": "古老图书馆典籍实拍 #5 (The Code Breakers Library of Nat)",
+      "tag": "知识殿堂",
+      "desc": "高清免版权摄影：经典图书馆与万卷典籍，适合读书/认知/知识库视频 [BY-SA]"
+    },
+    "ov_phil_009.jpg": {
+      "title": "古典大理石雕塑实拍 #2 (Figures of Justice)",
+      "tag": "古典哲学雕像",
+      "desc": "高清免版权摄影：古希腊罗马雕像光影，适合哲学思辨与第一性原理 [BY]"
+    },
+    "ov_phil_006.jpg": {
+      "title": "古老图书馆典籍实拍 #6 (The Code Breakers Library of Nat)",
+      "tag": "知识殿堂",
+      "desc": "高清免版权摄影：经典图书馆与万卷典籍，适合读书/认知/知识库视频 [BY-SA]"
+    },
+    "ov_phil_007.jpg": {
+      "title": "古老图书馆典籍实拍 #7 (Florence)",
+      "tag": "知识殿堂",
+      "desc": "高清免版权摄影：经典图书馆与万卷典籍，适合读书/认知/知识库视频 [BY-SA]"
+    },
+    "ov_phil_011.jpg": {
+      "title": "古典大理石雕塑实拍 #4 (Centaur and Lapith, Parthenon Ma)",
+      "tag": "古典哲学雕像",
+      "desc": "高清免版权摄影：古希腊罗马雕像光影，适合哲学思辨与第一性原理 [BY]"
+    },
+    "ov_phil_013.jpg": {
+      "title": "古典大理石雕塑实拍 #6 (Vatican Museum - Offering - Shoe)",
+      "tag": "古典哲学雕像",
+      "desc": "高清免版权摄影：古希腊罗马雕像光影，适合哲学思辨与第一性原理 [BY]"
+    },
+    "ov_phil_015.jpg": {
+      "title": "浩瀚银河星空实拍 #1 (Sky Trail)",
+      "tag": "宇宙尺度",
+      "desc": "高清免版权摄影：头顶星空与宇宙尺度，拉开视频哲学格局 [BY]"
+    },
+    "ov_phil_016.jpg": {
+      "title": "浩瀚银河星空实拍 #2 (Dark-sky Milky Way)",
+      "tag": "宇宙尺度",
+      "desc": "高清免版权摄影：头顶星空与宇宙尺度，拉开视频哲学格局 [BY]"
+    },
+    "ov_phil_020.jpg": {
+      "title": "浩瀚银河星空实拍 #6 (Milky Way.)",
+      "tag": "宇宙尺度",
+      "desc": "高清免版权摄影：头顶星空与宇宙尺度，拉开视频哲学格局 [CC0]"
+    },
+    "ov_phil_019.jpg": {
+      "title": "浩瀚银河星空实拍 #5 (stars)",
+      "tag": "宇宙尺度",
+      "desc": "高清免版权摄影：头顶星空与宇宙尺度，拉开视频哲学格局 [BY]"
+    },
+    "ov_phil_010.jpg": {
+      "title": "古典大理石雕塑实拍 #3 (National Archaeological Museum o)",
+      "tag": "古典哲学雕像",
+      "desc": "高清免版权摄影：古希腊罗马雕像光影，适合哲学思辨与第一性原理 [BY]"
+    },
+    "ov_phil_012.jpg": {
+      "title": "古典大理石雕塑实拍 #5 ('Contemplation of Justice')",
+      "tag": "古典哲学雕像",
+      "desc": "高清免版权摄影：古希腊罗马雕像光影，适合哲学思辨与第一性原理 [BY]"
+    },
+    "ov_phil_021.jpg": {
+      "title": "云海山巅高维视角 #1 (Islands in the sea of clouds, Hu)",
+      "tag": "高维视角",
+      "desc": "高清免版权摄影：站在云海之上俯瞰全局，适合升维思考与励志转折 [BY]"
+    },
+    "ov_phil_022.jpg": {
+      "title": "云海山巅高维视角 #2 (Sunrise, Mount Huang, China)",
+      "tag": "高维视角",
+      "desc": "高清免版权摄影：站在云海之上俯瞰全局，适合升维思考与励志转折 [BY]"
+    },
+    "ov_phil_014.jpg": {
+      "title": "古典大理石雕塑实拍 #7 (Dying Gaul (Gallic Trumpeter))",
+      "tag": "古典哲学雕像",
+      "desc": "高清免版权摄影：古希腊罗马雕像光影，适合哲学思辨与第一性原理 [BY]"
+    },
+    "ov_phil_018.jpg": {
+      "title": "浩瀚银河星空实拍 #4 (Black and white Milky Way)",
+      "tag": "宇宙尺度",
+      "desc": "高清免版权摄影：头顶星空与宇宙尺度，拉开视频哲学格局 [BY-SA]"
+    },
+    "ov_phil_017.jpg": {
+      "title": "浩瀚银河星空实拍 #3 (那天的银河)",
+      "tag": "宇宙尺度",
+      "desc": "高清免版权摄影：头顶星空与宇宙尺度，拉开视频哲学格局 [BY-SA]"
+    },
+    "ov_phil_026.jpg": {
+      "title": "云海山巅高维视角 #6 (View from Glacier Point, Yosemit)",
+      "tag": "高维视角",
+      "desc": "高清免版权摄影：站在云海之上俯瞰全局，适合升维思考与励志转折 [BY]"
+    },
+    "ov_phil_024.jpg": {
+      "title": "云海山巅高维视角 #4 (The Remarkables)",
+      "tag": "高维视角",
+      "desc": "高清免版权摄影：站在云海之上俯瞰全局，适合升维思考与励志转折 [BY-SA]"
+    },
+    "ov_phil_025.jpg": {
+      "title": "云海山巅高维视角 #5 (Off to Explore)",
+      "tag": "高维视角",
+      "desc": "高清免版权摄影：站在云海之上俯瞰全局，适合升维思考与励志转折 [BY-SA]"
+    },
+    "ov_phil_023.jpg": {
+      "title": "云海山巅高维视角 #3 (Waiting For Us!)",
+      "tag": "高维视角",
+      "desc": "高清免版权摄影：站在云海之上俯瞰全局，适合升维思考与励志转折 [BY-SA]"
+    },
+    "ov_phil_029.jpg": {
+      "title": "东方禅意庭院实拍 #3 (Japan - Kyoto)",
+      "tag": "东方禅意",
+      "desc": "高清免版权摄影：极简禅意与减法思维，适合静心与聚焦话题 [BY]"
+    },
+    "ov_phil_027.jpg": {
+      "title": "东方禅意庭院实拍 #1 (Kyoto - Zen Garden)",
+      "tag": "东方禅意",
+      "desc": "高清免版权摄影：极简禅意与减法思维，适合静心与聚焦话题 [BY-SA]"
+    },
+    "ov_phil_028.jpg": {
+      "title": "东方禅意庭院实拍 #2 (A monk asked the Master 'What is)",
+      "tag": "东方禅意",
+      "desc": "高清免版权摄影：极简禅意与减法思维，适合静心与聚焦话题 [BY-SA]"
+    },
+    "ov_phil_033.jpg": {
+      "title": "地平线独行之路 #1 (driving the oklahoma panhandle)",
+      "tag": "长期主义",
+      "desc": "高清免版权摄影：通向远方的道路，象征独立思考与长期主义 [BY]"
+    },
+    "ov_phil_030.jpg": {
+      "title": "东方禅意庭院实拍 #4 (The zen garden at Ginkakuji, Kyo)",
+      "tag": "东方禅意",
+      "desc": "高清免版权摄影：极简禅意与减法思维，适合静心与聚焦话题 [BY]"
+    },
+    "ov_phil_031.jpg": {
+      "title": "东方禅意庭院实拍 #5 (Nanzen-ji 'Leaping Tiger' Garden)",
+      "tag": "东方禅意",
+      "desc": "高清免版权摄影：极简禅意与减法思维，适合静心与聚焦话题 [BY-ND]"
+    },
+    "ov_phil_039.jpg": {
+      "title": "暗夜微光烛火实拍 #1 (0245)",
+      "tag": "微光与希望",
+      "desc": "高清免版权摄影：黑暗中的微光，适合深度反思与破局时刻 [BY]"
+    },
+    "ov_phil_035.jpg": {
+      "title": "地平线独行之路 #3 (Horizon)",
+      "tag": "长期主义",
+      "desc": "高清免版权摄影：通向远方的道路，象征独立思考与长期主义 [BY]"
+    },
+    "ov_phil_032.jpg": {
+      "title": "东方禅意庭院实拍 #6 (and you thought I had a lot of m)",
+      "tag": "东方禅意",
+      "desc": "高清免版权摄影：极简禅意与减法思维，适合静心与聚焦话题 [BY-SA]"
+    },
+    "ov_phil_034.jpg": {
+      "title": "地平线独行之路 #2 (Driving Into The Storm)",
+      "tag": "长期主义",
+      "desc": "高清免版权摄影：通向远方的道路，象征独立思考与长期主义 [BY]"
+    },
+    "ov_phil_043.jpg": {
+      "title": "暗夜微光烛火实拍 #5 (Soon I will rest)",
+      "tag": "微光与希望",
+      "desc": "高清免版权摄影：黑暗中的微光，适合深度反思与破局时刻 [BY]"
+    },
+    "ov_phil_036.jpg": {
+      "title": "地平线独行之路 #4 (Where the Road Goes)",
+      "tag": "长期主义",
+      "desc": "高清免版权摄影：通向远方的道路，象征独立思考与长期主义 [BY]"
+    },
+    "ov_phil_038.jpg": {
+      "title": "地平线独行之路 #6 (En medio de la nada. / In the mi)",
+      "tag": "长期主义",
+      "desc": "高清免版权摄影：通向远方的道路，象征独立思考与长期主义 [BY]"
+    },
+    "ov_phil_040.jpg": {
+      "title": "暗夜微光烛火实拍 #2 (Light & Shadow)",
+      "tag": "微光与希望",
+      "desc": "高清免版权摄影：黑暗中的微光，适合深度反思与破局时刻 [BY]"
+    },
+    "ov_phil_037.jpg": {
+      "title": "地平线独行之路 #5 (IMG_8692061611)",
+      "tag": "长期主义",
+      "desc": "高清免版权摄影：通向远方的道路，象征独立思考与长期主义 [BY]"
+    },
+    "ov_phil_042.jpg": {
+      "title": "暗夜微光烛火实拍 #4 ('The Dark Side Of The Moon')",
+      "tag": "微光与希望",
+      "desc": "高清免版权摄影：黑暗中的微光，适合深度反思与破局时刻 [BY]"
+    },
+    "ov_phil_041.jpg": {
+      "title": "暗夜微光烛火实拍 #3 (Light in Shadow)",
+      "tag": "微光与希望",
+      "desc": "高清免版权摄影：黑暗中的微光，适合深度反思与破局时刻 [BY]"
+    },
+    "ov_phil_044.jpg": {
+      "title": "迷雾森林丁达尔光束 #1 (Bamboo)",
+      "tag": "拨云见日",
+      "desc": "高清免版权摄影：晨光穿透迷雾，象征顿悟与豁然开朗 [BY-SA]"
+    },
+    "ov_phil_045.jpg": {
+      "title": "迷雾森林丁达尔光束 #2 (forest)",
+      "tag": "拨云见日",
+      "desc": "高清免版权摄影：晨光穿透迷雾，象征顿悟与豁然开朗 [BY]"
+    },
+    "ov_phil_046.jpg": {
+      "title": "迷雾森林丁达尔光束 #3 (Forest in Burgundy)",
+      "tag": "拨云见日",
+      "desc": "高清免版权摄影：晨光穿透迷雾，象征顿悟与豁然开朗 [BY]"
+    },
+    "ov_phil_047.jpg": {
+      "title": "迷雾森林丁达尔光束 #4 (Herbst)",
+      "tag": "拨云见日",
+      "desc": "高清免版权摄影：晨光穿透迷雾，象征顿悟与豁然开朗 [BY]"
+    },
+    "ov_phil_048.jpg": {
+      "title": "迷雾森林丁达尔光束 #5 (A Forest)",
+      "tag": "拨云见日",
+      "desc": "高清免版权摄影：晨光穿透迷雾，象征顿悟与豁然开朗 [BY]"
+    },
+    "ov_phil_049.jpg": {
+      "title": "迷雾森林丁达尔光束 #6 (Sun through Trees)",
+      "tag": "拨云见日",
+      "desc": "高清免版权摄影：晨光穿透迷雾，象征顿悟与豁然开朗 [BY]"
+    },
+    "cma2_phil_003.jpg": {
+      "title": "古典神话与哲学寓言 · Terpsichore Lyran (Muse of Lyric Poetry)",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻（Antonio Canova）"
+    },
+    "cma2_phil_007.jpg": {
+      "title": "古典神话与哲学寓言 · Mirror with Four T's",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻"
+    },
+    "cma2_phil_010.jpg": {
+      "title": "古典神话与哲学寓言 · Octafoil Mirror with Lunar Palace",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻"
+    },
+    "cma2_phil_012.jpg": {
+      "title": "古典圣殿与建筑绘画 · Hoyshaleshvara Temple Sculpture, Halebidu (Hal",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝（Richard Banner Oakeley）"
+    },
+    "cma2_phil_013.jpg": {
+      "title": "古典圣殿与建筑绘画 · Kirwuttee, A Temple, India",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝（William Henry Pigou）"
+    },
+    "cma2_phil_011.jpg": {
+      "title": "古典圣殿与建筑绘画 · The Presentation in the Temple",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝（François Boucher）"
+    },
+    "cma2_phil_008.jpg": {
+      "title": "古典神话与哲学寓言 · Andromeda",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻（Antonio Tarsia）"
+    },
+    "cma2_phil_004.jpg": {
+      "title": "古典神话与哲学寓言 · Ballgame Palma",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻"
+    },
+    "cma2_phil_001.jpg": {
+      "title": "古典神话与哲学寓言 · Charger Depicting the Three Graces",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻（Maestro Giorgio Andreoli）"
+    },
+    "cma2_phil_005.jpg": {
+      "title": "古典神话与哲学寓言 · Charger Depicting a Boar Hunt",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻（Fontana Family）"
+    },
+    "cma2_phil_006.jpg": {
+      "title": "古典神话与哲学寓言 · Charger Depicting a Chariot Race",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻（Fontana Family）"
+    },
+    "cma2_phil_009.jpg": {
+      "title": "古典神话与哲学寓言 · Lidded Bowl with Iguana",
+      "tag": "哲学寓言名画",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典神话寓言与人性隐喻"
+    },
+    "cma2_phil_014.jpg": {
+      "title": "古典圣殿与建筑绘画 · Landscape with a Distant Temple",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝"
+    },
+    "cma2_phil_015.jpg": {
+      "title": "古典圣殿与建筑绘画 · Rumal with Vishnu temple and subsidiary shrine",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝"
+    },
+    "cma2_phil_016.jpg": {
+      "title": "古典圣殿与建筑绘画 · The Temple of Vesta and the Falls at Tivoli",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝（William Callow）"
+    },
+    "cma2_phil_017.jpg": {
+      "title": "古典圣殿与建筑绘画 · Stone sculptures in a Shiva temple",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝"
+    },
+    "cma2_phil_020.jpg": {
+      "title": "古典圣殿与建筑绘画 · Study for \"The Presentation of Christ in the T",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝（Franz Anton Maulbertsch）"
+    },
+    "cma2_phil_023.jpg": {
+      "title": "古典学者与思辨人物 · Scholar Reclining and Watching Rising Clouds; ",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者（Ma Lin）"
+    },
+    "cma2_phil_022.jpg": {
+      "title": "古典学者与思辨人物 · Scholar Watching the Waterfall",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者（Luo Ping）"
+    },
+    "cma2_phil_021.jpg": {
+      "title": "古典学者与思辨人物 · Scholar Reclining and Watching Rising Clouds, ",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者（Ma Lin）"
+    },
+    "cma2_phil_024.jpg": {
+      "title": "古典学者与思辨人物 · Scholar Playing a Qin",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者"
+    },
+    "cma2_phil_026.jpg": {
+      "title": "古典学者与思辨人物 · Jar",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者"
+    },
+    "cma2_phil_030.jpg": {
+      "title": "古典学者与思辨人物 · Mountain Market, Clear with Rising Mist",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者"
+    },
+    "cma2_phil_029.jpg": {
+      "title": "古典学者与思辨人物 · Streams and Mountains",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者（Xu Ben）"
+    },
+    "cma2_phil_033.jpg": {
+      "title": "东方古卷山水画作 · Carved Lacquer Scroll Box",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方长卷意境与哲理留白"
+    },
+    "cma2_phil_018.jpg": {
+      "title": "古典圣殿与建筑绘画 · Entrance to the Minakshi Sundareshvara Temple,",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝（Captain Linnaeus Tripe）"
+    },
+    "cma2_phil_019.jpg": {
+      "title": "古典圣殿与建筑绘画 · Western Gateway (Gopuram) of the Minakshi Sund",
+      "tag": "古典建筑空间",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：圣殿、遗迹与时间流逝（Captain Linnaeus Tripe）"
+    },
+    "cma2_phil_027.jpg": {
+      "title": "古典学者与思辨人物 · Books and Scholars’ Accoutrements",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者（Yi Taek-gyun）"
+    },
+    "cma2_phil_028.jpg": {
+      "title": "古典学者与思辨人物 · Paintings after Ancient Masters: Scholar Readi",
+      "tag": "哲学名画与肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：学者、读书人与沉思者（Chen Hongshou）"
+    },
+    "cma2_phil_031.jpg": {
+      "title": "东方古卷山水画作 · Swift Bull from the Ten Swift Bulls",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方长卷意境与哲理留白"
+    },
+    "cma2_phil_032.jpg": {
+      "title": "东方古卷山水画作 · Arhat",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方长卷意境与哲理留白"
+    },
+    "cma2_phil_042.jpg": {
+      "title": "东方禅意古典造像 · Standing Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_044.jpg": {
+      "title": "东方禅意古典造像 · Seated Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_036.jpg": {
+      "title": "东方古卷山水画作 · Roller End for Hanging Scroll",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方长卷意境与哲理留白（Seifū Yohei III）"
+    },
+    "cma2_phil_039.jpg": {
+      "title": "东方古卷山水画作 · Roller Ends for Hanging Scroll",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方长卷意境与哲理留白（Seifū Yohei III）"
+    },
+    "cma2_phil_041.jpg": {
+      "title": "东方禅意古典造像 · Standing Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_040.jpg": {
+      "title": "东方古卷山水画作 · Lotuses, Insects, and Birds",
+      "tag": "东方山水哲思",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：东方长卷意境与哲理留白"
+    },
+    "cma2_phil_043.jpg": {
+      "title": "东方禅意古典造像 · Seated Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_053.jpg": {
+      "title": "古典大理石人物雕塑 · Statue of an Athlete",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑"
+    },
+    "cma2_phil_045.jpg": {
+      "title": "东方禅意古典造像 · Seated Amitayus Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_049.jpg": {
+      "title": "东方禅意古典造像 · Amida Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_046.jpg": {
+      "title": "东方禅意古典造像 · Seated Shakyamuni Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_047.jpg": {
+      "title": "东方禅意古典造像 · Seated Buddha (sculpture)",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_051.jpg": {
+      "title": "古典大理石人物雕塑 · Statuette of a Woman: \"The Stargazer\"",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑"
+    },
+    "cma2_phil_055.jpg": {
+      "title": "古典大理石人物雕塑 · Julius Caesar",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑（Mino da Fiesole）"
+    },
+    "cma2_phil_050.jpg": {
+      "title": "东方禅意古典造像 · Scenes from the Life of Buddha",
+      "tag": "东方禅意",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：静谧禅意、内观与定力"
+    },
+    "cma2_phil_058.jpg": {
+      "title": "古典大理石人物雕塑 · Fata Morgana",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑（Giambologna）"
+    },
+    "cma2_phil_052.jpg": {
+      "title": "古典大理石人物雕塑 · Altar Front",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑"
+    },
+    "cma2_phil_054.jpg": {
+      "title": "古典大理石人物雕塑 · Marble Top for Cabinet",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑（André-Charles Boulle）"
+    },
+    "cma2_phil_056.jpg": {
+      "title": "古典大理石人物雕塑 · The Good Shepherd",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑"
+    },
+    "cma2_phil_057.jpg": {
+      "title": "古典大理石人物雕塑 · Fragment:  Head of a Man",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑"
+    },
+    "cma2_phil_060.jpg": {
+      "title": "古典大理石人物雕塑 · Jonah Cast Up",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑"
+    },
+    "cma2_phil_059.jpg": {
+      "title": "古典大理石人物雕塑 · Herakles Epitrapezios (Hercules of the Table)",
+      "tag": "古典哲学雕像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古希腊罗马大理石雕塑"
+    },
+    "cma2_phil_067.jpg": {
+      "title": "古典书房与阅读名画 · Persian Verses: The Fortieth Year of King Kisr",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景"
+    },
+    "cma2_phil_061.jpg": {
+      "title": "古典书房与阅读名画 · Cutting from a Gradual: Initial I with Departu",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景（\"Master of Noah's Ark\"）"
+    },
+    "cma2_phil_063.jpg": {
+      "title": "古典书房与阅读名画 · Pair of Bookcases (Bibliothèques)",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景（Charles Cressent）"
+    },
+    "cma2_phil_064.jpg": {
+      "title": "古典书房与阅读名画 · Tuti-Nama (Tales of a Parrot)",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景"
+    },
+    "cma2_phil_062.jpg": {
+      "title": "古典书房与阅读名画 · Views:  The Library, Venice",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景（Antonio Canaletto）"
+    },
+    "cma2_phil_069.jpg": {
+      "title": "暮色苍茫古典油画 · Sunset over Autumn Mountains",
+      "tag": "孤独与远方",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：黄昏光影与存在主义氛围（Hoashi Kyōu）"
+    },
+    "cma2_phil_070.jpg": {
+      "title": "暮色苍茫古典油画 · Sunset Glow over a Fishing Village, from Eight",
+      "tag": "孤独与远方",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：黄昏光影与存在主义氛围（Sesshū Tōyō）"
+    },
+    "cma2_phil_065.jpg": {
+      "title": "古典书房与阅读名画 · On a Terrace",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景（Ernest Meissonier）"
+    },
+    "cma2_phil_071.jpg": {
+      "title": "暮色苍茫古典油画 · Dawn and Sunset",
+      "tag": "孤独与远方",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：黄昏光影与存在主义氛围（Henry Peach Robinson）"
+    },
+    "cma2_phil_072.jpg": {
+      "title": "暮色苍茫古典油画 · Sunny Autumn Day",
+      "tag": "孤独与远方",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：黄昏光影与存在主义氛围（George Inness）"
+    },
+    "cma2_phil_066.jpg": {
+      "title": "古典书房与阅读名画 · A Painter",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景（Ernest Meissonier）"
+    },
+    "cma2_phil_073.jpg": {
+      "title": "暮色苍茫古典油画 · Dawn and Sunset",
+      "tag": "孤独与远方",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：黄昏光影与存在主义氛围（Henry Peach Robinson）"
+    },
+    "cma2_phil_068.jpg": {
+      "title": "古典书房与阅读名画 · Single Leaf Excised from a Gospel Book: The Na",
+      "tag": "知识殿堂",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：古典读书与知识探索场景"
+    },
+    "cma2_phil_075.jpg": {
+      "title": "暮色苍茫古典油画 · Twilight in the Wilderness",
+      "tag": "孤独与远方",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：黄昏光影与存在主义氛围（Frederic Edwin Church）"
+    },
+    "cma2_phil_076.jpg": {
+      "title": "暮色苍茫古典油画 · Mme L . . . (Laure Borreau)",
+      "tag": "孤独与远方",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏：黄昏光影与存在主义氛围（Gustave Courbet）"
+    }
+  },
+  "tech_pc": {
+    "pc_studio_mic.jpg": {
+      "title": "播客电容麦克风特写",
+      "tag": "创作实拍 · 自媒体口播",
+      "desc": "自媒体起号、口播创作与表达力教学"
+    },
+    "ov_tech_065.jpg": {
+      "title": "精密芯片主板微距 #1 (CCD Chip)",
+      "tag": "科技实拍 · 算力硬件",
+      "desc": "芯片算力、AI 底层架构科普高质感配图 [BY-SA]"
+    },
+    "ov_tech_067.jpg": {
+      "title": "精密芯片主板微距 #3 (Green Ram Card Collection - Cred)",
+      "tag": "科技实拍 · 算力硬件",
+      "desc": "芯片算力、AI 底层架构科普高质感配图 [BY]"
+    },
+    "ov_tech_066.jpg": {
+      "title": "精密芯片主板微距 #2 (green circuit board II)",
+      "tag": "科技实拍 · 算力硬件",
+      "desc": "芯片算力、AI 底层架构科普高质感配图 [BY]"
+    },
+    "ov_tech_068.jpg": {
+      "title": "精密芯片主板微距 #4 (Technology Motherboard)",
+      "tag": "科技实拍 · 算力硬件",
+      "desc": "芯片算力、AI 底层架构科普高质感配图 [CC0]"
+    },
+    "ov_tech_070.jpg": {
+      "title": "播客麦克风创作桌面 #2 (Podcasting in my PJs)",
+      "tag": "创作实拍 · 口播自媒体",
+      "desc": "自媒体表达、AI 赋能内容创作场景 [BY-SA]"
+    },
+    "ov_tech_069.jpg": {
+      "title": "播客麦克风创作桌面 #1 (The Podcave)",
+      "tag": "创作实拍 · 口播自媒体",
+      "desc": "自媒体表达、AI 赋能内容创作场景 [BY]"
+    },
+    "ov2_tech_092.jpg": {
+      "title": "笔记本电脑办公桌面实拍 #2",
+      "tag": "电脑实拍 · AI 办公",
+      "desc": "干净高清电脑工位实拍，适合 AI 教学与效率工具场景"
+    },
+    "ov2_tech_093.jpg": {
+      "title": "笔记本电脑办公桌面实拍 #3",
+      "tag": "电脑实拍 · AI 办公",
+      "desc": "干净高清电脑工位实拍，适合 AI 教学与效率工具场景"
+    },
+    "ov2_tech_091.jpg": {
+      "title": "笔记本电脑办公桌面实拍 #1",
+      "tag": "电脑实拍 · AI 办公",
+      "desc": "干净高清电脑工位实拍，适合 AI 教学与效率工具场景"
+    },
+    "ov2_tech_100.jpg": {
+      "title": "人工智能机械科技实拍 #1",
+      "tag": "科技实拍 · 具身智能",
+      "desc": "AI 机器人与前沿科技画面"
+    },
+    "ov2_tech_098.jpg": {
+      "title": "编程代码屏幕实拍 #3",
+      "tag": "电脑实拍 · AI 编程",
+      "desc": "开发者编程屏幕实拍，适合代码与自动化教程"
+    },
+    "ov2_tech_096.jpg": {
+      "title": "编程代码屏幕实拍 #1",
+      "tag": "电脑实拍 · AI 编程",
+      "desc": "开发者编程屏幕实拍，适合代码与自动化教程"
+    },
+    "ov2_tech_097.jpg": {
+      "title": "编程代码屏幕实拍 #2",
+      "tag": "电脑实拍 · AI 编程",
+      "desc": "开发者编程屏幕实拍，适合代码与自动化教程"
+    },
+    "ov2_tech_099.jpg": {
+      "title": "编程代码屏幕实拍 #4",
+      "tag": "电脑实拍 · AI 编程",
+      "desc": "开发者编程屏幕实拍，适合代码与自动化教程"
+    },
+    "ov2_tech_094.jpg": {
+      "title": "笔记本电脑办公桌面实拍 #4",
+      "tag": "电脑实拍 · AI 办公",
+      "desc": "干净高清电脑工位实拍，适合 AI 教学与效率工具场景"
+    },
+    "ov2_tech_095.jpg": {
+      "title": "笔记本电脑办公桌面实拍 #5",
+      "tag": "电脑实拍 · AI 办公",
+      "desc": "干净高清电脑工位实拍，适合 AI 教学与效率工具场景"
+    },
+    "ov2_tech_102.jpg": {
+      "title": "人工智能机械科技实拍 #3",
+      "tag": "科技实拍 · 具身智能",
+      "desc": "AI 机器人与前沿科技画面"
+    },
+    "ov2_tech_103.jpg": {
+      "title": "人工智能机械科技实拍 #4",
+      "tag": "科技实拍 · 具身智能",
+      "desc": "AI 机器人与前沿科技画面"
+    },
+    "ov2_tech_101.jpg": {
+      "title": "人工智能机械科技实拍 #2",
+      "tag": "科技实拍 · 具身智能",
+      "desc": "AI 机器人与前沿科技画面"
+    }
+  },
+  "business_mood": {
+    "bm_shipping_port.jpg": {
+      "title": "集装箱巨轮港口航拍",
+      "tag": "财经商业 · 全球贸易",
+      "desc": "供应链、出海经济与宏观进出口"
+    },
+    "ov_busi_088.jpg": {
+      "title": "仰拍摩天大楼玻璃幕墙 #3 (Office Buildings)",
+      "tag": "财经商业 · 都市职场",
+      "desc": "商业帝国、向上生长与职场跃迁 [BY]"
+    },
+    "ov_busi_086.jpg": {
+      "title": "仰拍摩天大楼玻璃幕墙 #1 (Glass and Concrete)",
+      "tag": "财经商业 · 都市职场",
+      "desc": "商业帝国、向上生长与职场跃迁 [BY-ND]"
+    },
+    "ov_busi_093.jpg": {
+      "title": "雨夜霓虹都市街道 #1 (Shinjuku in the Rain)",
+      "tag": "情绪空镜 · 深夜思考",
+      "desc": "独处反思、都市节奏与情绪大片 [BY]"
+    },
+    "ov_busi_095.jpg": {
+      "title": "雨夜霓虹都市街道 #3 (Day 13: Tokyo)",
+      "tag": "情绪空镜 · 深夜思考",
+      "desc": "独处反思、都市节奏与情绪大片 [BY]"
+    },
+    "ov_busi_087.jpg": {
+      "title": "仰拍摩天大楼玻璃幕墙 #2 (100 Eleventh Ave. New York City)",
+      "tag": "财经商业 · 都市职场",
+      "desc": "商业帝国、向上生长与职场跃迁 [BY]"
+    },
+    "ov_busi_090.jpg": {
+      "title": "远洋集装箱港口实拍 #1 (Port of Felixstowe aerial image)",
+      "tag": "财经商业 · 全球贸易",
+      "desc": "宏观经济、出海贸易与供应链 [BY]"
+    },
+    "ov_busi_089.jpg": {
+      "title": "仰拍摩天大楼玻璃幕墙 #4 (Architectural game)",
+      "tag": "财经商业 · 都市职场",
+      "desc": "商业帝国、向上生长与职场跃迁 [BY]"
+    },
+    "ov_busi_091.jpg": {
+      "title": "远洋集装箱港口实拍 #2 (Port of Felixstowe aerial image)",
+      "tag": "财经商业 · 全球贸易",
+      "desc": "宏观经济、出海贸易与供应链 [BY-SA]"
+    },
+    "ov_busi_094.jpg": {
+      "title": "雨夜霓虹都市街道 #2 (Shibuya)",
+      "tag": "情绪空镜 · 深夜思考",
+      "desc": "独处反思、都市节奏与情绪大片 [BY]"
+    },
+    "ov_busi_099.jpg": {
+      "title": "高空云海机翼日落 #3 (Soaring between the clouds)",
+      "tag": "情绪空镜 · 认知升维",
+      "desc": "远行、格局打开与励志追梦 [BY]"
+    },
+    "ov_busi_098.jpg": {
+      "title": "高空云海机翼日落 #2 (Arial View on airplane)",
+      "tag": "情绪空镜 · 认知升维",
+      "desc": "远行、格局打开与励志追梦 [BY]"
+    },
+    "ov_busi_096.jpg": {
+      "title": "雨夜霓虹都市街道 #4 (Day 13: Tokyo)",
+      "tag": "情绪空镜 · 深夜思考",
+      "desc": "独处反思、都市节奏与情绪大片 [BY]"
+    },
+    "ov_busi_097.jpg": {
+      "title": "高空云海机翼日落 #1 (airplane)",
+      "tag": "情绪空镜 · 认知升维",
+      "desc": "远行、格局打开与励志追梦 [BY]"
+    },
+    "ov_busi_100.jpg": {
+      "title": "高空云海机翼日落 #4 (Space Shuttle Discovery DC Fly-O)",
+      "tag": "情绪空镜 · 认知升维",
+      "desc": "远行、格局打开与励志追梦 [BY]"
+    },
+    "ov_busi_102.jpg": {
+      "title": "晨光咖啡窗边静物 #2 (Good Morning)",
+      "tag": "情绪空镜 · 专注自律",
+      "desc": "自律早起、个人成长与日常 vlog [BY-SA]"
+    },
+    "ov_busi_101.jpg": {
+      "title": "晨光咖啡窗边静物 #1 (On Coffee and Rain)",
+      "tag": "情绪空镜 · 专注自律",
+      "desc": "自律早起、个人成长与日常 vlog [BY]"
+    },
+    "ov_busi_103.jpg": {
+      "title": "晨光咖啡窗边静物 #3 (Coffee apology)",
+      "tag": "情绪空镜 · 专注自律",
+      "desc": "自律早起、个人成长与日常 vlog [CC0]"
+    },
+    "ov_busi_104.jpg": {
+      "title": "晨光咖啡窗边静物 #4 (Coffee for one)",
+      "tag": "情绪空镜 · 专注自律",
+      "desc": "自律早起、个人成长与日常 vlog [BY]"
+    },
+    "ov_busi_092.jpg": {
+      "title": "远洋集装箱港口实拍 #3 (The MSC Tina at Felixstowe docks)",
+      "tag": "财经商业 · 全球贸易",
+      "desc": "宏观经济、出海贸易与供应链 [BY]"
+    }
+  },
+  "landmarks": {
+    "ov_land_050.jpg": {
+      "title": "巴黎埃菲尔铁塔地标 #1 (Tour Eiffel - HDR - Eiffel Tower)",
+      "tag": "标志性建筑 · 欧洲",
+      "desc": "世界地标实拍，适合国际视野、审美与品牌案例 [BY]"
+    },
+    "ov_land_053.jpg": {
+      "title": "伦敦塔桥金融城地标 #1 (London Tower Bridge)",
+      "tag": "标志性建筑 · 伦敦",
+      "desc": "百年金融城地标，适合宏观经济与历史周期叙事 [BY-SA]"
+    },
+    "ov_land_056.jpg": {
+      "title": "纽约曼哈顿摩天楼群 #1 (Manhattan Skyline - New York - C)",
+      "tag": "标志性建筑 · 纽约",
+      "desc": "现代商业与资本中心天际线 [BY]"
+    },
+    "ov_land_059.jpg": {
+      "title": "香港维港都市夜景 #1 (Hong Kong skyline night)",
+      "tag": "标志性建筑 · 亚洲金融",
+      "desc": "东方金融枢纽璀璨夜景 [BY-ND]"
+    },
+    "ov_land_063.jpg": {
+      "title": "罗马斗兽场古典地标 #2 (Colosseum at Night, Rome, Italy)",
+      "tag": "标志性建筑 · 古罗马",
+      "desc": "宏大历史遗迹与文明兴衰周期 [BY]"
+    },
+    "cn_hangzhou_westlake.jpg": {
+      "title": "杭州西湖雷峰塔暮色",
+      "tag": "中国地标 · 杭州",
+      "desc": "东方诗意与互联网创新之都，适合人文与电商故事"
+    },
+    "cn_great_wall.jpg": {
+      "title": "万里长城崇山峻岭",
+      "tag": "中国地标 · 历史奇迹",
+      "desc": "长期主义、壁垒护城河与宏大叙事必备"
+    },
+    "cn_canton_tower.jpg": {
+      "title": "广州塔小蛮腰珠江夜景",
+      "tag": "中国地标 · 广州",
+      "desc": "大湾区商业活力、出海电商与现代都市夜景"
+    },
+    "cn_forbidden_city.jpg": {
+      "title": "北京故宫博物院古建筑群",
+      "tag": "中国地标 · 北京",
+      "desc": "宏大对称秩序与历史底蕴，适合文化/历史/格局类视频"
+    },
+    "cn_chongqing_cyber.jpg": {
+      "title": "重庆魔幻 8D 夜景与洪崖洞",
+      "tag": "中国地标 · 重庆赛博",
+      "desc": "赛博朋克都市感、爆款视觉冲击转场"
+    },
+    "cn_xian_pagoda.jpg": {
+      "title": "西安大雁塔古都风貌",
+      "tag": "中国地标 · 西安",
+      "desc": "盛唐气象、丝绸之路与千年文化沉淀"
+    },
+    "cn_suzhou_garden.jpg": {
+      "title": "苏州古典园林亭台水榭",
+      "tag": "中国地标 · 苏州园林",
+      "desc": "移步换景东方审美、留白哲思与静谧氛围"
+    },
+    "cn_wuhan_crane.jpg": {
+      "title": "武汉黄鹤楼江畔地标",
+      "tag": "中国地标 · 武汉",
+      "desc": "江城气象与历史诗意地标"
+    },
+    "cn_nanjing_skyline.jpg": {
+      "title": "南京紫峰大厦与玄武湖天际线",
+      "tag": "中国地标 · 南京",
+      "desc": "古今交融城市天际线，适合商业与成长叙事"
+    },
+    "cn_shanghai_bund.jpg": {
+      "title": "上海外滩万国建筑群夜景",
+      "tag": "中国地标 · 上海外滩",
+      "desc": "百年金融史与魔都商业风云首选实拍"
+    },
+    "cn_beijing_birdnest.jpg": {
+      "title": "北京鸟巢国家体育场夜景",
+      "tag": "中国地标 · 现代建筑",
+      "desc": "工程奇迹与大事件突破象征"
+    },
+    "cn_taipei_101.jpg": {
+      "title": "台北 101 摩天大楼暮色",
+      "tag": "中国地标 · 台北",
+      "desc": "亚洲半导体科技与现代都市天际线"
+    }
+  },
+  "objects": {
+    "ov_obje_071.jpg": {
+      "title": "复古黄铜罗盘特写 #1 (Compass)",
+      "tag": "物品隐喻 · 方向决策",
+      "desc": "混乱时代的底层罗盘与战略定位 [BY]"
+    },
+    "ov_obje_072.jpg": {
+      "title": "复古黄铜罗盘特写 #2 (Negretti & Zambra Compass)",
+      "tag": "物品隐喻 · 方向决策",
+      "desc": "混乱时代的底层罗盘与战略定位 [BY]"
+    },
+    "ov_obje_077.jpg": {
+      "title": "钢笔与手写笔记特写 #1 (Blog Marketing Up Close Pen Grap)",
+      "tag": "物品隐喻 · 写作思考",
+      "desc": "深度思考、Prompt 撰写与复盘记录 [BY]"
+    },
+    "ov_obje_076.jpg": {
+      "title": "放大镜聚焦特写 #3 (See through raindrops on hibiscu)",
+      "tag": "物品隐喻 · 洞察细节",
+      "desc": "深度拆解、排查痛点与发现规律 [BY]"
+    },
+    "ov_obje_078.jpg": {
+      "title": "钢笔与手写笔记特写 #2 (Esterbrook vintage pen)",
+      "tag": "物品隐喻 · 写作思考",
+      "desc": "深度思考、Prompt 撰写与复盘记录 [BY]"
+    },
+    "ov_obje_074.jpg": {
+      "title": "放大镜聚焦特写 #1 (Malicious Act Definition Diction)",
+      "tag": "物品隐喻 · 洞察细节",
+      "desc": "深度拆解、排查痛点与发现规律 [BY]"
+    },
+    "ov_obje_073.jpg": {
+      "title": "复古黄铜罗盘特写 #3 (106170)",
+      "tag": "物品隐喻 · 方向决策",
+      "desc": "混乱时代的底层罗盘与战略定位 [PDM]"
+    },
+    "ov_obje_079.jpg": {
+      "title": "钢笔与手写笔记特写 #3 (Leather (Pen and paper))",
+      "tag": "物品隐喻 · 写作思考",
+      "desc": "深度思考、Prompt 撰写与复盘记录 [BY-SA]"
+    },
+    "ov_obje_075.jpg": {
+      "title": "放大镜聚焦特写 #2 (hirugao-ka no hana)",
+      "tag": "物品隐喻 · 洞察细节",
+      "desc": "深度拆解、排查痛点与发现规律 [BY]"
+    },
+    "ov_obje_080.jpg": {
+      "title": "金币与资产特写 #1 (Contando Dinheiro)",
+      "tag": "物品隐喻 · 复利财富",
+      "desc": "财富杠杆、商业变现与资产配置 [BY]"
+    },
+    "ov_obje_084.jpg": {
+      "title": "复古黄铜钥匙特写 #2 (Vintage Mini Brass Heart Lock an)",
+      "tag": "物品隐喻 · 核心破局",
+      "desc": "打开认知大门的关键密钥 [BY-ND]"
+    },
+    "ov_obje_081.jpg": {
+      "title": "金币与资产特写 #2 (Coins)",
+      "tag": "物品隐喻 · 复利财富",
+      "desc": "财富杠杆、商业变现与资产配置 [BY]"
+    },
+    "ov_obje_083.jpg": {
+      "title": "复古黄铜钥匙特写 #1 (Trois Pistoles, 14 juillet 2010.)",
+      "tag": "物品隐喻 · 核心破局",
+      "desc": "打开认知大门的关键密钥 [BY]"
+    },
+    "ov_obje_085.jpg": {
+      "title": "复古黄铜钥匙特写 #3",
+      "tag": "物品隐喻 · 核心破局",
+      "desc": "打开认知大门的关键密钥 [BY]"
+    },
+    "ov_obje_082.jpg": {
+      "title": "金币与资产特写 #3 (Coins)",
+      "tag": "物品隐喻 · 复利财富",
+      "desc": "财富杠杆、商业变现与资产配置 [BY]"
+    }
+  },
+  "characters": {
+    "cma2_char_078.jpg": {
+      "title": "经典历史人物肖像 · Portrait of Tieleman Roosterman",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Frans Hals）"
+    },
+    "cma2_char_077.jpg": {
+      "title": "经典历史人物肖像 · Portrait of a Woman",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Rembrandt van Rijn）"
+    },
+    "cma2_char_079.jpg": {
+      "title": "经典历史人物肖像 · Portrait of Dora Wheeler",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（William Merritt Chase）"
+    },
+    "cma2_char_080.jpg": {
+      "title": "经典历史人物肖像 · Self-Portrait",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（John I Smart）"
+    },
+    "cma2_char_084.jpg": {
+      "title": "经典历史人物肖像 · Portrait of a Man",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Christian Friedrich Zincke）"
+    },
+    "cma2_char_081.jpg": {
+      "title": "经典历史人物肖像 · Portrait of a Man, Possibly Girolamo Rosati",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Lorenzo Lotto）"
+    },
+    "cma2_char_085.jpg": {
+      "title": "经典历史人物肖像 · The Blue Gown (Portrait of Ethel Coe)",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Martha S. Baker）"
+    },
+    "cma2_char_082.jpg": {
+      "title": "经典历史人物肖像 · Portrait of Agostino Barbarigo",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Paolo Veronese）"
+    },
+    "cma2_char_083.jpg": {
+      "title": "经典历史人物肖像 · Portrait of Mary Wise",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Thomas Gainsborough）"
+    },
+    "cma2_char_086.jpg": {
+      "title": "经典历史人物肖像 · Portrait Bust of a Man",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解"
+    },
+    "cma2_char_087.jpg": {
+      "title": "经典历史人物肖像 · Portrait of a Man",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Nathaniel Plimer）"
+    },
+    "cma2_char_088.jpg": {
+      "title": "经典历史人物肖像 · Portrait of a Couple",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解"
+    },
+    "cma2_char_090.jpg": {
+      "title": "经典历史人物肖像 · Portrait of Isabella Brant",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Peter Paul Rubens）"
+    },
+    "cma2_char_089.jpg": {
+      "title": "经典历史人物肖像 · Portrait of Catherine Clemens and Her Son, Joh",
+      "tag": "博物馆 CC0 肖像",
+      "desc": "克利夫兰艺术博物馆 CC0 馆藏经典人物肖像，适合历史/人文视频讲解（Richard Cosway）"
+    },
+    "char_v_female_ai.png": {
+      "title": "女 AI 知识博主 · 奶油针织衫",
+      "tag": "手绘水粉立绘 · 含透明抠图",
+      "desc": "温暖手绘水粉风女科技博主立绘（配眼镜＋向上指重点姿势），AI 教学与口播绝佳主角"
+    },
+    "vchar_04_openpeeps_coder.png": {
+      "title": "虚拟独立开发者 · 手绘风",
+      "tag": "虚拟插画 · CC0",
+      "desc": "程序员与 AI 工具极客虚拟形象，适配终端与代码卡片"
+    },
+    "vchar_06_notion_analyst.png": {
+      "title": "Notion 财经解说员 · 线稿风",
+      "tag": "Notion 风 · CC0",
+      "desc": "利落黑白线条财经博主，配红圈/荧光笔动效毫无违和感"
+    },
+    "vchar_03_openpeeps_mentor.png": {
+      "title": "虚拟知性导师 · 手绘插画",
+      "tag": "虚拟插画 · CC0",
+      "desc": "亲和力极强的讲解员形象，适合学习方法与读书笔记"
+    },
+    "vchar_01_openpeeps_thinker.png": {
+      "title": "虚拟思考者 · 极简手绘风",
+      "tag": "虚拟插画 · CC0",
+      "desc": "Open Peeps 手绘杂志风虚拟人物，极适合哲学科普与认知拆解"
+    },
+    "vchar_05_notion_host.png": {
+      "title": "Notion 极简女主播 · 线稿风",
+      "tag": "Notion 风 · CC0",
+      "desc": "爆款知识区最火黑白手绘 Notion 头像风格，质感拉满"
+    },
+    "vchar_02_openpeeps_founder.png": {
+      "title": "虚拟创业极客 · 手绘插画",
+      "tag": "虚拟插画 · CC0",
+      "desc": "手绘线条科技创业者，适合 AI 产品分析与商业拆解"
+    },
+    "vchar_07_notion_prof.png": {
+      "title": "Notion 哲思教授 · 线稿风",
+      "tag": "Notion 风 · CC0",
+      "desc": "书卷气黑白手绘学者，深度思考与逻辑科普必备"
+    },
+    "vchar_08_notion_creator.png": {
+      "title": "Notion 创意策展人 · 线稿风",
+      "tag": "Notion 风 · CC0",
+      "desc": "高审美创意人虚拟形象，适合自媒体方法论与工具测评"
+    },
+    "vchar_09_micah_tech.png": {
+      "title": "扁平潮酷 AI 工程师",
+      "tag": "扁平插画 · MIT",
+      "desc": "鲜明撞色扁平插画风，AI 教程、自动化工作流吸睛人物"
+    },
+    "vchar_10_micah_designer.png": {
+      "title": "扁平审美设计师 · 虚拟形象",
+      "tag": "扁平插画 · MIT",
+      "desc": "明亮温暖插画风，适合做封面人物与多角色对话"
+    },
+    "vchar_11_micah_trader.png": {
+      "title": "扁平金融交易员 · 虚拟形象",
+      "tag": "扁平插画 · MIT",
+      "desc": "适合 A 股/美股数据解读、双人正反方辩论场景"
+    },
+    "vchar_13_lorelei_narrator.png": {
+      "title": "文艺日系女旁白 · 插画立绘",
+      "tag": "插画立绘 · CC0",
+      "desc": "细腻治愈系线条插画，适合情感、励志与个人成长口播"
+    },
+    "vchar_12_micah_student.png": {
+      "title": "扁平提问小白 · 虚拟形象",
+      "tag": "扁平插画 · MIT",
+      "desc": "专门扮演「观众视角提问者」，与讲师一问一答极有节奏"
+    },
+    "vchar_14_lorelei_thinker.png": {
+      "title": "文艺知性青年 · 插画立绘",
+      "tag": "插画立绘 · CC0",
+      "desc": "高质感现代插画人物，适合哲学随笔与职场洞察"
+    },
+    "vchar_15_lorelei_ai.png": {
+      "title": "虚拟 AI 领航员 · 插画立绘",
+      "tag": "插画立绘 · CC0",
+      "desc": "清爽现代插画风格，适合 AI 实操指南与技巧拆解"
+    },
+    "vchar_16_bottts_prime.png": {
+      "title": "AI 智能体 · 蓝金机甲助手",
+      "tag": "虚拟机器人 · MIT",
+      "desc": "专讲 Agent、大模型与自动化流水线的虚拟机器人代表"
+    },
+    "vchar_17_bottts_spark.png": {
+      "title": "AI 智能体 · 极客算力小兵",
+      "tag": "虚拟机器人 · MIT",
+      "desc": "可与人类博主同屏对话，直观区分「人问」与「AI答」"
+    },
+    "vchar_18_bottts_helper.png": {
+      "title": "AI 智能体 · 提示词管家",
+      "tag": "虚拟机器人 · MIT",
+      "desc": "专为 Prompt 教学与工作流节点配角的虚拟 AI 角色"
+    },
+    "vchar_19_personas_exec.png": {
+      "title": "现代商业高管 · 杂志插画",
+      "tag": "人物插画 · CC-BY",
+      "desc": "干净几何杂志风商业人物，适合管理思维与职场复盘"
+    },
+    "vchar_20_personas_podcast.png": {
+      "title": "现代播客主理人 · 杂志插画",
+      "tag": "人物插画 · CC-BY",
+      "desc": "富有表现力的对谈角色，适合双人辩论与观点碰撞"
+    }
+  },
+  "lottie": {
+    "lottie_01_checkmark.json": {
+      "title": "欢庆爆发矢量动画",
+      "tag": "庆贺转场",
+      "desc": "Airbnb 官方 MIT 开源 Lottie 矢量动画，适合成果揭晓与高光时刻"
+    },
+    "lf_06_1525293.json": {
+      "title": "LottieFiles 精选 · Navigation Bar Selection",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Navigation Bar Selection"
+    },
+    "lf_07_1524691.json": {
+      "title": "LottieFiles 精选 · Notification Alert Badge Pop",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Notification Alert Badge Pop"
+    },
+    "lf_05_1525719.json": {
+      "title": "LottieFiles 精选 · Online Travel Booking and Vacation P",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Online Travel Booking and Vacation P"
+    },
+    "lf_08_1524434.json": {
+      "title": "LottieFiles 精选 · Alien Button",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Alien Button"
+    },
+    "lf_01_1527168.json": {
+      "title": "LottieFiles 精选 · Snow Globe Skater",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Snow Globe Skater"
+    },
+    "lf_03_1526235.json": {
+      "title": "LottieFiles 精选 · Rolling Cubes",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Rolling Cubes"
+    },
+    "lf_02_1527157.json": {
+      "title": "LottieFiles 精选 · Disco Ball Bounce",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Disco Ball Bounce"
+    },
+    "lf_04_1526158.json": {
+      "title": "LottieFiles 精选 · Moods",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Moods"
+    },
+    "lf_11_1506830.json": {
+      "title": "LottieFiles 精选 · One Click Order",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：One Click Order"
+    },
+    "lf_10_1524231.json": {
+      "title": "LottieFiles 精选 · Alphabet A",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Alphabet A"
+    },
+    "lf_12_1506655.json": {
+      "title": "LottieFiles 精选 · icon morphing",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：icon morphing"
+    },
+    "lf_14_1521738.json": {
+      "title": "LottieFiles 精选 · Passing Ball",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Passing Ball"
+    },
+    "lf_09_1524431.json": {
+      "title": "LottieFiles 精选 · Vending machine",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Vending machine"
+    },
+    "lf_15_1521712.json": {
+      "title": "LottieFiles 精选 · Juggling ball",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Juggling ball"
+    },
+    "lf_16_1521699.json": {
+      "title": "LottieFiles 精选 · GOAL Celebrate Every Win",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：GOAL Celebrate Every Win"
+    },
+    "lf_18_1519846.json": {
+      "title": "LottieFiles 精选 · Happy Character Throwing Ball",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Happy Character Throwing Ball"
+    },
+    "lf_19_1519294.json": {
+      "title": "LottieFiles 精选 · Free Magic eye Animation",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Free Magic eye Animation"
+    },
+    "lf_13_1523868.json": {
+      "title": "LottieFiles 精选 · Worldcup 2026 Football Animation",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Worldcup 2026 Football Animation"
+    },
+    "lf_17_1520703.json": {
+      "title": "LottieFiles 精选 · New Google Cloud Icon",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：New Google Cloud Icon"
+    },
+    "lf_20_1518858.json": {
+      "title": "LottieFiles 精选 · Cute Mascot Jumping Character",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Cute Mascot Jumping Character"
+    },
+    "lf_22_1518048.json": {
+      "title": "LottieFiles 精选 · Burger",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Burger"
+    },
+    "lf_21_1518141.json": {
+      "title": "LottieFiles 精选 · Free Run Complete Widget",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Free Run Complete Widget"
+    },
+    "lf_23_1518072.json": {
+      "title": "LottieFiles 精选 · Book a call",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Book a call"
+    },
+    "lf_24_1516351.json": {
+      "title": "LottieFiles 精选 · Smooth Triple Dot Loading",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Smooth Triple Dot Loading"
+    },
+    "lf_29_1513924.json": {
+      "title": "LottieFiles 精选 · shine_rotate",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：shine_rotate"
+    },
+    "lf_25_1516257.json": {
+      "title": "LottieFiles 精选 · Speed Delivery",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Speed Delivery"
+    },
+    "lf_28_1514150.json": {
+      "title": "LottieFiles 精选 · Turkey Power Walk",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Turkey Power Walk"
+    },
+    "lf_30_1513224.json": {
+      "title": "LottieFiles 精选 · Checkout Interaction",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Checkout Interaction"
+    },
+    "lf_27_1514851.json": {
+      "title": "LottieFiles 精选 · Coffee options",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Coffee options"
+    },
+    "lf_26_1515238.json": {
+      "title": "LottieFiles 精选 · Smartphones Applications",
+      "tag": "LottieFiles 免费",
+      "desc": "来自 LottieFiles 官方精选免费动画（Simple License 免费商用）：Smartphones Applications"
+    }
+  }
+}
