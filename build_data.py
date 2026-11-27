@@ -277,6 +277,9 @@ def main():
         "impact": "盖章重击 (Impact)", "pop": "气泡弹出 (Pop)",
         "camera": "相机快门 (Shutter)", "paper": "翻纸滑纸 (Paper)",
         "ding": "清脆提示 (Ding)", "tick/click": "跳数微击 (Tick)",
+        "typing/keyboard": "机械键盘打字 (Keyboard)",
+        "error/pitfall": "错误避坑提示 (Error)",
+        "success/unlock": "成功解锁和弦 (Success)",
     }
     sfx_list = []
     for r in sfx_rows:
