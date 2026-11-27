@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-11-27 22:49:53",
-  "total": 362,
+  "total": 357,
   "groups": [
     {
       "id": "nature_light",
@@ -12,7 +12,7 @@
       "id": "scenic_city",
       "zh": "山河美景",
       "desc": "山海航拍、城市天际线、日落延时与壮阔空镜",
-      "count": 67
+      "count": 64
     },
     {
       "id": "tech_future",
@@ -42,7 +42,7 @@
       "id": "wall_minimal",
       "zh": "墙面光影",
       "desc": "白墙窗影、极简建筑空间、石膏与现代留白",
-      "count": 39
+      "count": 37
     },
     {
       "id": "history_culture",
@@ -6349,82 +6349,6 @@
       "absPath": "/Volumes/扩展存储/antigravity/auto-edit/assets/backgrounds/tech_future/cvr_hone_app_and_laptop_9327_coverr-a-trader-performing-financial.mp4"
     },
     {
-      "id": "VBG-cvr_d077a58679fae89_mp4_2404_coverr-temp-watermarkedvideo036e3e31",
-      "sourceId": "cvr_d077a58679fae89_mp4_2404",
-      "filename": "cvr_d077a58679fae89_mp4_2404_coverr-temp-watermarkedvideo036e3e31.mp4",
-      "bgGroup": "scenic_city",
-      "bgGroupZh": "山河美景",
-      "title": "山河美景 · Temp Watermarkedvideo036E3E31Dfd7547Ebad077A58679Fae89",
-      "sourceSite": "Coverr",
-      "sourceUrl": "https://cdn.coverr.co/videos/coverr-temp-watermarkedvideo036e3e31dfd7547ebad077a58679fae89-mp4-2404/720p.mp4",
-      "license": "Coverr License (免费商用免署名)",
-      "width": 1302,
-      "height": 720,
-      "duration": 5.0,
-      "sizeMb": 1.38,
-      "sha256": "103a483fb168ef7195ce36adbaa11e5590c643ee9eaf2c5ed2a412150f0bb754",
-      "relPath": "../auto-edit/assets/backgrounds/scenic_city/cvr_d077a58679fae89_mp4_2404_coverr-temp-watermarkedvideo036e3e31.mp4",
-      "thumbPath": "./web_assets/bg_thumbs/cvr_d077a58679fae89_mp4_2404_coverr-temp-watermarkedvideo036e3e31.jpg",
-      "absPath": "/Volumes/扩展存储/antigravity/auto-edit/assets/backgrounds/scenic_city/cvr_d077a58679fae89_mp4_2404_coverr-temp-watermarkedvideo036e3e31.mp4"
-    },
-    {
-      "id": "VBG-cvr_emp_examplemain_mp4_9501_coverr-temp-examplemain-mp4-9501",
-      "sourceId": "cvr_emp_examplemain_mp4_9501",
-      "filename": "cvr_emp_examplemain_mp4_9501_coverr-temp-examplemain-mp4-9501.mp4",
-      "bgGroup": "scenic_city",
-      "bgGroupZh": "山河美景",
-      "title": "山河美景 · Temp Examplemain",
-      "sourceSite": "Coverr",
-      "sourceUrl": "https://cdn.coverr.co/videos/coverr-temp-examplemain-mp4-9501/720p.mp4",
-      "license": "Coverr License (免费商用免署名)",
-      "width": 1280,
-      "height": 720,
-      "duration": 31.7,
-      "sizeMb": 9.4,
-      "sha256": "be6be534f9ebd6475a2aeb213f3b1a542b626e1421cc4808211fa54974785571",
-      "relPath": "../auto-edit/assets/backgrounds/scenic_city/cvr_emp_examplemain_mp4_9501_coverr-temp-examplemain-mp4-9501.mp4",
-      "thumbPath": "./web_assets/bg_thumbs/cvr_emp_examplemain_mp4_9501_coverr-temp-examplemain-mp4-9501.jpg",
-      "absPath": "/Volumes/扩展存储/antigravity/auto-edit/assets/backgrounds/scenic_city/cvr_emp_examplemain_mp4_9501_coverr-temp-examplemain-mp4-9501.mp4"
-    },
-    {
-      "id": "VBG-cvr_ion_modal_video_mp4_9473_coverr-temp-coverr-paywall-subscript",
-      "sourceId": "cvr_ion_modal_video_mp4_9473",
-      "filename": "cvr_ion_modal_video_mp4_9473_coverr-temp-coverr-paywall-subscript.mp4",
-      "bgGroup": "wall_minimal",
-      "bgGroupZh": "墙面光影",
-      "title": "墙面光影 · Temp Paywall Subscription Modal",
-      "sourceSite": "Coverr",
-      "sourceUrl": "https://cdn.coverr.co/videos/coverr-temp-coverr-paywall-subscription-modal-video-mp4-9473/720p.mp4",
-      "license": "Coverr License (免费商用免署名)",
-      "width": 1280,
-      "height": 720,
-      "duration": 26.8,
-      "sizeMb": 8.1,
-      "sha256": "a15657311fc9bca9bc49aec672e09d9d0ea39752cc03f4d7e2e5840f27d57e76",
-      "relPath": "../auto-edit/assets/backgrounds/wall_minimal/cvr_ion_modal_video_mp4_9473_coverr-temp-coverr-paywall-subscript.mp4",
-      "thumbPath": "./web_assets/bg_thumbs/cvr_ion_modal_video_mp4_9473_coverr-temp-coverr-paywall-subscript.jpg",
-      "absPath": "/Volumes/扩展存储/antigravity/auto-edit/assets/backgrounds/wall_minimal/cvr_ion_modal_video_mp4_9473_coverr-temp-coverr-paywall-subscript.mp4"
-    },
-    {
-      "id": "VBG-cvr_e_2_6_studio_banner_2258_coverr-temp-gpt-image-2-6-studio-ban",
-      "sourceId": "cvr_e_2_6_studio_banner_2258",
-      "filename": "cvr_e_2_6_studio_banner_2258_coverr-temp-gpt-image-2-6-studio-ban.mp4",
-      "bgGroup": "wall_minimal",
-      "bgGroupZh": "墙面光影",
-      "title": "墙面光影 · Temp Gpt Image Studio Banner",
-      "sourceSite": "Coverr",
-      "sourceUrl": "https://cdn.coverr.co/videos/coverr-temp-gpt-image-2-6-studio-banner-2258/720p.mp4",
-      "license": "Coverr License (免费商用免署名)",
-      "width": 1280,
-      "height": 720,
-      "duration": 10.0,
-      "sizeMb": 2.29,
-      "sha256": "601e262eb881e507fe54e7583e7ad3052365a925026167274b90cd5ccae54aea",
-      "relPath": "../auto-edit/assets/backgrounds/wall_minimal/cvr_e_2_6_studio_banner_2258_coverr-temp-gpt-image-2-6-studio-ban.mp4",
-      "thumbPath": "./web_assets/bg_thumbs/cvr_e_2_6_studio_banner_2258_coverr-temp-gpt-image-2-6-studio-ban.jpg",
-      "absPath": "/Volumes/扩展存储/antigravity/auto-edit/assets/backgrounds/wall_minimal/cvr_e_2_6_studio_banner_2258_coverr-temp-gpt-image-2-6-studio-ban.mp4"
-    },
-    {
       "id": "VBG-cvr_overr_desert_island_7521_coverr-desert-island-7521",
       "sourceId": "cvr_overr_desert_island_7521",
       "filename": "cvr_overr_desert_island_7521_coverr-desert-island-7521.mp4",
@@ -6461,25 +6385,6 @@
       "relPath": "../auto-edit/assets/backgrounds/scenic_city/cvr__through_the_subway_9363_coverr-walking-through-the-subway-93.mp4",
       "thumbPath": "./web_assets/bg_thumbs/cvr__through_the_subway_9363_coverr-walking-through-the-subway-93.jpg",
       "absPath": "/Volumes/扩展存储/antigravity/auto-edit/assets/backgrounds/scenic_city/cvr__through_the_subway_9363_coverr-walking-through-the-subway-93.mp4"
-    },
-    {
-      "id": "VBG-cvr_ups_on_a_park_bench_8305_coverr-premium-push-ups-on-a-park-be",
-      "sourceId": "cvr_ups_on_a_park_bench_8305",
-      "filename": "cvr_ups_on_a_park_bench_8305_coverr-premium-push-ups-on-a-park-be.mp4",
-      "bgGroup": "scenic_city",
-      "bgGroupZh": "山河美景",
-      "title": "山河美景 · Premium Push Ups On A",
-      "sourceSite": "Coverr",
-      "sourceUrl": "https://cdn.coverr.co/videos/coverr-premium-push-ups-on-a-park-bench-8305/720p.mp4",
-      "license": "Coverr License (免费商用免署名)",
-      "width": 1280,
-      "height": 720,
-      "duration": 18.3,
-      "sizeMb": 5.52,
-      "sha256": "31889e5466c26c73370e0fde9b86269a137adc40c5cc30e32229f311729566f6",
-      "relPath": "../auto-edit/assets/backgrounds/scenic_city/cvr_ups_on_a_park_bench_8305_coverr-premium-push-ups-on-a-park-be.mp4",
-      "thumbPath": "./web_assets/bg_thumbs/cvr_ups_on_a_park_bench_8305_coverr-premium-push-ups-on-a-park-be.jpg",
-      "absPath": "/Volumes/扩展存储/antigravity/auto-edit/assets/backgrounds/scenic_city/cvr_ups_on_a_park_bench_8305_coverr-premium-push-ups-on-a-park-be.mp4"
     },
     {
       "id": "VBG-cvr_statue_intersection_5060_coverr-golden-statue-intersection-50",
