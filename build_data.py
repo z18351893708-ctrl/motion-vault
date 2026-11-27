@@ -262,14 +262,18 @@ def main():
             if not fpath.exists():
                 continue
             seen_bg_files.add(r["filename"])
+            ori = r.get("orientation") or ("vertical" if r.get("height", 720) > r.get("width", 1280) else "landscape")
+            ori_zh = "竖屏 9:16" if ori == "vertical" else "横屏 16:9"
             backgrounds.append({
                 "id": r["id"],
                 "filename": r["filename"],
                 "title": r.get("title") or r["filename"],
                 "bgGroup": r.get("bgGroup", "abstract_soft"),
                 "bgGroupZh": r.get("bgGroupZh", "柔和流光"),
-                "tag": f"{r.get('width', 1280)}×{r.get('height', 720)} · {r.get('duration', 0)}s",
-                "desc": f"{r.get('sourceSite', 'Stock')} · {r.get('bgGroupZh', '')}横屏高清动态视频背景（{r.get('sizeMb', 0)}MB）",
+                "orientation": ori,
+                "orientationZh": ori_zh,
+                "tag": f"{ori_zh} · {r.get('width', 1280)}×{r.get('height', 720)} · {r.get('duration', 0)}s",
+                "desc": f"{r.get('sourceSite', 'Stock')} · {r.get('bgGroupZh', '')}（{ori_zh}，{r.get('sizeMb', 0)}MB）",
                 "sourceSite": r.get("sourceSite", "Mixkit"),
                 "width": r.get("width", 1280),
                 "height": r.get("height", 720),

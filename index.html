@@ -292,6 +292,7 @@
     }
     .stage.ratio-wide { aspect-ratio: 539 / 218; }
     .stage.ratio-video { aspect-ratio: 16 / 9; }
+    .stage.ratio-vertical { aspect-ratio: 9 / 14; }
     .stage.ratio-square { aspect-ratio: 1 / 1; background: var(--stage-light); }
     .stage.ratio-tall { aspect-ratio: 4 / 5; background: var(--stage-light); }
     .stage.ratio-auto img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: cover; }
@@ -580,12 +581,12 @@
           </div>
         </div>
 
-        <!-- Dedicated Top-Level Module: Video Backdrops Module (300+ Landscape HD) -->
+        <!-- Dedicated Top-Level Module: Video Backdrops Module (Landscape 16:9 + Vertical 9:16 HD) -->
         <div class="acc-group open" data-group="video">
           <button class="acc-trigger" onclick="toggleGroup(this)">
             <span class="acc-trigger-left">
               <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-              <span>视频背景模块（横屏高清）</span>
+              <span>视频背景模块（横+竖屏）</span>
             </span>
             <span class="mono" id="grp-video">0</span>
           </button>
@@ -593,6 +594,14 @@
             <button class="nav-btn" data-tab="vbg_all">
               <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="17 9 22 6 22 18 17 15 17 9"/></svg><span>全部视频背景</span></span>
               <span class="nav-cnt" id="cnt-bg">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_vertical_only">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>竖屏 9:16 专区</span></span>
+              <span class="nav-cnt" id="cnt-vbg-vert">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_tcm_oriental">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 22c4-4 7-8 7-12a7 7 0 0 0-14 0c0 4 3 8 7 12z"/><path d="M12 10v12"/></svg><span>中医东方美学</span></span>
+              <span class="nav-cnt" id="cnt-vbg-tcm_oriental">0</span>
             </button>
             <button class="nav-btn" data-tab="vbg_nature_light">
               <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg><span>自然景光</span></span>
@@ -1039,9 +1048,11 @@
       } else if (entry.kind === 'bg' || entry.kind === 'ov') {
         const isOv = entry.kind === 'ov';
         if (!isOv && it.thumbPath) {
-          const spec = it.width ? `${it.width}×${it.height} · ${it.duration || 0}s` : 'HD 16:9';
+          const isVert = it.orientation === 'vertical' || (it.height && it.width && it.height > it.width);
+          const oriTag = isVert ? '9:16 竖屏' : '16:9 横屏';
+          const spec = it.width ? `${oriTag} · ${it.width}×${it.height} · ${it.duration || 0}s` : oriTag;
           const srcName = it.sourceSite || 'Stock';
-          stageHtml = `<div class="stage ratio-video" data-vsrc="${esc(it.relPath)}" onmouseenter="startHoverVideo(this)" onmouseleave="stopHoverVideo(this)">
+          stageHtml = `<div class="stage ${isVert ? 'ratio-vertical' : 'ratio-video'}" data-vsrc="${esc(it.relPath)}" onmouseenter="startHoverVideo(this)" onmouseleave="stopHoverVideo(this)">
             ${floatingTools(id)}
             <img class="fit-cover" src="${it.thumbPath}" loading="lazy" alt="${esc(it.title)}"/>
             <div class="vbg-badge-bar">
@@ -1370,7 +1381,7 @@
         mountStream('streamContainer', fl, true); return;
       }
 
-      if (currentTab === 'vbg_all' || currentTab.startsWith('vbg_') || currentTab === 'backgrounds' || currentTab === 'overlays') {
+      if (currentTab === 'vbg_all' || currentTab === 'vbg_vertical_only' || currentTab.startsWith('vbg_') || currentTab === 'backgrounds' || currentTab === 'overlays') {
         const isOv = currentTab === 'overlays';
         if (isOv) {
           const list = ALL_ITEMS.filter(x => x.kind === 'ov');
@@ -1378,20 +1389,54 @@
             <div class="catalog-grid">${list.map(e => renderEditorialCard(e, false)).join('')}</div>`;
           return;
         }
-        const grpId = (currentTab === 'vbg_all' || currentTab === 'backgrounds') ? 'ALL' : currentTab.replace('vbg_', '');
-        const allBg = ALL_ITEMS.filter(x => x.kind === 'bg' && (grpId === 'ALL' || x.item.bgGroup === grpId));
+        const isVertTab = currentTab === 'vbg_vertical_only';
+        const grpId = (currentTab === 'vbg_all' || currentTab === 'backgrounds' || isVertTab) ? 'ALL' : currentTab.replace('vbg_', '');
+        let allBg = ALL_ITEMS.filter(x => x.kind === 'bg' && (grpId === 'ALL' || x.item.bgGroup === grpId));
+        if (isVertTab) allBg = allBg.filter(x => x.item.orientation === 'vertical');
+
+        // Sub-filter supports orientation ("ORI:vertical" / "ORI:landscape") + group on vertical_only + source site
         const grpMeta = (D.vbgGroups || []).find(g => g.id === grpId);
-        const sources = ['ALL', ...Array.from(new Set(allBg.map(x => x.item.sourceSite || 'Mixkit')))];
-        const fl = activeSubFilter === 'ALL' ? allBg : allBg.filter(x => (x.item.sourceSite || 'Mixkit') === activeSubFilter);
-        const heading = grpId === 'ALL'
-          ? `视频背景模块 · 全部横屏高清 (${fl.length}/${allBg.length})`
-          : `${grpMeta ? grpMeta.zh : grpId} · 横屏高清背景 (${fl.length}/${allBg.length})`;
-        const subDesc = grpId === 'ALL'
-          ? '严格筛选横屏高清（≥1280×720）无水印商用动态视频背景，悬停卡片即时流畅预览，点击全屏高清播放。'
-          : `${grpMeta ? grpMeta.desc + ' · ' : ''}悬停卡片即时动态预览，点击全屏播放并查看原始分辨率与路径。`;
+        const vertCnt = allBg.filter(x => x.item.orientation === 'vertical').length;
+        const landCnt = allBg.filter(x => x.item.orientation !== 'vertical').length;
+        let chips = [];
+        if (isVertTab) {
+          const gList = Array.from(new Set(allBg.map(x => x.item.bgGroupZh || '其他')));
+          chips = [
+            { val: 'ALL', label: `全部竖屏 · ${allBg.length}` },
+            ...gList.map(gz => ({ val: 'GRP:' + gz, label: `${gz} · ${allBg.filter(x => x.item.bgGroupZh === gz).length}` })),
+          ];
+        } else {
+          const sources = Array.from(new Set(allBg.map(x => x.item.sourceSite || 'Mixkit')));
+          chips = [
+            { val: 'ALL', label: `全部 · ${allBg.length}` },
+            ...(vertCnt ? [{ val: 'ORI:vertical', label: `竖屏 9:16 · ${vertCnt}` }] : []),
+            ...(landCnt ? [{ val: 'ORI:landscape', label: `横屏 16:9 · ${landCnt}` }] : []),
+            ...sources.map(s => ({ val: 'SRC:' + s, label: `${s} · ${allBg.filter(x => (x.item.sourceSite || 'Mixkit') === s).length}` })),
+          ];
+        }
+        let fl = allBg;
+        if (activeSubFilter.startsWith('ORI:')) {
+          const o = activeSubFilter.slice(4);
+          fl = allBg.filter(x => (x.item.orientation || 'landscape') === o);
+        } else if (activeSubFilter.startsWith('SRC:')) {
+          const s = activeSubFilter.slice(4);
+          fl = allBg.filter(x => (x.item.sourceSite || 'Mixkit') === s);
+        } else if (activeSubFilter.startsWith('GRP:')) {
+          const gz = activeSubFilter.slice(4);
+          fl = allBg.filter(x => x.item.bgGroupZh === gz);
+        }
+        const heading = isVertTab
+          ? `竖屏 9:16 视频背景专区 (${fl.length}/${allBg.length})`
+          : (grpId === 'ALL'
+            ? `视频背景模块 · 全部高清 (${fl.length}/${allBg.length})`
+            : `${grpMeta ? grpMeta.zh : grpId} · 高清视频背景 (${fl.length}/${allBg.length})`);
+        const subDesc = isVertTab
+          ? '专为抖音/小红书/中医竖屏讲解准备的原生 9:16 高清无水印视频背景，支持同一条视频按段落联合搭配多段背景。'
+          : `${grpMeta ? grpMeta.desc + ' · ' : ''}支持横屏 16:9 与竖屏 9:16 一键切换，悬停卡片即时动态预览，点击全屏播放。`;
+        const useMasonry = isVertTab || activeSubFilter === 'ORI:vertical' || (vertCnt > 0 && landCnt > 0);
         root.innerHTML = `<div class="page-header"><div><h1 class="serif">${heading}</h1><p>${subDesc}</p></div></div>
-          <div class="filter-strip">${sources.map(s => `<button class="chip ${activeSubFilter === s ? 'active' : ''}" onclick="setSubFilter('${jsEsc(s)}')">${s === 'ALL' ? '全部来源 · ' + allBg.length : s + ' · ' + allBg.filter(x => (x.item.sourceSite || 'Mixkit') === s).length}</button>`).join('')}</div>
-          <div class="catalog-grid" id="streamContainer"></div>
+          <div class="filter-strip">${chips.map(c => `<button class="chip ${activeSubFilter === c.val ? 'active' : ''}" onclick="setSubFilter('${jsEsc(c.val)}')">${esc(c.label)}</button>`).join('')}</div>
+          <div class="${useMasonry ? 'masonry-board' : 'catalog-grid'}" id="streamContainer"></div>
           <div class="load-more-wrap" id="scrollSentinel">
             <div id="loadMoreStatus" style="font-size:12.5px;color:var(--ink-muted);"></div>
             <div style="display:flex;gap:10px;">
@@ -1399,7 +1444,7 @@
               <button class="btn-outline" id="loadAllBtn" onclick="appendBatch('streamContainer',9999)">展开全部 ${fl.length} 段</button>
             </div>
           </div>`;
-        mountStream('streamContainer', fl, false);
+        mountStream('streamContainer', fl, useMasonry);
         return;
       }
 
@@ -1539,7 +1584,9 @@
       document.getElementById('cnt-bm').textContent = bm.length;
       document.getElementById('grp-visual').textContent = D.photos.length + D.characters.length;
       document.getElementById('cnt-bg').textContent = D.backgrounds.length;
-      ['nature_light', 'scenic_city', 'tech_future', 'abstract_soft', 'geometry_motion', 'texture_surface', 'wall_minimal', 'history_culture'].forEach(g => {
+      const vertEl = document.getElementById('cnt-vbg-vert');
+      if (vertEl) vertEl.textContent = D.backgrounds.filter(x => x.orientation === 'vertical').length;
+      ['tcm_oriental', 'nature_light', 'scenic_city', 'tech_future', 'abstract_soft', 'geometry_motion', 'texture_surface', 'wall_minimal', 'history_culture'].forEach(g => {
         const el = document.getElementById('cnt-vbg-' + g);
         if (el) el.textContent = D.backgrounds.filter(x => x.bgGroup === g).length;
       });
