@@ -247,9 +247,41 @@ def main():
                 "relPath": rel_web, "absPath": str(p),
             })
 
-    # 5. Video Backgrounds & Overlays (keep relative to local server; large MP4s excluded from GitHub repo automatically)
+    # 5. Video Backdrops Module (300+ verified landscape HD from video_backdrops_manifest.json) + Overlays
+    vbg_manifest_path = VAULT / "data/video_backdrops_manifest.json"
     vid_rows = load_csv(ASSETS / "VIDEO_ASSETS_LEDGER.csv")
     backgrounds, overlays = [], []
+    vbg_groups = []
+    seen_bg_files = set()
+
+    if vbg_manifest_path.exists():
+        vbg_data = json.loads(vbg_manifest_path.read_text(encoding="utf-8"))
+        vbg_groups = vbg_data.get("groups", [])
+        for r in vbg_data.get("items", []):
+            fpath = Path(r["absPath"])
+            if not fpath.exists():
+                continue
+            seen_bg_files.add(r["filename"])
+            backgrounds.append({
+                "id": r["id"],
+                "filename": r["filename"],
+                "title": r.get("title") or r["filename"],
+                "bgGroup": r.get("bgGroup", "abstract_soft"),
+                "bgGroupZh": r.get("bgGroupZh", "柔和流光"),
+                "tag": f"{r.get('width', 1280)}×{r.get('height', 720)} · {r.get('duration', 0)}s",
+                "desc": f"{r.get('sourceSite', 'Stock')} · {r.get('bgGroupZh', '')}横屏高清动态视频背景（{r.get('sizeMb', 0)}MB）",
+                "sourceSite": r.get("sourceSite", "Mixkit"),
+                "width": r.get("width", 1280),
+                "height": r.get("height", 720),
+                "duration": r.get("duration", 0),
+                "blendMode": "normal",
+                "license": r.get("license", "免费商用免署名"),
+                "sizeMb": r.get("sizeMb", 0),
+                "relPath": r["relPath"],
+                "thumbPath": r.get("thumbPath", ""),
+                "absPath": str(fpath),
+            })
+
     seen_vid = set()
     for r in vid_rows:
         fn = r["filename"]
@@ -257,18 +289,29 @@ def main():
             continue
         seen_vid.add(fn)
         folder = r.get("folder", "backgrounds")
+        if folder == "backgrounds" and fn in seen_bg_files:
+            continue
         fpath = ASSETS / folder / fn
         if not fpath.exists():
             continue
         size_mb = round(fpath.stat().st_size / (1024 * 1024), 1)
         rel_p = sync_web_file(fpath, folder, max_mb=15.0)
-        item = {
-            "id": f"{'BG' if folder == 'backgrounds' else 'OV'}-{fn.split('.')[0]}",
-            "filename": fn, "title": r.get("category") or fn,
-            "blendMode": r.get("blend_mode", "normal"), "license": r.get("license_type", "Mixkit 免署名"),
-            "sizeMb": size_mb, "relPath": rel_p, "absPath": str(fpath),
-        }
-        (backgrounds if folder == "backgrounds" else overlays).append(item)
+        if folder == "overlays":
+            overlays.append({
+                "id": f"OV-{fn.split('.')[0]}",
+                "filename": fn, "title": r.get("category") or fn,
+                "blendMode": r.get("blend_mode", "screen"), "license": r.get("license_type", "Mixkit 免署名"),
+                "sizeMb": size_mb, "relPath": rel_p, "absPath": str(fpath),
+            })
+        elif not vbg_manifest_path.exists():
+            backgrounds.append({
+                "id": f"BG-{fn.split('.')[0]}",
+                "filename": fn, "title": r.get("category") or fn,
+                "bgGroup": "abstract_soft", "bgGroupZh": "柔和流光",
+                "sourceSite": r.get("source_site", "Mixkit"),
+                "blendMode": r.get("blend_mode", "normal"), "license": r.get("license_type", "Mixkit 免署名"),
+                "sizeMb": size_mb, "relPath": rel_p, "thumbPath": "", "absPath": str(fpath),
+            })
 
     # 6. SFX (13) & BGM (4)
     sfx_rows = load_csv(ASSETS / "sfx" / "SFX_LEDGER.csv")
@@ -333,6 +376,7 @@ def main():
             "usedCount": len(used_assets),
         },
         "usedAssets": used_assets,
+        "vbgGroups": vbg_groups,
         "characters": characters,
         "photos": photos,
         "lottie": lottie_list,

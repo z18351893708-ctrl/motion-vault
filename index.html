@@ -291,7 +291,7 @@
       display: flex; align-items: center; justify-content: center;
     }
     .stage.ratio-wide { aspect-ratio: 539 / 218; }
-    .stage.ratio-video { aspect-ratio: 16 / 10; }
+    .stage.ratio-video { aspect-ratio: 16 / 9; }
     .stage.ratio-square { aspect-ratio: 1 / 1; background: var(--stage-light); }
     .stage.ratio-tall { aspect-ratio: 4 / 5; background: var(--stage-light); }
     .stage.ratio-auto img { width: 100%; height: auto; display: block; max-height: 360px; object-fit: cover; }
@@ -301,6 +301,15 @@
     .stage img.fit-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
     .stage img.fit-contain { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; }
     .lottie-mount { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .vbg-hover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; pointer-events: none; }
+    .vbg-badge-bar {
+      position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .vbg-pill {
+      padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 600;
+      background: rgba(16, 20, 28, 0.80); color: #f4f6f9; letter-spacing: 0.01em;
+    }
 
     /* Minimal floating hover tools on top-right of stage */
     .stage-tools {
@@ -571,22 +580,54 @@
           </div>
         </div>
 
-        <!-- Collapsible Group 3: Video Backgrounds & Overlays -->
-        <div class="acc-group" data-group="video">
+        <!-- Dedicated Top-Level Module: Video Backdrops Module (300+ Landscape HD) -->
+        <div class="acc-group open" data-group="video">
           <button class="acc-trigger" onclick="toggleGroup(this)">
             <span class="acc-trigger-left">
               <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-              <span>动态视频与光效叠加</span>
+              <span>视频背景模块（横屏高清）</span>
             </span>
-            <span class="mono" id="grp-video">14</span>
+            <span class="mono" id="grp-video">0</span>
           </button>
           <div class="acc-panel">
-            <button class="nav-btn" data-tab="backgrounds">
-              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="17 9 22 6 22 18 17 15 17 9"/></svg><span>动态实拍视频背景</span></span>
+            <button class="nav-btn" data-tab="vbg_all">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="17 9 22 6 22 18 17 15 17 9"/></svg><span>全部视频背景</span></span>
               <span class="nav-cnt" id="cnt-bg">0</span>
             </button>
+            <button class="nav-btn" data-tab="vbg_nature_light">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg><span>自然景光</span></span>
+              <span class="nav-cnt" id="cnt-vbg-nature_light">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_scenic_city">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="m3 18 6-9 4 5 3-4 5 8H3z"/></svg><span>山河美景</span></span>
+              <span class="nav-cnt" id="cnt-vbg-scenic_city">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_tech_future">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg><span>科技未来</span></span>
+              <span class="nav-cnt" id="cnt-vbg-tech_future">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_abstract_soft">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M2 12c3-4 6-4 9 0s6 4 11 0"/></svg><span>柔和流光</span></span>
+              <span class="nav-cnt" id="cnt-vbg-abstract_soft">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_geometry_motion">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><polygon points="12 3 21 19 3 19 12 3"/></svg><span>几何动效</span></span>
+              <span class="nav-cnt" id="cnt-vbg-geometry_motion">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_texture_surface">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span>质感纹理</span></span>
+              <span class="nav-cnt" id="cnt-vbg-texture_surface">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_wall_minimal">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg><span>墙面光影</span></span>
+              <span class="nav-cnt" id="cnt-vbg-wall_minimal">0</span>
+            </button>
+            <button class="nav-btn" data-tab="vbg_history_culture">
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>历史文献</span></span>
+              <span class="nav-cnt" id="cnt-vbg-history_culture">0</span>
+            </button>
             <button class="nav-btn" data-tab="overlays">
-              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg><span>电影漏光与粒子叠加</span></span>
+              <span class="nav-btn-left"><svg class="svg-ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>电影漏光与粒子叠加</span></span>
               <span class="nav-cnt" id="cnt-ov">0</span>
             </button>
           </div>
@@ -997,7 +1038,20 @@
         stageHtml = `<div class="stage ${rCls}">${floatingTools(id)}<img class="${isMasonry ? '' : 'fit-cover'}" src="${it.relPath}" loading="lazy" alt="${esc(it.title)}"/></div>`;
       } else if (entry.kind === 'bg' || entry.kind === 'ov') {
         const isOv = entry.kind === 'ov';
-        stageHtml = `<div class="stage ratio-video">${floatingTools(id)}${isOv ? '<div class="blend-demo-bg">SCREEN OVERLAY</div>' : ''}<video class="${isOv ? 'overlay-vid' : ''}" src="${it.relPath}" muted loop playsinline autoplay preload="metadata"></video></div>`;
+        if (!isOv && it.thumbPath) {
+          const spec = it.width ? `${it.width}×${it.height} · ${it.duration || 0}s` : 'HD 16:9';
+          const srcName = it.sourceSite || 'Stock';
+          stageHtml = `<div class="stage ratio-video" data-vsrc="${esc(it.relPath)}" onmouseenter="startHoverVideo(this)" onmouseleave="stopHoverVideo(this)">
+            ${floatingTools(id)}
+            <img class="fit-cover" src="${it.thumbPath}" loading="lazy" alt="${esc(it.title)}"/>
+            <div class="vbg-badge-bar">
+              <span class="vbg-pill mono">${esc(spec)}</span>
+              <span class="vbg-pill">${esc(srcName)}</span>
+            </div>
+          </div>`;
+        } else {
+          stageHtml = `<div class="stage ratio-video">${floatingTools(id)}${isOv ? '<div class="blend-demo-bg">SCREEN OVERLAY</div>' : ''}<video class="${isOv ? 'overlay-vid' : ''}" src="${it.relPath}" muted loop playsinline autoplay preload="metadata"></video></div>`;
+        }
       }
 
       const title = it.title || it.nameZh || it.filename;
@@ -1224,7 +1278,7 @@
 
     function matchesSearch(e, q) {
       const it = e.item;
-      return `${e.cat} ${e.uid} ${it.title || ''} ${it.nameZh || ''} ${it.nameEn || ''} ${it.en || ''} ${it.tag || ''} ${it.subZh || ''} ${it.subCategory || ''} ${it.desc || ''} ${it.meaningZh || ''} ${it.filename || ''}`.toLowerCase().includes(q.toLowerCase());
+      return `${e.cat} ${e.uid} ${it.title || ''} ${it.bgGroupZh || ''} ${it.sourceSite || ''} ${it.nameZh || ''} ${it.nameEn || ''} ${it.en || ''} ${it.tag || ''} ${it.subZh || ''} ${it.subCategory || ''} ${it.desc || ''} ${it.meaningZh || ''} ${it.filename || ''}`.toLowerCase().includes(q.toLowerCase());
     }
 
     function renderView() {
@@ -1316,11 +1370,36 @@
         mountStream('streamContainer', fl, true); return;
       }
 
-      if (currentTab === 'backgrounds' || currentTab === 'overlays') {
+      if (currentTab === 'vbg_all' || currentTab.startsWith('vbg_') || currentTab === 'backgrounds' || currentTab === 'overlays') {
         const isOv = currentTab === 'overlays';
-        const list = ALL_ITEMS.filter(x => x.kind === (isOv ? 'ov' : 'bg'));
-        root.innerHTML = `<div class="page-header"><div><h1 class="serif">${isOv ? `电影漏光与粒子叠加 (${list.length})` : `动态实拍视频背景 (${list.length})`}</h1><p>Mixkit 免署名高清实拍视频，自动循环播放。</p></div></div>
-          <div class="catalog-grid">${list.map(e => renderEditorialCard(e, false)).join('')}</div>`;
+        if (isOv) {
+          const list = ALL_ITEMS.filter(x => x.kind === 'ov');
+          root.innerHTML = `<div class="page-header"><div><h1 class="serif">电影漏光与粒子叠加 (${list.length})</h1><p>Screen 滤色透明叠加光效，适配暗场/转场氛围提升。</p></div></div>
+            <div class="catalog-grid">${list.map(e => renderEditorialCard(e, false)).join('')}</div>`;
+          return;
+        }
+        const grpId = (currentTab === 'vbg_all' || currentTab === 'backgrounds') ? 'ALL' : currentTab.replace('vbg_', '');
+        const allBg = ALL_ITEMS.filter(x => x.kind === 'bg' && (grpId === 'ALL' || x.item.bgGroup === grpId));
+        const grpMeta = (D.vbgGroups || []).find(g => g.id === grpId);
+        const sources = ['ALL', ...Array.from(new Set(allBg.map(x => x.item.sourceSite || 'Mixkit')))];
+        const fl = activeSubFilter === 'ALL' ? allBg : allBg.filter(x => (x.item.sourceSite || 'Mixkit') === activeSubFilter);
+        const heading = grpId === 'ALL'
+          ? `视频背景模块 · 全部横屏高清 (${fl.length}/${allBg.length})`
+          : `${grpMeta ? grpMeta.zh : grpId} · 横屏高清背景 (${fl.length}/${allBg.length})`;
+        const subDesc = grpId === 'ALL'
+          ? '严格筛选横屏高清（≥1280×720）无水印商用动态视频背景，悬停卡片即时流畅预览，点击全屏高清播放。'
+          : `${grpMeta ? grpMeta.desc + ' · ' : ''}悬停卡片即时动态预览，点击全屏播放并查看原始分辨率与路径。`;
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">${heading}</h1><p>${subDesc}</p></div></div>
+          <div class="filter-strip">${sources.map(s => `<button class="chip ${activeSubFilter === s ? 'active' : ''}" onclick="setSubFilter('${jsEsc(s)}')">${s === 'ALL' ? '全部来源 · ' + allBg.length : s + ' · ' + allBg.filter(x => (x.item.sourceSite || 'Mixkit') === s).length}</button>`).join('')}</div>
+          <div class="catalog-grid" id="streamContainer"></div>
+          <div class="load-more-wrap" id="scrollSentinel">
+            <div id="loadMoreStatus" style="font-size:12.5px;color:var(--ink-muted);"></div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn-outline" id="loadMoreBtn" onclick="appendBatch('streamContainer')">加载更多</button>
+              <button class="btn-outline" id="loadAllBtn" onclick="appendBatch('streamContainer',9999)">展开全部 ${fl.length} 段</button>
+            </div>
+          </div>`;
+        mountStream('streamContainer', fl, false);
         return;
       }
 
@@ -1362,6 +1441,21 @@
             </div>
           </div>`;
       }
+    }
+
+    function startHoverVideo(el) {
+      if (!el || el.querySelector('video.vbg-hover-video')) return;
+      const src = el.dataset.vsrc; if (!src) return;
+      const v = document.createElement('video');
+      v.className = 'vbg-hover-video';
+      v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+      el.appendChild(v);
+      v.play().catch(() => {});
+    }
+    function stopHoverVideo(el) {
+      if (!el) return;
+      const v = el.querySelector('video.vbg-hover-video');
+      if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} v.remove(); }
     }
 
     function setSubFilter(s) { activeSubFilter = s; renderView(); }
@@ -1445,6 +1539,10 @@
       document.getElementById('cnt-bm').textContent = bm.length;
       document.getElementById('grp-visual').textContent = D.photos.length + D.characters.length;
       document.getElementById('cnt-bg').textContent = D.backgrounds.length;
+      ['nature_light', 'scenic_city', 'tech_future', 'abstract_soft', 'geometry_motion', 'texture_surface', 'wall_minimal', 'history_culture'].forEach(g => {
+        const el = document.getElementById('cnt-vbg-' + g);
+        if (el) el.textContent = D.backgrounds.filter(x => x.bgGroup === g).length;
+      });
       document.getElementById('cnt-ov').textContent = D.overlays.length;
       document.getElementById('grp-video').textContent = D.backgrounds.length + D.overlays.length;
       document.getElementById('cnt-sfx').textContent = D.sfx.length;
