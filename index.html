@@ -340,6 +340,18 @@
     .blend-demo-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, #2a3345 0%, #101218 80%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.2); font-weight: 800; font-size: 13px; letter-spacing: 2px; }
     .overlay-vid { position: relative; z-index: 2; mix-blend-mode: screen; }
 
+    .prompt-preview-box {
+      background: var(--stage-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      word-break: break-all;
+      user-select: all;
+    }
+
     /* Used Video Provenance Banner inside Used Assets view */
     .used-video-note {
       margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border);
@@ -999,9 +1011,55 @@
     // ================================================================
     // 3. EDITORIAL CARD RENDERERS (Organic proportions, zero button clutter)
     // ================================================================
+    function buildAssetPrompt(entry) {
+      const it = entry.item;
+      const uid = entry.uid;
+      const title = it.title || it.nameZh || it.filename || uid;
+      if (entry.kind === 'lottie') {
+        return `请在视频中直接调用 Motion Vault 矢量动画【${uid} · ${title}】（文件：${it.absPath}），先执行 vault_bridge.py stage ${uid}，再用 <VaultLottieBadge src="vault/${it.filename}" /> 原生渲染叠加到对应镜头，并在成片后执行 vault_bridge.py log-used 记录使用。`;
+      }
+      if (entry.kind === 'bg') {
+        const ori = it.orientation === 'vertical' ? '竖屏 9:16' : '横屏 16:9';
+        return `请在视频中直接调用 Motion Vault 高清视频背景【${uid} · ${title}】（${ori} ${it.width || ''}×${it.height || ''}，文件：${it.absPath}），先执行 vault_bridge.py stage ${uid}，再放入 <VideoBackdropLayer /> 作为当镜动态背景，并记录到 used_assets.json。`;
+      }
+      if (entry.kind === 'ov') {
+        return `请在视频中直接调用 Motion Vault 滤色光效叠加【${uid} · ${title}】（Screen 混合模式，文件：${it.absPath}），执行 vault_bridge.py stage ${uid} 后以 mixBlendMode="screen" 叠加到目标镜头并记录已用。`;
+      }
+      if (entry.kind === 'profx') {
+        const srcMap = { ai: 'fx_ai.js', image: 'fx_img.js', vector: 'fx_vec.js' };
+        return `请在视频中直接调用 Motion Vault 原创 60fps 动效【${uid} · ${title}】（源码：/Volumes/扩展存储/antigravity/motion-vault/${srcMap[it.sub] || 'pro_fx_engine.js'} #${it.num}，效果：${it.desc || title}），在 Remotion 对应镜头中 1:1 复刻渲染该动态特效，并记录到 used_assets.json。`;
+      }
+      if (entry.kind === 'mp') {
+        return `请在视频中直接调用 Motion Vault 动效词典【${uid} · ${it.nameZh} (${it.nameEn})】（pack: ${it.pack} #${it.cellIndex}），按该动效的物理运动与节奏（${it.askZh || it.meaningZh}）在 Remotion 目标镜头中原生实现并叠加，并记录到 used_assets.json。`;
+      }
+      if (entry.kind === 'char') {
+        return `请在视频中直接调用 Motion Vault 人物立绘【${uid} · ${title}】（文件：${it.absPath}），执行 vault_bridge.py stage ${uid}（优先使用透明抠图 _cutout.png）放进人物讲解舞台，并记录到 used_assets.json。`;
+      }
+      if (entry.kind === 'photo') {
+        return `请在视频中直接调用 Motion Vault 高清视觉图【${uid} · ${title}】（文件：${it.absPath}），执行 vault_bridge.py stage ${uid} 挂载进 Remotion 对应画面（配缓慢 Ken Burns 推镜），并记录到 used_assets.json。`;
+      }
+      if (entry.kind === 'sfx') {
+        return `请在视频关键切点调用 Motion Vault 拟真音效【${uid} · ${it.categoryZh || it.filename}】（文件：${it.absPath}），执行 vault_bridge.py stage ${uid} 后与视觉动效同帧对齐混音，并记录到 used_assets.json。`;
+      }
+      if (entry.kind === 'bgm') {
+        return `请使用 Motion Vault 商用配乐【${uid} · ${title}】（${it.bpm || ''}，文件：${it.absPath}）作为主 BGM，执行 vault_bridge.py stage ${uid} 并做人声侧链闪避与 -14 LUFS 母带处理，并记录到 used_assets.json。`;
+      }
+      return `请在视频中直接调用 Motion Vault 素材【${uid} · ${title}】（${it.absPath || it.relPath || ''}）。`;
+    }
+
+    function copyAssetPrompt(uid, ev) {
+      if (ev) ev.stopPropagation();
+      const entry = ITEM_BY_ID.get(uid);
+      if (!entry) return;
+      copyText(buildAssetPrompt(entry), '✓ 已复制调用提示词！直接粘贴给 Antigravity 即可调用');
+    }
+
     function floatingTools(id) {
       const st = favSet.has(id), us = usedMap.has(id);
       return `<div class="stage-tools">
+        <button class="tool-dot" title="一键复制调用提示词" onclick="copyAssetPrompt('${jsEsc(id)}', event)">
+          <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
         <button class="tool-dot js-star-btn ${st ? 'on-star' : ''}" title="收藏素材" onclick="toggleFav('${jsEsc(id)}', event)">
           <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </button>
@@ -1112,6 +1170,7 @@
       const title = it.title || it.nameZh || it.filename;
       const desc = it.desc || it.meaningZh || it.usage || 'Antigravity 剪辑引擎可按剧本情绪自动匹配并调用此资产。';
       const pathText = it.absPath || it.relPath || it.id;
+      const promptText = buildAssetPrompt(entry);
 
       document.getElementById('lightboxContent').innerHTML = `
         <div class="lightbox-stage" style="${entry.kind === 'lottie' || entry.kind === 'char' ? 'background:var(--stage-light);' : ''}">${media}</div>
@@ -1126,12 +1185,14 @@
           <p style="font-size:13.5px;color:var(--ink-2);line-height:1.6;">${esc(desc)}</p>
           ${usedInfo ? `<div style="font-size:12px;color:var(--pine);background:var(--pine-soft);padding:8px 12px;border-radius:8px;font-weight:600;">已调用记录：${esc(usedInfo.video)} · ${esc(usedInfo.note)}（${esc(usedInfo.usedAt)}）</div>` : ''}
           <div style="font-size:12px;color:var(--ink-muted);" class="mono">索引路径：${esc(pathText)}</div>
+          <div class="prompt-preview-box">${esc(promptText)}</div>
           <div class="lightbox-foot">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn-outline" onclick="toggleFav('${jsEsc(uid)}');openLightbox('${jsEsc(uid)}')">${st ? '★ 已在收藏夹' : '☆ 加入收藏夹'}</button>
               <button class="btn-outline" onclick="toggleUsed('${jsEsc(uid)}').then(()=>openLightbox('${jsEsc(uid)}'))">${us ? '✓ 已标记用过' : '○ 标记为已用'}</button>
+              <button class="btn-outline" onclick="copyText('${jsEsc(uid)} ${jsEsc(title)}', '已复制素材编号')">复制编号</button>
             </div>
-            <button class="btn-outline" onclick="copyText('${jsEsc(uid)} ${jsEsc(title)}', '已复制素材编号（可选指定）')">复制编号</button>
+            <button class="btn-ink" onclick="copyAssetPrompt('${jsEsc(uid)}')">一键复制调用提示词</button>
           </div>
         </div>`;
 
@@ -1572,6 +1633,8 @@
       CURATED_MASONRY = buildCuratedMasonry(ALL_ITEMS);
 
       document.getElementById('cnt-all').textContent = ALL_ITEMS.length;
+      const si = document.getElementById('searchInput');
+      if (si) si.placeholder = `全局秒搜 ${ALL_ITEMS.length} 项资产：Lottie、中医竖屏、视频背景、动效、音效…`;
       document.getElementById('cnt-used').textContent = usedMap.size;
       document.getElementById('cnt-fav').textContent = favSet.size;
       document.getElementById('cnt-lottie').textContent = D.lottie.length;
