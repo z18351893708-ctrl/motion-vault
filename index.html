@@ -89,25 +89,56 @@
     }
     #authScreen.hidden { display: none; }
     .auth-shell {
-      width: 100%; max-width: 840px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1.08fr;
+      width: 100%; max-width: 920px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1.08fr 1fr;
       box-shadow: 0 32px 72px -24px rgba(22, 21, 18, 0.24);
     }
     .auth-editorial {
-      background: #181714; color: #f3efe6; padding: 40px 34px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      background: radial-gradient(circle at 85% 15%, rgba(196, 62, 41, 0.22), transparent 52%), #161512;
+      color: #f3efe6; padding: 38px 34px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
     }
-    .auth-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
-    .seal-dot { width: 11px; height: 11px; border-radius: 50%; background: #c43e29; }
-    .auth-editorial h1 { font-size: 32px; line-height: 1.24; margin: 22px 0 14px 0; font-weight: 700; }
-    .auth-editorial p { font-size: 13.5px; color: #b9b2a4; line-height: 1.7; }
+    .auth-mark { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 800; font-size: 14px; }
+    .auth-mark-left { display: flex; align-items: center; gap: 10px; }
+    .auth-ver-pill {
+      font-size: 11px; font-weight: 700; color: #e2dcd0;
+      border: 1px solid rgba(243, 239, 230, 0.22); padding: 2px 9px; border-radius: 99px;
+    }
+    .seal-dot { width: 11px; height: 11px; border-radius: 50%; background: #c43e29; flex-shrink: 0; }
+    .auth-editorial h1 { font-size: 30px; line-height: 1.24; margin: 18px 0 12px 0; font-weight: 700; letter-spacing: -0.02em; }
+    .auth-editorial p { font-size: 13.5px; color: #b9b2a4; line-height: 1.68; }
+    .auth-pillars { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .auth-pillar { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: #ddd7ca; line-height: 1.5; }
+    .auth-pillar svg { width: 15px; height: 15px; stroke: #e3705b; fill: none; stroke-width: 2; flex-shrink: 0; margin-top: 2px; }
     .auth-ledger {
-      margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(243, 239, 230, 0.14);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; color: #cfc9bc;
+      padding-top: 16px; border-top: 1px solid rgba(243, 239, 230, 0.14);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: 11.5px; color: #cfc9bc;
     }
-    .auth-ledger strong { display: block; font-size: 20px; color: #f3efe6; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .auth-ledger strong { display: block; font-size: 18px; color: #f3efe6; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
 
-    .auth-form-pane { padding: 38px 34px; display: flex; flex-direction: column; justify-content: center; }
+    .auth-form-pane { padding: 36px 34px; display: flex; flex-direction: column; justify-content: center; }
+    .auth-pane-head { margin-bottom: 18px; }
+    .auth-pane-head h2 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
+    .auth-pane-head p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 42px; }
+    .pw-eye {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; color: var(--ink-muted); cursor: pointer;
+      padding: 4px; display: flex; align-items: center; justify-content: center;
+    }
+    .pw-eye:hover { color: var(--ink); }
+    .auth-divider {
+      display: flex; align-items: center; gap: 10px; margin: 16px 0 12px 0;
+      font-size: 11.5px; color: var(--ink-muted);
+    }
+    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .btn-guest {
+      width: 100%; background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-guest:hover { border-color: var(--accent); background: var(--surface); }
     .auth-tabs { display: flex; gap: 4px; background: var(--surface-soft); padding: 4px; border-radius: 10px; margin-bottom: 22px; }
     .auth-tab {
       flex: 1; border: none; background: transparent; color: var(--ink-muted); font-size: 13px; font-weight: 700;
@@ -242,11 +273,32 @@
     .page-header h1 { font-size: 28px; font-weight: 700; line-height: 1.2; }
     .page-header p { font-size: 13.5px; color: var(--ink-muted); max-width: 66ch; margin-top: 5px; line-height: 1.55; }
 
-    .filter-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .filter-strip {
+      display: flex; flex-wrap: nowrap; gap: 7px; margin-bottom: 20px;
+      overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
     .chip {
       border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
       font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 99px; cursor: pointer;
-      transition: all 0.14s;
+      transition: all 0.14s; white-space: nowrap; flex-shrink: 0;
+    }
+    .intro-ledger {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      margin-bottom: 18px; overflow: hidden;
+    }
+    .intro-col { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+    .intro-col + .intro-col { border-left: 1px solid var(--border); }
+    .intro-col-title {
+      font-size: 13px; font-weight: 700; color: var(--ink);
+      display: flex; align-items: center; gap: 7px;
+    }
+    .intro-col-title svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .intro-col-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+    @media (max-width: 900px) {
+      .intro-ledger { grid-template-columns: 1fr; }
+      .intro-col + .intro-col { border-left: none; border-top: 1px solid var(--border); }
     }
     .chip:hover { border-color: var(--ink); color: var(--ink); }
     .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -320,10 +372,17 @@
     }
     .pin-card:hover .stage-tools, .pin-card.is-starred .stage-tools, .pin-card.is-used .stage-tools { opacity: 1; }
     .tool-dot {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(20, 19, 17, 0.78); color: #f3efe6; backdrop-filter: blur(8px);
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 19, 17, 0.80); color: #f3efe6; backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
+    .tool-copy-pill {
+      height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(196, 62, 41, 0.92); color: #fff; backdrop-filter: blur(8px);
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .tool-copy-pill:hover { background: var(--accent); transform: scale(1.03); }
     .tool-dot:hover { background: var(--ink); transform: scale(1.06); }
     .tool-dot.on-star { background: var(--accent); color: #fff; border-color: var(--accent); }
     .tool-dot.on-used { background: var(--pine); color: #fff; border-color: var(--pine); }
@@ -472,19 +531,40 @@
     <div class="auth-shell">
       <div class="auth-editorial">
         <div>
-          <div class="auth-mark"><span class="seal-dot"></span>Motion Vault · 导演档案馆</div>
-          <h1 class="serif">为你的 AI 自动剪辑<br/>准备好的灵感弹药库</h1>
-          <p>所有动效、Lottie 矢量动画、哲学名画、虚拟人物与国内地标均已结构化入库。剪辑时由 Antigravity 自动按剧本直接调用，你只需随时浏览、收藏、回看用过的素材或随手收录新灵感。</p>
+          <div class="auth-mark">
+            <span class="auth-mark-left"><span class="seal-dot"></span>Motion Vault</span>
+            <span class="auth-ver-pill mono">v1.0 · V5</span>
+          </div>
+          <h1 class="serif">开源免费商用<br/>视频动效与视觉素材总库</h1>
+          <p>收录 1,540 项零重复矢量动画、60fps 原创代码动效、高清视频背景、人物立绘与拟真音效。支持公网 HTTPS 直链拉取原文件与单文件即用 HTML 导出。</p>
+          <div class="auth-pillars">
+            <div class="auth-pillar">
+              <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span><strong>公网直链拉取原文件</strong>：Lottie、立绘、摄影图与音视频均可直接 fetch / curl，告别 AI 瞎画降质</span>
+            </div>
+            <div class="auth-pillar">
+              <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span><strong>438 款 60fps 动效源码 + 即用 HTML</strong>：复制即在豆包、浏览器或 Remotion 中 1:1 流畅运行</span>
+            </div>
+            <div class="auth-pillar">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span><strong>收藏夹整套打包</strong>：勾选一组动效、背景与音效，一键打包发送给团队成员或任意 AI</span>
+            </div>
+          </div>
         </div>
         <div class="auth-ledger">
-          <div><strong id="authTotalNum">1540</strong>全场景免费商用资产</div>
-          <div><strong id="authLottieNum">255</strong>LottieFiles 矢量动画</div>
-          <div><strong id="authFxNum">438</strong>零重复动效与词典</div>
-          <div><strong id="authMediaNum">827</strong>视频背景与视觉人文</div>
+          <div><strong id="authTotalNum">1540</strong>总可用资产</div>
+          <div><strong id="authLottieNum">255</strong>Lottie 矢量</div>
+          <div><strong id="authFxNum">438</strong>60fps 动效</div>
+          <div><strong id="authMediaNum">827</strong>视频与视觉</div>
         </div>
       </div>
 
       <div class="auth-form-pane">
+        <div class="auth-pane-head">
+          <h2 class="serif">进入素材档案馆</h2>
+          <p>邮箱登录可跨端同步收藏夹、调用记录与本地上传；也可免登录直接预览并拉取公开素材。</p>
+        </div>
         <div class="auth-tabs">
           <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">邮箱登录</button>
           <button class="auth-tab" id="tabRegBtn" onclick="switchAuthMode('register')">邮箱注册</button>
@@ -500,11 +580,21 @@
           </div>
           <div class="field">
             <label>密码</label>
-            <input id="authPassword" type="password" required minlength="6" placeholder="输入密码（至少 6 位）" autocomplete="current-password" />
+            <div class="pw-wrap">
+              <input id="authPassword" type="password" required minlength="6" placeholder="输入密码（至少 6 位）" autocomplete="current-password" />
+              <button class="pw-eye" type="button" onclick="toggleAuthPw()" aria-label="显示或隐藏密码" title="显示/隐藏密码">
+                <svg class="svg-ic" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
           </div>
           <div class="auth-err" id="authError"></div>
           <button class="btn-ink" type="submit" id="authSubmitBtn">邮箱登录</button>
         </form>
+        <div class="auth-divider">或</div>
+        <button class="btn-guest" type="button" onclick="enterGuestMode()">
+          免登录先逛逛馆藏（可预览与复制拉取）
+          <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -549,9 +639,9 @@
       <div class="aside-top">
         <div class="brand-row">
           <div class="brand-name serif"><span class="seal-dot"></span>Motion Vault</div>
-          <span class="mono" style="font-size:11px;color:var(--ink-muted);" id="verTag">V5</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-muted);" id="verTag">v1.0 · V5</span>
         </div>
-        <div class="brand-desc">Antigravity 剪辑引擎直连素材档案馆</div>
+        <div class="brand-desc">免费商用视频动效与视觉资产总库 · 支持直链拉取</div>
       </div>
 
       <div class="aside-scroll">
@@ -838,10 +928,6 @@
     async function ensureLocalDemoUser() {
       let arr = [];
       try { arr = JSON.parse(localStorage.getItem(LS_USERS) || '[]'); } catch (e) {}
-      if (!arr.some(u => u.username === 'creator')) {
-        arr.push({ username: 'creator', displayName: '主理人 Creator', email: 'creator@motionvault.local', pwHash: await sha256Hex('mv_salt::Vault2026!'), role: 'owner' });
-        localStorage.setItem(LS_USERS, JSON.stringify(arr));
-      }
       return arr;
     }
     function switchAuthMode(m) {
@@ -905,6 +991,13 @@
       }
     }
 
+    function toggleAuthPw() {
+      const inp = document.getElementById('authPassword');
+      if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+    function enterGuestMode() {
+      enterApp({ username: 'guest', displayName: '游客预览', email: '', role: 'guest' }, 'guest', '');
+    }
     function enterApp(user, mode, token) {
       currentUser = user; sessionMode = mode || 'static'; sessionToken = token || '';
       syncUserUI();
@@ -913,9 +1006,12 @@
       initVaultApp();
     }
     function syncUserUI() {
-      const name = currentUser.displayName || currentUser.username || 'creator';
+      const isGuest = currentUser.role === 'guest';
+      const name = isGuest ? '游客预览' : (currentUser.displayName || currentUser.username || 'creator');
       document.getElementById('uiUserName').textContent = name;
-      document.getElementById('uiAvatar').textContent = name.charAt(0).toUpperCase();
+      document.getElementById('uiAvatar').textContent = isGuest ? '访' : name.charAt(0).toUpperCase();
+      const sub = document.querySelector('#acctNavBtn .acct-sub');
+      if (sub) sub.textContent = isGuest ? '点击邮箱登录' : '我的账户管理';
     }
     async function handleLogout() {
       try { if (sessionMode === 'server' && sessionToken) await tryServerApi('./api/auth/logout', 'POST', {}, sessionToken); } catch (e) {}
@@ -1613,8 +1709,9 @@
     function floatingTools(id) {
       const st = favSet.has(id), us = usedMap.has(id);
       return `<div class="stage-tools">
-        <button class="tool-dot" title="一键复制原素材拉取 / 调用指令" onclick="copyAssetPrompt('${jsEsc(id)}', event, 'pull')">
-          <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <button class="tool-copy-pill" title="一键复制原素材拉取指令" onclick="copyAssetPrompt('${jsEsc(id)}', event, 'pull')">
+          <svg class="svg-ic" style="width:12px;height:12px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          拉取
         </button>
         <button class="tool-dot js-star-btn ${st ? 'on-star' : ''}" title="收藏素材" onclick="toggleFav('${jsEsc(id)}', event)">
           <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1835,6 +1932,16 @@
     }
 
     function renderAccountView(root) {
+      if (currentUser.role === 'guest') {
+        root.innerHTML = `<div class="page-header">
+          <div>
+            <h1 class="serif">当前为免登录游客预览模式</h1>
+            <p>使用邮箱登录或注册账号后，可同步个人收藏夹、已用素材记录，以及管理个人资料与上传本地新素材。</p>
+          </div>
+          <button class="btn-ink" style="width:auto;padding:10px 20px;" onclick="handleLogout()">前往邮箱登录 / 注册</button>
+        </div>`;
+        return;
+      }
       const curTheme = document.documentElement.getAttribute('data-theme') || 'atelier';
       root.innerHTML = `
         <div class="page-header">
@@ -1956,11 +2063,39 @@
       if (currentTab === 'overview') {
         const cats = ['ALL', 'LottieFiles矢量动画', '哲学与思想人文', '人物形象与立绘', '国内与世界地标', 'AI教学动效', '图片动态化', '原创矢量动效', '动态图形与词典', '电脑与AI实拍', '物品隐喻特写', '财经与情绪空镜', '动态视频背景', '电影漏光叠加', '拟真音效', '商用配乐'];
         const list = overviewFilter === 'ALL' ? CURATED_MASONRY : CURATED_MASONRY.filter(x => x.cat === overviewFilter);
+        const base = getVaultBaseUrl();
         root.innerHTML = `
           <div class="page-header">
             <div>
-              <h1 class="serif">全部馆藏 · 灵感瀑布流</h1>
-              <p>共 ${ALL_ITEMS.length} 项零重复资产，按自然比例自由排布。Antigravity 在为你剪辑每一条视频时将直接从此库智能检索调用，点击任意卡片可全屏检视。</p>
+              <h1 class="serif">Motion Vault 开源素材总库 · 灵感瀑布流</h1>
+              <p>共收录 ${ALL_ITEMS.length} 项免费商用、零重复视觉与动效资产。点击任意卡片右上角「拉取」或打开详情弹窗，即可直接获取公网 HTTPS 原文件直链、单文件可运行 HTML 与豆包/做图通用提示词。</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-outline" onclick="copyText('${jsEsc(base + '/data/catalog.json')}', '已复制全库静态目录 API 地址')">复制目录 API (catalog.json)</button>
+              <button class="btn-outline" onclick="document.querySelector('[data-tab=fonts_github]').click()">接入与调用指南</button>
+            </div>
+          </div>
+          <div class="intro-ledger">
+            <div class="intro-col">
+              <div class="intro-col-title">
+                <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                1. 直接拉取原版素材
+              </div>
+              <div class="intro-col-desc">255 项 Lottie JSON、人物立绘、摄影图与音效支持公网 HTTPS 直链拉取，让其他 AI 直接用原件，不再重画降质。</div>
+            </div>
+            <div class="intro-col">
+              <div class="intro-col-title">
+                <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                2. 复制即用 HTML / 1:1 源码
+              </div>
+              <div class="intro-col-desc">438 款 60fps 动效与 Lottie 支持一键导出单文件 HTML，贴到豆包、ChatGPT 或浏览器中 1:1 原版跑通。</div>
+            </div>
+            <div class="intro-col">
+              <div class="intro-col-title">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                3. 收藏夹整套配方打包
+              </div>
+              <div class="intro-col-desc">点亮卡片星标挑选一组动效、背景与配乐，到左侧「我的收藏夹」一键打包发送给团队或 AI 开剪。</div>
             </div>
           </div>
           <div class="filter-strip">
@@ -2121,22 +2256,22 @@
       }
 
       if (currentTab === 'fonts_github') {
-        root.innerHTML = `<div class="page-header"><div><h1 class="serif">免费商用字体与 GitHub Pages 发布</h1><p>全站已采用相对路径打包，可直接推送到你的 GitHub 仓库开启免费公网访问。</p></div></div>
+        const base = getVaultBaseUrl();
+        root.innerHTML = `<div class="page-header"><div><h1 class="serif">接入指南、免费商用字体与 GitHub 公网库</h1><p>全库已开源发布到 GitHub Pages，任何外部 AI、剪辑工程与团队成员都可以直接通过 HTTPS 拉取原版资产。</p></div></div>
           <div class="acct-layout">
+            <div class="panel-sheet"><h2 class="serif">公网 HTTPS 直拉地址（已上线）</h2>
+              <p class="hint" style="line-height:1.85;">
+                在线网页：<a href="https://z18351893708-ctrl.github.io/motion-vault/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">https://z18351893708-ctrl.github.io/motion-vault/</a><br/>
+                GitHub 仓库：<a href="https://github.com/z18351893708-ctrl/motion-vault" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">z18351893708-ctrl/motion-vault</a><br/>
+                全库检索目录 API：<code class="mono">${esc(base)}/data/catalog.json</code><br/>
+                本机原片拉取 API（含 537 段大视频）：<code class="mono">http://127.0.0.1:8765/motion-vault/api/raw/&lt;ID&gt;</code>
+              </p>
+              <button class="btn-outline" onclick="copyText('${jsEsc(base + '/data/catalog.json')}', '已复制 catalog.json 公网索引链接')">复制目录 API 链接</button>
+            </div>
             <div class="panel-sheet"><h2 class="serif">SIL OFL 1.1 免费商用字体</h2>
               <div style="font-size:24px;font-weight:800;margin:10px 0;">思源黑体 Bold · AI 教学与财经口播</div>
               <div class="serif" style="font-size:24px;font-weight:700;margin:10px 0;">思源宋体 Bold · 未经审视的人生不值得过</div>
-              <p class="hint" style="margin-top:12px;">已内置于 <code>auto-edit/assets/fonts/</code>，中英文商用 100% 免费无侵权风险。</p>
-            </div>
-            <div class="panel-sheet"><h2 class="serif">三步发布到 GitHub Pages</h2>
-              <p class="hint" style="line-height:1.8;">
-                1. 在 GitHub 新建仓库（例如 <code>motion-vault</code>）<br/>
-                2. 终端执行：<br/>
-                <code class="mono">cd /Volumes/扩展存储/antigravity/motion-vault</code><br/>
-                <code class="mono">git remote add origin https://github.com/你的用户名/motion-vault.git</code><br/>
-                <code class="mono">git push -u origin main</code><br/>
-                3. 在仓库 Settings → Pages → Source 选 <b>GitHub Actions</b>，1 分钟即可公网访问。
-              </p>
+              <p class="hint" style="margin-top:12px;">中英文商用 100% 免费无侵权风险，可放心用于公众号、抖音、B 站与 YouTube 商业成片。</p>
             </div>
           </div>`;
       }
