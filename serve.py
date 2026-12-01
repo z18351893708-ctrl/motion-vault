@@ -15,12 +15,15 @@ import base64
 import hashlib
 import hmac
 import json
+import mimetypes
 import os
 import re
 import secrets
 import subprocess
 import sys
+import threading
 import time
+import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -30,7 +33,145 @@ ASSETS = ROOT / "auto-edit/assets"
 USERS_FILE = VAULT / "data/users.json"
 MANIFEST_FILE = VAULT / "data/v3_manifest.json"
 USED_FILE = VAULT / "data/used_assets.json"
+SYNC_STATUS_FILE = VAULT / "data/sync_status.json"
 SESSIONS = {}  # token -> {username, email, role, exp}
+BUILD_LOCK = threading.Lock()
+WATCHER_STATE = {"syncCount": 0, "lastSyncAt": "", "lastError": ""}
+
+
+def compute_source_signature() -> tuple[int, float]:
+    """Quick snapshot (file_count, latest_mtime) across asset dirs and vault manifests."""
+    count = 0
+    latest = 0.0
+    watch_paths = [
+        ASSETS / "lottie",
+        ASSETS / "characters",
+        ASSETS / "photos",
+        ASSETS / "overlays",
+        ASSETS / "sfx",
+        ASSETS / "bgm",
+        ASSETS / "backgrounds",
+    ]
+    for d in watch_paths:
+        if not d.exists():
+            continue
+        for root_dir, _dirs, files in os.walk(d):
+            for fn in files:
+                if fn.startswith("."):
+                    continue
+                fp = os.path.join(root_dir, fn)
+                try:
+                    st = os.stat(fp)
+                    count += 1
+                    if st.st_mtime > latest:
+                        latest = st.st_mtime
+                except OSError:
+                    pass
+    for fp in [
+        MANIFEST_FILE,
+        VAULT / "data/video_backdrops_manifest.json",
+        USED_FILE,
+        VAULT / "fx_ai.js",
+        VAULT / "fx_img.js",
+        VAULT / "fx_vec.js",
+        VAULT / "build_data.py",
+    ]:
+        if fp.exists():
+            try:
+                st = fp.stat()
+                count += 1
+                if st.st_mtime > latest:
+                    latest = st.st_mtime
+            except OSError:
+                pass
+    return count, round(latest, 3)
+
+
+def run_build_data(reason: str = "auto") -> dict:
+    with BUILD_LOCK:
+        proc = subprocess.run(
+            [sys.executable, str(VAULT / "build_data.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        WATCHER_STATE["syncCount"] += 1
+        WATCHER_STATE["lastSyncAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+        if proc.returncode != 0:
+            WATCHER_STATE["lastError"] = (proc.stderr or proc.stdout or "build failed")[-300:]
+        else:
+            WATCHER_STATE["lastError"] = ""
+        status = {}
+        if SYNC_STATUS_FILE.exists():
+            try:
+                status = json.loads(SYNC_STATUS_FILE.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        status.update({
+            "ok": proc.returncode == 0,
+            "reason": reason,
+            "syncCount": WATCHER_STATE["syncCount"],
+            "lastSyncAt": WATCHER_STATE["lastSyncAt"],
+            "lastError": WATCHER_STATE["lastError"],
+        })
+        return status
+
+
+def load_vault_data_dict() -> dict:
+    vjs = VAULT / "data/vault_data.js"
+    if not vjs.exists():
+        return {}
+    raw = vjs.read_text(encoding="utf-8")
+    prefix = "window.VAULT_DATA = "
+    if raw.startswith(prefix):
+        raw = raw[len(prefix):]
+    return json.loads(raw.rstrip(";\n "))
+
+
+def find_asset_by_uid(uid: str):
+    data = load_vault_data_dict()
+    for kind, key in [
+        ("lottie", "lottie"), ("char", "characters"), ("photo", "photos"),
+        ("bg", "backgrounds"), ("ov", "overlays"), ("sfx", "sfx"), ("bgm", "bgm"),
+    ]:
+        for x in data.get(key, []):
+            if x.get("id") == uid:
+                return kind, x
+    for x in data.get("motionPrompt", []):
+        if f"MP-{x.get('id')}" == uid:
+            return "mp", x
+    return None, None
+
+
+def start_auto_watcher(poll_seconds: int = 10):
+    def _loop():
+        last_sig = compute_source_signature()
+        # Rebuild immediately on startup if sync_status missing or older than latest source or > 12h
+        needs_boot_sync = not SYNC_STATUS_FILE.exists()
+        if not needs_boot_sync:
+            try:
+                st_data = json.loads(SYNC_STATUS_FILE.read_text(encoding="utf-8"))
+                last_ts = float(st_data.get("unixTs", 0))
+                if last_sig[1] > last_ts or (time.time() - last_ts) > 43200:
+                    needs_boot_sync = True
+            except Exception:
+                needs_boot_sync = True
+        if needs_boot_sync:
+            run_build_data("startup")
+            last_sig = compute_source_signature()
+
+        while True:
+            time.sleep(poll_seconds)
+            try:
+                sig = compute_source_signature()
+                if sig != last_sig:
+                    run_build_data("fs-watch")
+                    last_sig = compute_source_signature()
+            except Exception as e:
+                WATCHER_STATE["lastError"] = str(e)
+
+    t = threading.Thread(target=_loop, daemon=True, name="vault-auto-sync")
+    t.start()
 
 
 def hash_pw(password: str, salt: str = None) -> tuple[str, str]:
@@ -86,6 +227,12 @@ class VaultHandler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        if hasattr(self, "path") and (
+            self.path.startswith("/motion-vault/data/")
+            or self.path in ("/motion-vault/", "/motion-vault/index.html")
+            or self.path.startswith("/motion-vault/api/")
+        ):
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
         super().end_headers()
 
     def do_OPTIONS(self):
@@ -118,36 +265,41 @@ class VaultHandler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/motion-vault/api/auth/login":
             body = self._read_json()
-            ident = (body.get("identifier") or "").strip()
+            ident = (body.get("email") or body.get("identifier") or "").strip().lower()
             pw = body.get("password") or ""
             users_data = load_users()
             u = find_user(users_data, ident)
             if not u:
-                return self._send_json(401, {"ok": False, "error": "账号或邮箱不存在"})
+                return self._send_json(401, {"ok": False, "error": "该邮箱尚未注册"})
             _, h = hash_pw(pw, u["salt"])
             if not hmac.compare_digest(h, u["pwHash"]):
                 return self._send_json(401, {"ok": False, "error": "密码错误"})
             tok = secrets.token_urlsafe(32)
-            SESSIONS[tok] = {"username": u["username"], "email": u["email"], "role": u.get("role", "member"), "exp": time.time() + 86400 * 14}
-            return self._send_json(200, {"ok": True, "token": tok, "user": {"username": u["username"], "email": u["email"], "role": u.get("role", "member")}})
+            disp = u.get("displayName") or u["username"]
+            SESSIONS[tok] = {"username": u["username"], "displayName": disp, "email": u["email"], "role": u.get("role", "member"), "exp": time.time() + 86400 * 14}
+            return self._send_json(200, {"ok": True, "token": tok, "user": {"username": u["username"], "displayName": disp, "email": u["email"], "role": u.get("role", "member")}})
 
         if self.path == "/motion-vault/api/auth/register":
             body = self._read_json()
-            username = (body.get("username") or "").strip()
             email = (body.get("email") or "").strip().lower()
+            username = (body.get("username") or "").strip() or email.split("@")[0][:20]
             pw = body.get("password") or ""
-            if len(username) < 2 or "@" not in email or len(pw) < 6:
-                return self._send_json(400, {"ok": False, "error": "用户名至少2位、需填有效邮箱、密码至少6位"})
+            if "@" not in email or "." not in email.split("@")[-1] or len(pw) < 6:
+                return self._send_json(400, {"ok": False, "error": "请输入有效邮箱地址，且密码至少 6 位"})
             users_data = load_users()
-            if find_user(users_data, username) or find_user(users_data, email):
-                return self._send_json(409, {"ok": False, "error": "该用户名或邮箱已被注册"})
+            if find_user(users_data, email):
+                return self._send_json(409, {"ok": False, "error": "该邮箱已被注册，请直接登录"})
             salt, h = hash_pw(pw)
-            new_u = {"username": username, "email": email, "salt": salt, "pwHash": h, "role": "member", "createdAt": time.strftime("%Y-%m-%d")}
+            new_u = {"username": username, "displayName": username, "email": email, "salt": salt, "pwHash": h, "role": "member", "createdAt": time.strftime("%Y-%m-%d")}
             users_data["users"].append(new_u)
             save_users(users_data)
             tok = secrets.token_urlsafe(32)
-            SESSIONS[tok] = {"username": username, "email": email, "role": "member", "exp": time.time() + 86400 * 14}
-            return self._send_json(200, {"ok": True, "token": tok, "user": {"username": username, "email": email, "role": "member"}})
+            SESSIONS[tok] = {"username": username, "displayName": username, "email": email, "role": "member", "exp": time.time() + 86400 * 14}
+            return self._send_json(200, {"ok": True, "token": tok, "user": {"username": username, "displayName": username, "email": email, "role": "member"}})
+
+        if self.path == "/motion-vault/api/refresh":
+            res = run_build_data("manual")
+            return self._send_json(200 if res.get("ok") else 500, res)
 
         if self.path == "/motion-vault/api/auth/logout":
             auth = self.headers.get("Authorization", "")
@@ -257,11 +409,90 @@ class VaultHandler(SimpleHTTPRequestHandler):
         return self._send_json(404, {"ok": False, "error": "Not found"})
 
     def do_GET(self):
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = parsed.path
+
+        if req_path == "/motion-vault/api/assets":
+            qs = urllib.parse.parse_qs(parsed.query)
+            q = (qs.get("q", [""])[0] or "").strip().lower()
+            kind_filter = (qs.get("kind", [""])[0] or "").strip().lower()
+            limit = min(int(qs.get("limit", ["20"])[0] or 20), 100)
+            data = load_vault_data_dict()
+            host = self.headers.get("Host", "127.0.0.1:8765")
+            base = f"http://{host}/motion-vault"
+            hits = []
+            for kind, key in [
+                ("lottie", "lottie"), ("char", "characters"), ("photo", "photos"),
+                ("bg", "backgrounds"), ("ov", "overlays"), ("sfx", "sfx"), ("bgm", "bgm"),
+            ]:
+                if kind_filter and kind_filter != kind:
+                    continue
+                for x in data.get(key, []):
+                    blob = f"{x.get('id','')} {x.get('title','')} {x.get('tag','')} {x.get('desc','')} {x.get('bgGroupZh','')} {x.get('categoryZh','')} {x.get('filename','')}".lower()
+                    if not q or all(tok in blob for tok in q.split()):
+                        hits.append({
+                            "id": x["id"], "kind": kind, "title": x.get("title") or x.get("categoryZh") or x.get("filename"),
+                            "tag": x.get("tag", ""), "desc": x.get("desc", ""),
+                            "rawUrl": f"{base}/api/raw/{urllib.parse.quote(x['id'])}",
+                            "staticUrl": f"{base}/{x['relPath'].lstrip('./')}" if x.get("relPath", "").startswith("./") else "",
+                            "absPath": x.get("absPath", ""),
+                        })
+            return self._send_json(200, {"ok": True, "totalHits": len(hits), "items": hits[:limit]})
+
+        if req_path.startswith("/motion-vault/api/asset/"):
+            uid = urllib.parse.unquote(req_path[len("/motion-vault/api/asset/"):])
+            kind, item = find_asset_by_uid(uid)
+            if not item:
+                return self._send_json(404, {"ok": False, "error": f"Asset '{uid}' not found"})
+            host = self.headers.get("Host", "127.0.0.1:8765")
+            base = f"http://{host}/motion-vault"
+            return self._send_json(200, {
+                "ok": True, "id": uid, "kind": kind, "item": item,
+                "rawUrl": f"{base}/api/raw/{urllib.parse.quote(uid)}",
+            })
+
+        if req_path.startswith("/motion-vault/api/raw/"):
+            uid = urllib.parse.unquote(req_path[len("/motion-vault/api/raw/"):])
+            kind, item = find_asset_by_uid(uid)
+            if not item:
+                return self._send_json(404, {"ok": False, "error": f"Asset '{uid}' not found"})
+            fp = Path(item.get("absPath") or "")
+            if not fp.exists() and item.get("relPath", "").startswith("./"):
+                fp = VAULT / item["relPath"][2:]
+            if not fp.exists():
+                return self._send_json(404, {"ok": False, "error": "Source file missing on disk"})
+            ctype, _ = mimetypes.guess_type(str(fp))
+            data_bytes = fp.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype or "application/octet-stream")
+            self.send_header("Content-Length", str(len(data_bytes)))
+            self.send_header("Content-Disposition", f'inline; filename="{fp.name}"')
+            self.end_headers()
+            self.wfile.write(data_bytes)
+            return
+
+        if req_path == "/motion-vault/api/status":
+            status = {}
+            if SYNC_STATUS_FILE.exists():
+                try:
+                    status = json.loads(SYNC_STATUS_FILE.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+            status.update({
+                "ok": True,
+                "autoSync": True,
+                "pollSeconds": 10,
+                "syncCount": WATCHER_STATE["syncCount"],
+                "lastSyncAt": WATCHER_STATE["lastSyncAt"] or status.get("generatedAt", ""),
+                "lastError": WATCHER_STATE["lastError"],
+            })
+            return self._send_json(200, status)
+
         if self.path == "/motion-vault/api/auth/me":
             sess = self._get_session()
             if not sess:
                 return self._send_json(401, {"ok": False})
-            return self._send_json(200, {"ok": True, "user": {"username": sess["username"], "email": sess["email"], "role": sess["role"]}})
+            return self._send_json(200, {"ok": True, "user": {"username": sess["username"], "displayName": sess.get("displayName", sess["username"]), "email": sess["email"], "role": sess["role"]}})
 
         range_header = self.headers.get("Range")
         if not range_header:
@@ -311,7 +542,8 @@ class VaultHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     load_users()
+    start_auto_watcher(poll_seconds=10)
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     server = ThreadingHTTPServer(("127.0.0.1", port), VaultHandler)
-    print(f"Motion Vault V4 Auth+Range Server listening on http://127.0.0.1:{port}/motion-vault/", flush=True)
+    print(f"Motion Vault V5 Auto-Sync Auth+Range Server listening on http://127.0.0.1:{port}/motion-vault/", flush=True)
     server.serve_forever()

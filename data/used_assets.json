@@ -1,6 +1,216 @@
 {
   "used": [
     {
+      "id": "BGM-mixkit_32_driving_ambition",
+      "video": "2026-11-30-对标table-video连贯物理叙事大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "对标table-video统一世界观+零硬切主角卡片接力+物理铁轨推车与道闸放行33秒大片"
+    },
+    {
+      "id": "SFX-mixkit_1530_paper_slide",
+      "video": "2026-11-30-对标table-video连贯物理叙事大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "对标table-video统一世界观+零硬切主角卡片接力+物理铁轨推车与道闸放行33秒大片"
+    },
+    {
+      "id": "SFX-mixkit_2358_long_pop",
+      "video": "2026-11-30-对标table-video连贯物理叙事大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "对标table-video统一世界观+零硬切主角卡片接力+物理铁轨推车与道闸放行33秒大片"
+    },
+    {
+      "id": "SFX-mixkit_1104_page_turn",
+      "video": "2026-11-30-对标table-video连贯物理叙事大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "对标table-video统一世界观+零硬切主角卡片接力+物理铁轨推车与道闸放行33秒大片"
+    },
+    {
+      "id": "SFX-mixkit_275_fast_click",
+      "video": "2026-11-30-对标table-video连贯物理叙事大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "对标table-video统一世界观+零硬切主角卡片接力+物理铁轨推车与道闸放行33秒大片"
+    },
+    {
+      "id": "SFX-mixkit_1133_camera_shutter",
+      "video": "2026-11-30-对标table-video连贯物理叙事大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "对标table-video统一世界观+零硬切主角卡片接力+物理铁轨推车与道闸放行33秒大片"
+    },
+    {
+      "id": "IMG-obj_chess_king",
+      "video": "2026-11-30-画册电影级高级感验证大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16秒画册电影级高级感验证大片（实拍微距摄影+1px瑞士画册网格+真实胶片颗粒+轻盈有机音效）"
+    },
+    {
+      "id": "IMG-obj_brass_scale",
+      "video": "2026-11-30-画册电影级高级感验证大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16秒画册电影级高级感验证大片（实拍微距摄影+1px瑞士画册网格+真实胶片颗粒+轻盈有机音效）"
+    },
+    {
+      "id": "VBG-pxb_183281_particles-lights-golden-loop",
+      "video": "2026-11-30-画册电影级高级感验证大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16秒画册电影级高级感验证大片（实拍微距摄影+1px瑞士画册网格+真实胶片颗粒+轻盈有机音效）"
+    },
+    {
+      "id": "BGM-mixkit_32_driving_ambition",
+      "video": "2026-11-30-画册电影级高级感验证大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16秒画册电影级高级感验证大片（实拍微距摄影+1px瑞士画册网格+真实胶片颗粒+轻盈有机音效）"
+    },
+    {
+      "id": "SFX-mixkit_1104_page_turn",
+      "video": "2026-11-30-画册电影级高级感验证大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16秒画册电影级高级感验证大片（实拍微距摄影+1px瑞士画册网格+真实胶片颗粒+轻盈有机音效）"
+    },
+    {
+      "id": "SFX-mixkit_275_fast_click",
+      "video": "2026-11-30-画册电影级高级感验证大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16秒画册电影级高级感验证大片（实拍微距摄影+1px瑞士画册网格+真实胶片颗粒+轻盈有机音效）"
+    },
+    {
+      "id": "SFX-mixkit_1133_camera_shutter",
+      "video": "2026-11-30-画册电影级高级感验证大片-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16秒画册电影级高级感验证大片（实拍微距摄影+1px瑞士画册网格+真实胶片颗粒+轻盈有机音效）"
+    },
+    {
+      "id": "BGM-mixkit_32_driving_ambition",
+      "video": "2026-11-30-4大电影级运镜与转场引擎演示合集-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "4大电影级运镜与转场底层引擎演示合集（全轻盈有机转场音效）"
+    },
+    {
+      "id": "SFX-mixkit_1104_page_turn",
+      "video": "2026-11-30-4大电影级运镜与转场引擎演示合集-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "4大电影级运镜与转场底层引擎演示合集（全轻盈有机转场音效）"
+    },
+    {
+      "id": "SFX-mixkit_1133_camera_shutter",
+      "video": "2026-11-30-4大电影级运镜与转场引擎演示合集-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "4大电影级运镜与转场底层引擎演示合集（全轻盈有机转场音效）"
+    },
+    {
+      "id": "SFX-mixkit_275_fast_click",
+      "video": "2026-11-30-4大电影级运镜与转场引擎演示合集-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "4大电影级运镜与转场底层引擎演示合集（全轻盈有机转场音效）"
+    },
+    {
+      "id": "SFX-mixkit_2358_long_pop",
+      "video": "2026-11-30-4大电影级运镜与转场引擎演示合集-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "4大电影级运镜与转场底层引擎演示合集（全轻盈有机转场音效）"
+    },
+    {
+      "id": "SFX-mixkit_1530_paper_slide",
+      "video": "2026-11-30-4大电影级运镜与转场引擎演示合集-16x9.mp4",
+      "usedAt": "2026-11-30",
+      "note": "4大电影级运镜与转场底层引擎演示合集（全轻盈有机转场音效）"
+    },
+    {
+      "id": "VBG-pxb_183281_particles-lights-golden-loop",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "VBG-pxb_12912_wave-gold-abstract-background-loop",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "VBG-pxb_341490_shadow-sunlight-minimal-room",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "VBG-pxb_316726_tree-shadows-leaf-shadows",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "OV-ov_light_leak_01",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "LOTTIE-lf_fc_p5_LVrktpbH3l_money_transfer",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "LOTTIE-lf_fc_p6_2MZomDHywP_business_success_vision",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "LOTTIE-lf_fc_p7_8bYtUM4ztr_man_checking_marketing_strategy",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "BGM-mixkit_32_driving_ambition",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "SFX-mixkit_788_big_impact",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "SFX-mixkit_1530_paper_slide",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "SFX-mixkit_1492_cinematic_whoosh",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "SFX-mixkit_275_fast_click",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "SFX-mixkit_2955_error_buzz",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "SFX-mixkit_2018_success_chime",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
+      "id": "SFX-mixkit_933_bell_ding",
+      "video": "2026-11-30-近期黄金行情深度拆解-16x9横屏成片.mp4",
+      "usedAt": "2026-11-30",
+      "note": "16:9横屏财经深度拆解成片（4段2K/HD实拍视频背景+3个Lottie+光晕叠加+财经BGM+7个Mixkit音效）"
+    },
+    {
       "id": "CHAR-char_ai_creator",
       "video": "AITutorialExplainer_AdaptiveBackdrop_Demo",
       "usedAt": "2026-11-27",

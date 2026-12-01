@@ -17,6 +17,7 @@ work 100% identically on BOTH local http://127.0.0.1:8765/motion-vault/ AND GitH
 import csv
 import json
 import shutil
+from datetime import datetime
 from pathlib import Path
 from PIL import Image
 
@@ -317,7 +318,22 @@ def main():
                 "sizeMb": size_mb, "relPath": rel_p, "thumbPath": "", "absPath": str(fpath),
             })
 
-    # 6. SFX (13) & BGM (4)
+    # Auto-discover any extra overlay MP4s placed directly into assets/overlays/
+    seen_ov_files = {x["filename"] for x in overlays}
+    ov_dir = ASSETS / "overlays"
+    if ov_dir.exists():
+        for p in sorted(ov_dir.glob("*.mp4")):
+            if p.name in seen_ov_files:
+                continue
+            size_mb = round(p.stat().st_size / (1024 * 1024), 1)
+            overlays.append({
+                "id": f"OV-{p.stem}",
+                "filename": p.name, "title": p.stem.replace("_", " "),
+                "blendMode": "screen", "license": "免署名商用",
+                "sizeMb": size_mb, "relPath": sync_web_file(p, "overlays", max_mb=15.0), "absPath": str(p),
+            })
+
+    # 6. SFX & BGM (CSV ledgers + auto-discover newly dropped MP3s)
     sfx_rows = load_csv(ASSETS / "sfx" / "SFX_LEDGER.csv")
     sfx_cat_zh = {
         "whoosh": "转场呼啸 (Whoosh)", "riser/whoosh": "上升蓄势 (Riser)",
@@ -329,10 +345,12 @@ def main():
         "success/unlock": "成功解锁和弦 (Success)",
     }
     sfx_list = []
+    seen_sfx_files = set()
     for r in sfx_rows:
         fpath = ASSETS / "sfx" / r["filename"]
         if not fpath.exists():
             continue
+        seen_sfx_files.add(r["filename"])
         sfx_list.append({
             "id": f"SFX-{r['filename'].split('.')[0]}", "filename": r["filename"],
             "category": r.get("category", "other"),
@@ -340,6 +358,17 @@ def main():
             "license": r.get("license_type", "Mixkit 免署名"),
             "relPath": sync_web_file(fpath, "sfx", max_mb=5.0), "absPath": str(fpath),
         })
+    sfx_dir = ASSETS / "sfx"
+    if sfx_dir.exists():
+        for p in sorted(sfx_dir.glob("*.mp3")):
+            if p.name in seen_sfx_files:
+                continue
+            sfx_list.append({
+                "id": f"SFX-{p.stem}", "filename": p.name,
+                "category": "custom", "categoryZh": "自收拟真音效",
+                "license": "免署名商用",
+                "relPath": sync_web_file(p, "sfx", max_mb=5.0), "absPath": str(p),
+            })
 
     bgm_meta = {
         "mixkit_31_dreaming_big.mp3": ("Dreaming Big（励志渐进爆发）", "89–136 BPM", "励志 vlog / 四段情绪曲拼首选"),
@@ -363,8 +392,14 @@ def main():
     phil_count = sum(1 for p in photos if p["sub"] == "philosophy")
     total = len(mp_items) + pro_fx_count + len(lottie_list) + len(characters) + len(photos) + len(backgrounds) + len(overlays) + len(sfx_list) + len(bgm_list)
 
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
+    site_cfg_path = VAULT / "data/site_config.json"
+    site_cfg = json.loads(site_cfg_path.read_text(encoding="utf-8")) if site_cfg_path.exists() else {}
+    public_base_url = (site_cfg.get("publicBaseUrl") or "").rstrip("/")
+
     data = {
-        "generatedAt": "2026-11-26",
+        "generatedAt": now_str,
+        "publicBaseUrl": public_base_url,
         "stats": {
             "total": total,
             "motionPromptCount": len(mp_items),
@@ -395,7 +430,46 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     out_js = out_dir / "vault_data.js"
     out_js.write_text("window.VAULT_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"BUILT_VAULT_DATA_V4_OK -> {out_js} | stats={data['stats']}")
+
+    # Build lightweight static catalog.json for external AI / script direct discovery & pulling
+    catalog_items = []
+    for x in lottie_list:
+        catalog_items.append({"id": x["id"], "kind": "lottie", "title": x["title"], "tag": x.get("tag", ""), "relPath": x["relPath"], "pullableWeb": x["relPath"].startswith("./web_assets/")})
+    for x in characters:
+        catalog_items.append({"id": x["id"], "kind": "char", "title": x["title"], "tag": x.get("tag", ""), "relPath": x["relPath"], "pullableWeb": x["relPath"].startswith("./web_assets/")})
+    for x in photos:
+        catalog_items.append({"id": x["id"], "kind": "photo", "sub": x.get("sub", ""), "title": x["title"], "tag": x.get("tag", ""), "relPath": x["relPath"], "pullableWeb": x["relPath"].startswith("./web_assets/")})
+    for x in backgrounds:
+        catalog_items.append({"id": x["id"], "kind": "bg", "title": x["title"], "orientation": x.get("orientation", "landscape"), "bgGroup": x.get("bgGroupZh", ""), "relPath": x["relPath"], "thumbPath": x.get("thumbPath", ""), "pullableWeb": x["relPath"].startswith("./web_assets/")})
+    for x in overlays:
+        catalog_items.append({"id": x["id"], "kind": "ov", "title": x["title"], "relPath": x["relPath"], "pullableWeb": x["relPath"].startswith("./web_assets/")})
+    for x in sfx_list:
+        catalog_items.append({"id": x["id"], "kind": "sfx", "title": x.get("categoryZh", x["filename"]), "relPath": x["relPath"], "pullableWeb": x["relPath"].startswith("./web_assets/")})
+    for x in bgm_list:
+        catalog_items.append({"id": x["id"], "kind": "bgm", "title": x["title"], "bpm": x.get("bpm", ""), "relPath": x["relPath"], "pullableWeb": x["relPath"].startswith("./web_assets/")})
+    for x in mp_items:
+        catalog_items.append({"id": f"MP-{x['id']}", "kind": "mp", "title": f"{x['nameZh']} ({x['nameEn']})", "pack": x["pack"], "cellIndex": x["cellIndex"], "pullableWeb": True})
+    catalog_payload = {
+        "generatedAt": now_str,
+        "publicBaseUrl": public_base_url,
+        "total": len(catalog_items) + pro_fx_count,
+        "endpoints": {
+            "search": "/motion-vault/api/assets?q=<keyword>&kind=<kind>&limit=20",
+            "asset": "/motion-vault/api/asset/<id>",
+            "raw": "/motion-vault/api/raw/<id>",
+        },
+        "items": catalog_items,
+    }
+    (out_dir / "catalog.json").write_text(json.dumps(catalog_payload, ensure_ascii=False), encoding="utf-8")
+
+    sync_status = {
+        "generatedAt": now_str,
+        "unixTs": int(datetime.now().timestamp()),
+        "publicBaseUrl": public_base_url,
+        "stats": data["stats"],
+    }
+    (out_dir / "sync_status.json").write_text(json.dumps(sync_status, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"BUILT_VAULT_DATA_V5_OK ({now_str}) -> {out_js} | stats={data['stats']}")
 
 
 if __name__ == "__main__":

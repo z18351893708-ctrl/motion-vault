@@ -137,12 +137,13 @@
     }
     .btn-outline:hover { background: var(--surface-soft); }
     .auth-err { color: var(--accent); font-size: 12.5px; min-height: 18px; margin-bottom: 8px; font-weight: 600; }
-    .auth-hint {
-      margin-top: 16px; padding: 11px 13px; border-radius: 9px; background: var(--surface-soft);
-      font-size: 12px; color: var(--ink-2); line-height: 1.65;
+    .sync-btn {
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2);
+      border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s ease;
     }
-    .auth-hint code { color: var(--accent); font-weight: 700; }
-    .link-btn { background: none; border: none; color: var(--accent); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 12px; }
+    .sync-btn:hover { border-color: var(--pine); color: var(--pine); }
+    .sync-btn:disabled { opacity: 0.6; cursor: wait; }
 
     /* ===== MAIN SHELL ===== */
     #appShell { display: none; min-height: 100vh; }
@@ -340,17 +341,73 @@
     .blend-demo-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, #2a3345 0%, #101218 80%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.2); font-weight: 800; font-size: 13px; letter-spacing: 2px; }
     .overlay-vid { position: relative; z-index: 2; mix-blend-mode: screen; }
 
+    .prompt-panel {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-top: 2px;
+    }
+    .prompt-mode-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .prompt-tabs {
+      display: inline-flex; background: var(--surface-soft);
+      border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px;
+    }
+    .prompt-tab {
+      border: none; background: transparent; color: var(--ink-muted);
+      font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 7px;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .prompt-tab:hover { color: var(--ink); }
+    .prompt-tab.active {
+      background: var(--surface); color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .prompt-sub-actions {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .btn-mini {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink-2); font-size: 11.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-mini:hover { background: var(--surface-soft); border-color: var(--accent); color: var(--ink); }
+    .btn-mini-accent {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 13px; border-radius: 7px; border: none;
+      background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: opacity 0.14s ease, transform 0.12s ease;
+    }
+    .btn-mini-accent:hover { opacity: 0.92; }
+    .btn-mini-accent.copied { background: var(--pine); }
     .prompt-preview-box {
       background: var(--stage-light);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.58;
       color: var(--ink-2);
-      word-break: break-all;
-      user-select: all;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 155px;
+      overflow-y: auto;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'PingFang SC', monospace;
     }
+    .prompt-preview-box:hover { border-color: var(--accent); }
+    .audio-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .audio-copy-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--ink-2); font-size: 11px; font-weight: 600;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .audio-copy-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Used Video Provenance Banner inside Used Assets view */
     .used-video-note {
@@ -380,16 +437,17 @@
       width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--border-strong);
       border-radius: 16px; padding: 24px; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
     }
-    .lightbox-box { max-width: 780px; padding: 0; overflow: hidden; }
+    .lightbox-box { max-width: 820px; max-height: 92vh; padding: 0; overflow-y: auto; }
     .lightbox-stage {
-      width: 100%; min-height: 320px; max-height: 60vh; background: var(--stage-dark);
+      width: 100%; min-height: 210px; max-height: 36vh; background: var(--stage-dark);
       display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
     }
-    .lightbox-stage img, .lightbox-stage video { max-width: 100%; max-height: 60vh; object-fit: contain; display: block; }
-    .lightbox-stage canvas { width: 100%; height: 340px; object-fit: contain; }
-    .lightbox-stage .lottie-mount { width: 380px; height: 320px; }
-    .lightbox-body { padding: 20px 24px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
-    .lightbox-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .lightbox-stage img, .lightbox-stage video { max-width: 100%; max-height: 36vh; object-fit: contain; display: block; }
+    .lightbox-stage canvas { width: 100%; height: 245px; object-fit: contain; }
+    .lightbox-stage .lottie-mount { width: 320px; height: 240px; }
+    .lightbox-body { padding: 16px 22px 18px 22px; display: flex; flex-direction: column; gap: 9px; }
+    .lightbox-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .lightbox-foot .btn-ink { width: auto; padding: 9px 18px; }
 
     .load-more-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 0 12px 0; }
     .toast {
@@ -419,39 +477,34 @@
           <p>所有动效、Lottie 矢量动画、哲学名画、虚拟人物与国内地标均已结构化入库。剪辑时由 Antigravity 自动按剧本直接调用，你只需随时浏览、收藏、回看用过的素材或随手收录新灵感。</p>
         </div>
         <div class="auth-ledger">
-          <div><strong id="authTotalNum">845</strong>全场景免费商用资产</div>
-          <div><strong id="authLottieNum">91</strong>LottieFiles 矢量动画</div>
-          <div><strong>150 + 288</strong>零重复动效与词典</div>
-          <div><strong>156 + 41</strong>哲学人文与虚拟人物</div>
+          <div><strong id="authTotalNum">1540</strong>全场景免费商用资产</div>
+          <div><strong id="authLottieNum">255</strong>LottieFiles 矢量动画</div>
+          <div><strong id="authFxNum">438</strong>零重复动效与词典</div>
+          <div><strong id="authMediaNum">827</strong>视频背景与视觉人文</div>
         </div>
       </div>
 
       <div class="auth-form-pane">
         <div class="auth-tabs">
-          <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">账号 / 邮箱登录</button>
-          <button class="auth-tab" id="tabRegBtn" onclick="switchAuthMode('register')">注册新账号</button>
+          <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">邮箱登录</button>
+          <button class="auth-tab" id="tabRegBtn" onclick="switchAuthMode('register')">邮箱注册</button>
         </div>
         <form id="authForm" onsubmit="handleAuthSubmit(event)">
           <div class="field" id="fieldRegUser" style="display:none;">
-            <label>用户名</label>
-            <input id="regUsername" type="text" placeholder="例如：zhangyu" autocomplete="username" />
+            <label>显示昵称</label>
+            <input id="regUsername" type="text" placeholder="例如：zhangyu" autocomplete="nickname" />
           </div>
           <div class="field">
-            <label id="lblIdentifier">账号或邮箱</label>
-            <input id="authIdentifier" type="text" required placeholder="输入用户名或邮箱" autocomplete="email" />
+            <label id="lblIdentifier">邮箱地址</label>
+            <input id="authIdentifier" type="email" required placeholder="输入你的邮箱地址" autocomplete="email" />
           </div>
           <div class="field">
             <label>密码</label>
-            <input id="authPassword" type="password" required placeholder="输入密码（至少 6 位）" autocomplete="current-password" />
+            <input id="authPassword" type="password" required minlength="6" placeholder="输入密码（至少 6 位）" autocomplete="current-password" />
           </div>
           <div class="auth-err" id="authError"></div>
-          <button class="btn-ink" type="submit" id="authSubmitBtn">进入档案馆</button>
+          <button class="btn-ink" type="submit" id="authSubmitBtn">邮箱登录</button>
         </form>
-        <div class="auth-hint">
-          默认主理人账号：<code>creator</code> 或 <code>creator@motionvault.local</code><br/>
-          初始密码：<code>Vault2026!</code>（登录后可在左侧「我的账户管理」随时修改）
-          <button class="link-btn" type="button" onclick="quickFillDemo()">一键填入</button>
-        </div>
       </div>
     </div>
   </div>
@@ -710,9 +763,13 @@
           <input id="searchInput" type="text" placeholder="全局秒搜 845 项资产：Lottie、哲学、故宫、苏格拉底、AI 对话、漏光…" />
         </div>
         <div class="topbar-actions">
-          <span class="engine-pill" title="剪辑视频时由 Antigravity 自动检索并调用本库资产，无需手动复制粘贴">
-            <span class="engine-dot"></span>Antigravity 剪辑直连就绪
+          <span class="engine-pill" id="syncStatusPill" title="后台每 10 秒自动监测素材目录并更新网站数据">
+            <span class="engine-dot"></span><span id="syncStatusText">自动同步中</span>
           </span>
+          <button class="sync-btn" id="manualSyncBtn" onclick="syncVaultNow()" title="立即扫描外接盘资产并刷新馆藏数据">
+            <svg class="svg-ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            立即同步
+          </button>
           <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="切换暖纸 / 暗房主题">
             <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
           </button>
@@ -792,14 +849,9 @@
       document.getElementById('tabLoginBtn').classList.toggle('active', m === 'login');
       document.getElementById('tabRegBtn').classList.toggle('active', m === 'register');
       document.getElementById('fieldRegUser').style.display = m === 'register' ? 'flex' : 'none';
-      document.getElementById('lblIdentifier').textContent = m === 'register' ? '邮箱地址' : '账号或邮箱';
-      document.getElementById('authSubmitBtn').textContent = m === 'register' ? '注册并进入档案馆' : '进入档案馆';
+      document.getElementById('lblIdentifier').textContent = '邮箱地址';
+      document.getElementById('authSubmitBtn').textContent = m === 'register' ? '邮箱注册并进入' : '邮箱登录';
       document.getElementById('authError').textContent = '';
-    }
-    function quickFillDemo() {
-      switchAuthMode('login');
-      document.getElementById('authIdentifier').value = 'creator@motionvault.local';
-      document.getElementById('authPassword').value = 'Vault2026!';
     }
     async function tryServerApi(url, method, body, token) {
       const headers = { 'Content-Type': 'application/json' };
@@ -812,15 +864,19 @@
     async function handleAuthSubmit(e) {
       e.preventDefault();
       const errEl = document.getElementById('authError'); errEl.textContent = '';
-      const ident = document.getElementById('authIdentifier').value.trim();
+      const email = document.getElementById('authIdentifier').value.trim().toLowerCase();
       const pw = document.getElementById('authPassword').value;
       const regUser = document.getElementById('regUsername').value.trim();
-      if (authMode === 'register' && (regUser.length < 2 || !ident.includes('@') || pw.length < 6)) {
-        errEl.textContent = '用户名至少2位、需有效邮箱、密码至少6位'; return;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = '请输入正确的邮箱地址'; return;
       }
+      if (pw.length < 6) {
+        errEl.textContent = '密码至少需要 6 位'; return;
+      }
+      const nickname = regUser || email.split('@')[0];
       try {
         const ep = authMode === 'login' ? './api/auth/login' : './api/auth/register';
-        const pl = authMode === 'login' ? { identifier: ident, password: pw } : { username: regUser, email: ident, password: pw };
+        const pl = authMode === 'login' ? { email, password: pw } : { username: nickname, email, password: pw };
         const res = await tryServerApi(ep, 'POST', pl);
         if (!res.data.ok) { errEl.textContent = res.data.error || '认证失败'; return; }
         localStorage.setItem(LS_SESSION, JSON.stringify({ token: res.data.token, user: res.data.user, mode: 'server' }));
@@ -830,17 +886,17 @@
         const users = await ensureLocalDemoUser();
         const pwHash = await sha256Hex('mv_salt::' + pw);
         if (authMode === 'login') {
-          const f = users.find(u => u.username.toLowerCase() === ident.toLowerCase() || u.email.toLowerCase() === ident.toLowerCase());
-          if (!f) { errEl.textContent = '账号或邮箱不存在'; return; }
+          const f = users.find(u => u.email.toLowerCase() === email);
+          if (!f) { errEl.textContent = '该邮箱尚未注册'; return; }
           if (f.pwHash !== pwHash) { errEl.textContent = '密码错误'; return; }
           const u = { username: f.username, displayName: f.displayName || f.username, email: f.email, role: f.role };
           localStorage.setItem(LS_SESSION, JSON.stringify({ token: 'static-' + Date.now(), user: u, mode: 'static' }));
           enterApp(u, 'static', '');
         } else {
-          if (users.some(u => u.username.toLowerCase() === regUser.toLowerCase() || u.email.toLowerCase() === ident.toLowerCase())) {
-            errEl.textContent = '该用户名或邮箱已被注册'; return;
+          if (users.some(u => u.email.toLowerCase() === email)) {
+            errEl.textContent = '该邮箱已被注册，请直接登录'; return;
           }
-          const nu = { username: regUser, displayName: regUser, email: ident.toLowerCase(), pwHash, role: 'member' };
+          const nu = { username: nickname, displayName: nickname, email, pwHash, role: 'member' };
           users.push(nu); localStorage.setItem(LS_USERS, JSON.stringify(users));
           const u = { username: nu.username, displayName: nu.displayName, email: nu.email, role: nu.role };
           localStorage.setItem(LS_SESSION, JSON.stringify({ token: 'static-' + Date.now(), user: u, mode: 'static' }));
@@ -869,8 +925,13 @@
     async function checkExistingSession() {
       await ensureLocalDemoUser();
       if (window.VAULT_DATA?.stats) {
-        document.getElementById('authTotalNum').textContent = window.VAULT_DATA.stats.total;
-        document.getElementById('authLottieNum').textContent = window.VAULT_DATA.stats.lottieCount;
+        const st = window.VAULT_DATA.stats;
+        document.getElementById('authTotalNum').textContent = st.total;
+        document.getElementById('authLottieNum').textContent = st.lottieCount;
+        const fxEl = document.getElementById('authFxNum');
+        if (fxEl) fxEl.textContent = (st.proFxCount || 0) + (st.motionPromptCount || 0);
+        const mediaEl = document.getElementById('authMediaNum');
+        if (mediaEl) mediaEl.textContent = (st.backgroundCount || 0) + (st.photoCount || 0) + (st.characterCount || 0) + (st.overlayCount || 0);
       }
       const raw = localStorage.getItem(LS_SESSION);
       if (!raw) return;
@@ -1009,9 +1070,327 @@
     requestAnimationFrame(tickCanvases);
 
     // ================================================================
-    // 3. EDITORIAL CARD RENDERERS (Organic proportions, zero button clutter)
+    // 3. DIRECT-PULL + 1:1 REPRODUCTION PROMPT ENGINE
     // ================================================================
-    function buildAssetPrompt(entry) {
+    const LS_PUBLIC_BASE = 'mv_v5_public_base';
+    let lbPromptMode = 'pull'; // 'pull' (直接从库拉取原素材) | 'doubao' (文字生成描述) | 'code' (1:1源码) | 'local' (本机直连)
+
+    function getVaultBaseUrl() {
+      const saved = (localStorage.getItem(LS_PUBLIC_BASE) || D?.publicBaseUrl || '').trim().replace(/\/+$/, '');
+      if (saved) return saved;
+      const loc = window.location;
+      if (loc.protocol.startsWith('http') && !/^(127\.0\.0\.1|localhost)$/i.test(loc.hostname)) {
+        return loc.href.split('#')[0].split('?')[0].replace(/\/(index\.html)?$/, '');
+      }
+      return 'http://127.0.0.1:8765/motion-vault';
+    }
+
+    function resolveAssetUrl(relPath) {
+      if (!relPath) return '';
+      const base = getVaultBaseUrl();
+      if (relPath.startsWith('./')) return `${base}/${relPath.slice(2)}`;
+      try {
+        return new URL(relPath, window.location.href).href;
+      } catch (e) { return ''; }
+    }
+
+    function isLocalOnlyUrl(u) {
+      return !u || /^http:\/\/(127\.0\.0\.1|localhost)\b|^file:\/\//i.test(u);
+    }
+
+    function extractColorsFromCode(code) {
+      if (!code) return [];
+      const found = new Set();
+      (code.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]+\)/g) || []).forEach(c => found.add(c));
+      return Array.from(found).slice(0, 10);
+    }
+
+    function describeHexColor(c) {
+      const m = {
+        '#f4efe6': '暖米纸浅底', '#f5f1e8': '暖羊皮纸底', '#efe8dc': '复古奶白纸底', '#f6f3ec': '杂志暖白底',
+        '#0c1222': '深海暗夜网格底', '#111624': '暗夜科技蓝黑底', '#101524': '深邃藏青网格底',
+        '#0d1220': '电影暗夜底', '#121827': '午夜深灰蓝底', '#0b1020': '深空蓝黑底', '#171017': '暗紫黑底',
+        '#0f1a3d': '经典藏青底', '#1b2a5e': '海军蓝', '#3b7bff': '高亮科技蓝', '#4c8dff': '天蓝色',
+        '#ff6b5c': '珊瑚红', '#e53935': '朱红手绘色', '#ff4d4f': '警示红', '#ff5459': '高亮红',
+        '#ffc83d': '琥珀金', '#ffe14d': '荧光黄', '#f5c451': '暖金色', '#dfd8ca': '浅米灰边框',
+        '#2edba8': '翡翠绿', '#34d399': '薄荷绿', '#141418': '浓墨黑', '#333': '深炭灰', '#ffffff': '纯白', '#fff': '纯白',
+      };
+      const low = String(c).toLowerCase();
+      if (m[low]) return `${m[low]}(${c})`;
+      if (low.startsWith('#')) {
+        const hex = low.length === 4 ? `#${low[1]}${low[1]}${low[2]}${low[2]}${low[3]}${low[3]}` : low.slice(0, 7);
+        const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+        if (!Number.isNaN(r)) {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (lum < 65) return `深暗底色(${c})`;
+          if (lum > 220) return `浅亮色(${c})`;
+          if (r > g + 45 && r > b + 45) return `暖红橙色(${c})`;
+          if (g > r + 25 && b > r + 15) return `青绿色(${c})`;
+          if (b > r + 35 && b >= g) return `科技蓝色(${c})`;
+          if (r > 180 && g > 150 && b < 110) return `金黄色(${c})`;
+          return `中性灰调(${c})`;
+        }
+      }
+      return c;
+    }
+
+    function analyzeCanvasEffect(code, entry) {
+      const colors = extractColorsFromCode(code);
+      const bodyStart = code.indexOf('function drawEffect');
+      const body = bodyStart >= 0 ? code.slice(bodyStart) : code;
+      const firstBgMatch = body.match(/fillStyle\s*=\s*['"](#[0-9a-fA-F]{3,8})['"]\s*;\s*(?:k|ctx)\.fillRect/) || body.match(/stage\(\s*k\s*(?:,\s*['"](#[0-9a-fA-F]{3,8})['"])?\)/);
+      const firstBgHex = firstBgMatch && firstBgMatch[1] ? firstBgMatch[1].toLowerCase() : '';
+      const hasGrid = /\bgrid\s*\(/.test(body);
+      const isLightHex = hex => {
+        if (!hex || !hex.startsWith('#')) return false;
+        const h = hex.length === 4 ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}` : hex.slice(0, 7);
+        const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
+        return (0.299 * r + 0.587 * g + 0.114 * b) > 165;
+      };
+      const isLightBg = !hasGrid && (firstBgHex ? isLightHex(firstBgHex) : false);
+      const bgDesc = hasGrid
+        ? '深色极客细网格背景（自带 26px 微透明方格纹理）'
+        : (isLightBg
+          ? `暖米色/浅纸质感极简亮底（${firstBgHex || '#f4efe6'}）`
+          : `电影感深蓝/暗夜高级底色（${firstBgHex || '#0F1A3D'}）`);
+
+      // Extract visible on-screen text strings from fillText(...) / txt(...)
+      const texts = [];
+      const textMatches = code.matchAll(/(?:fillText|txt)\s*\([^'"]*['"]([^'"]{1,36})['"]/g);
+      for (const m of textMatches) {
+        const s = m[1].trim();
+        if (s && s !== '→' && !texts.includes(s)) texts.push(s);
+      }
+
+      // Detect visual primitives & motion verbs
+      const shapes = [];
+      if (/ellipse|arc\(/.test(code)) shapes.push('圆环/圆形高亮轨迹');
+      if (/\brr\s*\(|roundRect|fillRect/.test(code)) shapes.push('圆角信息卡片/色块模块');
+      if (/bezierCurve|quadraticCurve|moveTo.*lineTo/.test(code)) shapes.push('动态路径连线/手绘笔触曲线');
+      if (/rotate\(/.test(code)) shapes.push('带角度摆动或旋转动效');
+      if (/scale\(/.test(code)) shapes.push('弹性缩放放大/回弹动效');
+      if (/Math\.sin|Math\.cos/.test(code)) shapes.push('周期性呼吸律动/正弦波动');
+      if (/shadowBlur/.test(code)) shapes.push('霓虹/柔光发光阴影层次');
+      if (/spring|backOut|backIn/.test(code)) shapes.push('过冲回弹物理弹性曲线');
+      if (/samplePhoto/.test(code)) shapes.push('高质感照片主图容器（可将示例风景替换为你的任意照片/海报）');
+
+      const paletteText = colors.length
+        ? colors.slice(0, 6).map(describeHexColor).join('、')
+        : (isLightBg ? '暖米纸底、黑墨主字、朱红/荧光黄点缀' : '深蓝黑底、亮金/科技蓝/翡翠绿高对比点缀');
+
+      return { bgDesc, texts: texts.slice(0, 6), shapes, paletteText, colors, isLightBg };
+    }
+
+    function extractProFxCaseCode(sub, num) {
+      const fn = sub === 'ai' ? window.drawAIUnique : (sub === 'image' ? window.drawIMGUnique : window.drawVECUnique);
+      if (!fn) return '';
+      const src = fn.toString();
+      const re = new RegExp(`case\\s+${num}\\s*:\\s*\\{`);
+      const m = re.exec(src);
+      if (!m) return '';
+      let idx = m.index + m[0].length;
+      let depth = 1;
+      while (idx < src.length && depth > 0) {
+        const ch = src[idx];
+        if (ch === '{') depth++;
+        else if (ch === '}') depth--;
+        idx++;
+      }
+      const rawBody = src.slice(m.index + m[0].length, idx - 1).trim();
+      const lines = rawBody.split('\n').map(l => l.replace(/^\s{6,8}/, ''));
+      const cleanBody = lines.join('\n').replace(/\bbreak;\s*$/, '').trim();
+      const cycle = sub === 'ai' ? 3.6 : (sub === 'image' ? 3.4 : 3.2);
+      const helpers = [
+        'const TAU = Math.PI * 2;',
+        'const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));',
+        'const lerp = (a, b, t) => a + (b - a) * t;',
+        'const eOut = t => 1 - Math.pow(1 - clamp(t), 3);',
+        'const eIO = t => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };',
+      ];
+      if (/\brr\s*\(/.test(cleanBody)) helpers.push('function rr(k, x, y, w, h, r = 8) { k.beginPath(); k.roundRect(x, y, w, h, r); }');
+      if (/\bgrid\s*\(/.test(cleanBody)) helpers.push("function grid(k, w, h, bg = '#0c1222') { k.fillStyle = bg; k.fillRect(0, 0, w, h); k.strokeStyle = 'rgba(255,255,255,0.045)'; k.lineWidth = 1; for (let x = 0; x < w; x += 26) { k.beginPath(); k.moveTo(x, 0); k.lineTo(x, h); k.stroke(); } for (let y = 0; y < h; y += 26) { k.beginPath(); k.moveTo(0, y); k.lineTo(w, y); k.stroke(); } }");
+      const preamble = sub === 'image'
+        ? `const u = (t % ${cycle}) / ${cycle};\nconst p = eIO((Math.sin(t * 1.9) + 1) / 2);\nconst hue = ${(num * 29 + 190) % 360};\nconst acc = '${['#f5c451', '#38bdf8', '#fb7185', '#34d399', '#c084fc'][num % 5]}';\nk.fillStyle = '#0d1220'; k.fillRect(0, 0, w, h);`
+        : (sub === 'ai'
+          ? `const u = (t % ${cycle}) / ${cycle};\nconst p = eOut(clamp(u * 2.1));`
+          : `const u = (t % ${cycle}) / ${cycle};\nconst p = eOut(clamp(u * 1.9));`);
+      const imgNote = /\bsamplePhoto\s*\(/.test(cleanBody)
+        ? '\n// 注：原预览中的 samplePhoto(k, x, y, w, h, ...) 请替换为你的实际图片 drawImage(img, x, y, w, h)' : '';
+      return `${helpers.join('\n')}${imgNote}\n\n// 每帧调用 drawEffect(ctx, width, height, elapsedSeconds) @ 60fps\nfunction drawEffect(k, w, h, t) {\n  ${preamble.replace(/\n/g, '\n  ')}\n  ${cleanBody.replace(/\n/g, '\n  ')}\n}`;
+    }
+
+    function extractMpCellCode(packName, cellIndex) {
+      const pk = window.MotionPrompt && window.MotionPrompt.packs && window.MotionPrompt.packs[packName];
+      if (!pk || !pk.cells || !pk.cells[cellIndex]) return '';
+      const fnSrc = pk.cells[cellIndex].toString();
+      const lines = fnSrc.split('\n').map((l, i) => i === 0 ? l : l.replace(/^\s{2}/, ''));
+      return `// 画布基准：${pk.width || 539}×${pk.height || 208}，无缝循环周期 CYC = ${pk.cycle || 4.7}s（u = elapsedSec % CYC）\n// 常用配色参考 C = { navy:'#0F1A3D', navy2:'#1B2A5E', blue:'#3B7BFF', coral:'#FF6B5C', yel:'#FFC83D', mint:'#2EDBA8', white:'#FFFFFF', cream:'#FFF1D6' }\n// 缓动工具：P(t,a,b)=clamp((t-a)/(b-a)), eOut=1-(1-x)^3, spring(t,w=14,d=7)=t<=0?0:1-exp(-d*t)*cos(w*t), backOut/backIn\nconst drawCell = ${lines.join('\n')};`;
+    }
+
+    function buildDoubaoPrompt(entry) {
+      const it = entry.item;
+      const uid = entry.uid;
+      const title = it.title || it.nameZh || it.filename || uid;
+      const tag = it.tag || it.subCategory || '';
+      const desc = it.desc || it.meaningZh || '';
+      const pubUrl = resolveAssetUrl(it.relPath);
+
+      if (entry.kind === 'profx') {
+        const subLabel = { ai: 'AI 教学与科普动效', image: '图片动态化预设', vector: '原创矢量与通用动效' }[it.sub] || '原创动效';
+        const code = extractProFxCaseCode(it.sub, it.num);
+        const info = analyzeCanvasEffect(code, entry);
+        const cycle = it.sub === 'ai' ? '3.6 秒' : (it.sub === 'image' ? '3.4 秒' : '3.2 秒');
+        return `请帮我做出和下面完全同款的视觉特效画面（适用于豆包生成动态网页/生图/生视频、即梦、可灵、Midjourney、ChatGPT 或任意做图/剪辑软件）：\n\n` +
+          `【效果名称】${title}（${it.en || ''}）｜类型：${subLabel}\n` +
+          `【核心视觉效果】${desc || title}\n` +
+          `【画面构图与元素】\n` +
+          `- 背景底色：${info.bgDesc}\n` +
+          (info.texts.length ? `- 画面参考文字：${info.texts.map(t => `「${t}」`).join('、')}（可替换为你自己的文案）\n` : '') +
+          `- 视觉质感：${info.shapes.length ? info.shapes.join(' + ') : '干净现代扁平矢量动效图形'}，高清无噪点、留白克制、居中构图（16:9 横屏信息卡片比例）\n` +
+          `- 精准配色：${info.paletteText}\n` +
+          `- 动态节奏：60fps 丝滑缓动（先快后慢弹性定格），每 ${cycle} 无缝循环一次\n\n` +
+          `【给豆包 / AI 软件的直接做法】\n` +
+          `1. 如果用豆包/ChatGPT 直接做出「会动的同款特效」：请回复「请严格按以上画面构图、文字、精准色值与节奏，帮我生成一个可直接在网页全屏预览、支持透明或深色底导出的 60fps HTML5 动画（把里面的文字换成我的内容）」；\n` +
+          `2. 如果用豆包生图 / 即梦 / 可灵做同款「静止海报或动态视频」：直接把上面的【核心视觉效果 + 画面构图与元素】当成画风提示词生成即可（如需要专业写代码源码，可切换本页上方「代码 / Remotion 1:1 源码」标签）。`;
+      }
+
+      if (entry.kind === 'mp') {
+        const code = extractMpCellCode(it.pack, it.cellIndex);
+        const info = analyzeCanvasEffect(code, entry);
+        return `请帮我做出和下面完全同款的动态图形视觉效果（豆包生图/生视频/网页动画、即梦、可灵、Midjourney、ChatGPT 均适用）：\n\n` +
+          `【动效名称】${it.nameZh || title}（${it.nameEn || ''}）｜分类：${it.groupZh || '动态图形'} · ${it.subCategory || ''}\n` +
+          `【动态画面描述】${it.meaningZh || desc}${it.askZh ? `；运动特征：${it.askZh}` : ''}\n` +
+          `【1:1 构图与配色规范】\n` +
+          `- 背景底色：${info.bgDesc}\n` +
+          (info.texts.length ? `- 画面元素文字：${info.texts.map(t => `「${t}」`).join('、')}（可按你的主题替换）\n` : '') +
+          `- 配色方案：${info.paletteText}\n` +
+          `- 运动质感：${info.shapes.length ? info.shapes.join('、') : '物理弹性入场与柔和缓动'}，${it.cycle || 4.7} 秒无缝循环，16:9 横屏居中视觉焦点\n\n` +
+          `【给豆包 / AI 软件的一句话指令】\n` +
+          `- 若要豆包生成动态可预览版本：请说「按以上描述与精确色值，生成一个单文件 HTML5 60fps 无缝循环动画，画面比例 539:208 自适应放大居中」；\n` +
+          `- 若要豆包/即梦/可灵直接生成视频或海报：直接保留以上中文描述，加上「扁平高级动态图形设计、电影级丝滑缓动、无水印」即可。`;
+      }
+
+      if (entry.kind === 'lottie') {
+        return `请帮我做出与下面完全同款的「透明底矢量动效图标 / 贴纸」效果（豆包生图/生视频/网页动画、即梦、Midjourney、Lottie 工具均适用）：\n\n` +
+          `【动效名称】${title}\n` +
+          `【分类风格】${tag || 'LottieFiles 精选免费矢量动画'}\n` +
+          `【视觉与动态描述】${desc || '极简流畅的扁平矢量线条与色块动画，弹性缩放与路径描边节奏'}\n` +
+          (pubUrl ? `【原版 Lottie JSON 直链】${pubUrl}\n` : '') +
+          `\n【不同软件怎么做】\n` +
+          `- 用豆包 / ChatGPT 生成同款动画：请按「${title}」的极简矢量风格，生成一个透明背景（或纯白底）的 SVG / HTML5 循环矢量动效，线条干净、色彩明快、60fps 弹性缓动；\n` +
+          `- 用豆包生图 / 即梦生成图标或贴纸：提示词「${title}，现代扁平矢量 UI 图标插画，干净纯色/透明背景，线条圆润利落，高级配色，无多余文字，flat vector icon illustration, clean solid background」；\n` +
+          `- 如果直接做视频/网页：可点击本弹窗右上角「复制 JSON」或「下载原文件」，直接拖进剪映/AE/Remotion/网页原版播放。`;
+      }
+
+      if (entry.kind === 'bg') {
+        const isVert = it.orientation === 'vertical';
+        const ori = isVert ? '竖屏 9:16' : '横屏 16:9';
+        const ratio = isVert ? '9:16 vertical' : '16:9 widescreen';
+        const spec = [ori, it.width && it.height ? `${it.width}×${it.height}` : '', it.duration ? `${it.duration}s` : ''].filter(Boolean).join(' · ');
+        return `请帮我生成与下面完全同款的高清动态视频背景（可直接粘贴给豆包生视频、即梦、可灵、Veo、Runway、Sora）：\n\n` +
+          `【背景主题】${title}（${it.bgGroupZh || '动态视频背景'}｜${spec}）\n` +
+          `【画面质感】${desc || title}\n\n` +
+          `【直接复制给豆包 / 即梦 / 可灵的生视频提示词】\n` +
+          `「${title}，${desc || it.bgGroupZh || '电影级氛围空镜'}，${ori}画幅，画面极缓慢柔和推进、光影自然微动，整体色调克制高级、中间区域适度留白方便后期叠加文字和人物口播，无任何文字、无水印、无缝循环质感。」\n\n` +
+          `【英文强化词（Runway / Sora / Midjourney 通用）】\n` +
+          `${title}, ${it.bgGroupZh || 'cinematic ambient background'}, ${ratio}, subtle slow camera drift, soft atmospheric light, clean negative space for typography overlay, no text, no watermark, seamless loop, 4K.` +
+          (pubUrl ? `\n\n【原片直链】${pubUrl}` : '');
+      }
+
+      if (entry.kind === 'ov') {
+        return `请帮我制作或叠加与下面同款的「电影级漏光 / 粒子滤色叠加」效果（豆包、即梦、可灵、剪映、AE、Remotion 通用）：\n\n` +
+          `【叠加主题】${title}\n` +
+          `【豆包 / 即梦 / 可灵生视频提示词】\n` +
+          `「纯黑背景上的电影级暖金色漏光光斑与微尘光粒缓慢飘浮，柔和散景光晕从画面边缘自然扫过，高对比度暗背景方便后期滤色叠加，无主体人物、无文字、无水印，pure black background, cinematic warm light leak bokeh & floating dust particles, slow drift, screen overlay texture, 4K.」\n\n` +
+          `【后期合成用法】放到主画面上层，混合模式设为「滤色 (Screen)」，不透明度 45%~70%，纯黑部分自动透明。` +
+          (pubUrl ? `\n【原片直链】${pubUrl}` : '');
+      }
+
+      if (entry.kind === 'char') {
+        const isGouache = /水粉|手绘立绘/.test(tag + desc);
+        const isNotion = /Notion|线稿/.test(tag + desc);
+        const isRobot = /机器人|机甲/.test(tag + desc);
+        const styleZh = isGouache
+          ? '温暖手绘水粉插画人物半身立绘，柔和纸纹质感，干净纯白背景方便抠图'
+          : isNotion
+            ? '极简黑白手绘 Notion 风格线条人物插画，利落墨线轮廓，干净浅色纯底'
+            : isRobot
+              ? '现代潮酷扁平矢量 AI 机器人虚拟形象，简洁几何轮廓，高对比撞色，纯色干净背景'
+              : '现代编辑部杂志风极简插画人物半身像，线条干净、色彩温暖有亲和力、纯色干净背景';
+        const styleEn = isGouache
+          ? 'warm editorial gouache illustration portrait, soft paper grain, clean pure white background'
+          : isNotion
+            ? 'minimalist black-and-white Notion-style editorial line art avatar, crisp ink strokes, clean solid background'
+            : isRobot
+              ? 'modern stylized flat vector AI robot mascot, clean geometric silhouette, crisp contrast'
+              : 'modern editorial vector character portrait, clean shapes, warm expressive posture, plain background';
+        return `请帮我生成与下面完全同款的知识口播虚拟人物立绘（可直接粘贴给豆包生图、即梦、Midjourney、Flux）：\n\n` +
+          `【直接发给豆包 / 即梦生图的中文提示词】\n` +
+          `「${title}，${desc || ''}，${styleZh}，半身正面或微侧身讲解姿态、神态自然有亲和力、四周干净留白无杂物、无多余文字和水印，比例 1:1 或 3:4。」\n\n` +
+          `【英文生图强化词（Midjourney / Flux 通用）】\n` +
+          `${title}, ${styleEn}, friendly storytelling pose, centered half-body framing, no text, no watermark.\n\n` +
+          `【出镜动画配方】抠掉背景后放画面左/右侧 1/3，入场微微放大弹入并叠加轻柔呼吸浮动（±3px）。` +
+          (pubUrl ? `\n【原图直链】${pubUrl}` : '');
+      }
+
+      if (entry.kind === 'photo') {
+        const subLabel = it.subZh || it.sub || '高清视觉素材';
+        return `请帮我生成与下面同款质感的高清配图与电影推镜效果（可直接粘贴给豆包生图/生视频、即梦、Midjourney）：\n\n` +
+          `【直接发给豆包 / 即梦的提示词】\n` +
+          `「${title}，${desc || subLabel}，电影级光影构图、明暗层次丰富、克制高级的纪实摄影/人文视觉质感，适合知识科普或哲学解读视频全屏配图，16:9 横屏，无任何文字、无水印。」\n\n` +
+          `【英文生图强化词】${title}, ${subLabel}, editorial cinematic photography, dramatic lighting, rich shadows, clean composition, 16:9, high detail, no text, no watermark.\n\n` +
+          `【动态化做法】在视频里配合 4 秒缓慢推镜放大（100% → 108%）+ 四周轻微暗角，静态图立刻变电影感。` +
+          (pubUrl ? `\n【原图直链】${pubUrl}` : '');
+      }
+
+      if (entry.kind === 'sfx') {
+        return `请帮我生成或匹配与下面同款的剪辑拟真音效（可用于豆包音频/AI音效工具/ElevenLabs SFX）：\n\n` +
+          `【音效类型】${it.categoryZh || '拟真音效'}（${it.filename || uid}）\n` +
+          `【AI 生成提示词】Clean crisp ${it.category || 'UI'} sound effect (${it.categoryZh || title}), short punchy transient, studio quality, no background noise.\n` +
+          `【卡点用法】对齐画面转场、大字弹出或重点图标出现的首帧触发，音量 -12dB~-18dB，不盖过人声。`;
+      }
+
+      if (entry.kind === 'bgm') {
+        return `请帮我生成或配置与下面同款情绪与节奏的视频背景音乐（可用于豆包音乐/Suno/Udio）：\n\n` +
+          `【音乐风格】${title}｜节奏：${it.bpm || '中速稳定'}｜适用：${it.usage || '知识科普与口播'}\n` +
+          `【AI 配乐提示词】纯音乐无歌词背景配乐，风格参考「${title}」，${it.bpm || '100 BPM'}，现代极简纪录片与科技解说质感，有清晰稳健的律动和温和递进的情绪铺垫（Instrumental cinematic background track, clean modern production, subtle pulsing rhythm, no vocals）。\n` +
+          `【混音标准】人声讲解段自动压低至 -24dB，空镜段回升至 -16dB，成片响度 -14 LUFS。`;
+      }
+
+      return `请帮我 1:1 复刻【${title}】（${desc || uid}）的画面效果与动态节奏，保证豆包等通用 AI 与做图软件都能直接做出同等质感。`;
+    }
+
+    function buildCodePrompt(entry) {
+      const it = entry.item;
+      const uid = entry.uid;
+      const title = it.title || it.nameZh || it.filename || uid;
+      const desc = it.desc || it.meaningZh || '';
+      const pubUrl = resolveAssetUrl(it.relPath);
+
+      if (entry.kind === 'profx') {
+        const code = extractProFxCaseCode(it.sub, it.num);
+        const colors = extractColorsFromCode(code);
+        const cycle = it.sub === 'ai' ? '3.6 秒' : (it.sub === 'image' ? '3.4 秒' : '3.2 秒');
+        return `请严格根据以下 1:1 源码在 Remotion / HTML5 Canvas / React 中还原此 60fps 特效【${title}】（${it.en || uid}，周期 ${cycle}${colors.length ? '，色值 ' + colors.join(' / ') : ''}）：\n\n\`\`\`javascript\n${code}\n\`\`\``;
+      }
+      if (entry.kind === 'mp') {
+        const code = extractMpCellCode(it.pack, it.cellIndex);
+        return `请严格根据以下 1:1 源码在 Remotion / HTML5 Canvas 中还原动效【${it.nameZh || title} (${it.nameEn || ''})】（基准 ${it.width || 539}×${it.height || 208}，周期 ${it.cycle || 4.7}s）：\n\n\`\`\`javascript\n${code}\n\`\`\``;
+      }
+      if (entry.kind === 'lottie') {
+        return `// Remotion / Web 1:1 原生接入 Lottie 矢量动画【${title}】\n` +
+          `// Web: lottie.loadAnimation({ container, renderer: 'svg', loop: true, autoplay: true, ${pubUrl ? `path: '${pubUrl}'` : `animationData: lottieJson /* 点右上角复制 JSON */`} });\n` +
+          `// Remotion: <Lottie animationData={lottieJson} loop style={{ width: '100%', height: '100%' }} />`;
+      }
+      if (entry.kind === 'bg' || entry.kind === 'ov') {
+        const isOv = entry.kind === 'ov';
+        return `// React / Remotion 1:1 视频层参数【${title}】\n` +
+          `<video src="${pubUrl || it.filename}" autoPlay loop muted playsInline style={{ width: '100%', height: '100%', objectFit: 'cover'${isOv ? ", mixBlendMode: 'screen', opacity: 0.62" : ''} }} />`;
+      }
+      return buildDoubaoPrompt(entry);
+    }
+
+    function buildLocalPrompt(entry) {
       const it = entry.item;
       const uid = entry.uid;
       const title = it.title || it.nameZh || it.filename || uid;
@@ -1047,17 +1426,194 @@
       return `请在视频中直接调用 Motion Vault 素材【${uid} · ${title}】（${it.absPath || it.relPath || ''}）。`;
     }
 
-    function copyAssetPrompt(uid, ev) {
+    function buildPullPrompt(entry) {
+      const it = entry.item;
+      const uid = entry.uid;
+      const title = it.title || it.nameZh || it.filename || uid;
+      const base = getVaultBaseUrl();
+      const staticUrl = it.relPath && it.relPath.startsWith('./') ? `${base}/${it.relPath.slice(2)}` : '';
+      const rawApiUrl = `${base}/api/raw/${encodeURIComponent(uid)}`;
+      const pullUrl = staticUrl || rawApiUrl;
+      const isLocal = isLocalOnlyUrl(pullUrl);
+      const netTip = isLocal
+        ? '（提示：当前为本机地址 127.0.0.1，本机 AI/Cursor/Antigravity 可直接拉取；若给豆包等云端 AI 使用，请点上方「复制即用 HTML」/「复制 JSON」，或发布到 GitHub Pages 获得公网 HTTPS 直链）'
+        : '（公网 HTTPS 直链已就绪，任何 AI 均可直接联网拉取原版素材）';
+
+      if (entry.kind === 'lottie') {
+        return `请不要重新绘制或猜测效果，直接从我的 Motion Vault 素材库拉取原版 Lottie 矢量动画使用：\n\n` +
+          `■ 资产编号：${uid}｜名称：${title}\n` +
+          `■ 原版 JSON 直链：${pullUrl}\n` +
+          `■ 原版 JSON 拉取接口：${rawApiUrl}\n` +
+          `■ 全库检索目录：${base}/data/catalog.json\n` +
+          `${netTip}\n\n` +
+          `■ 直接调用代码（100% 原版无损渲染）：\n` +
+          `- 网页 / 豆包 HTML：fetch('${pullUrl}').then(r=>r.json()).then(data=>lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:true,animationData:data}))\n` +
+          `- Remotion 视频：<Lottie animationData={await fetch('${pullUrl}').then(r=>r.json())} loop />\n` +
+          `- 本地命令行下载：curl -L "${pullUrl}" -o "${it.filename || uid + '.json'}"`;
+      }
+
+      if (entry.kind === 'profx' || entry.kind === 'mp') {
+        const code = entry.kind === 'profx'
+          ? extractProFxCaseCode(it.sub, it.num)
+          : extractMpCellCode(it.pack, it.cellIndex);
+        const w = entry.kind === 'mp' ? (it.width || 539) : 420;
+        const h = entry.kind === 'mp' ? (it.height || 208) : 170;
+        return `请不要自由发挥改写，严格 1:1 直接调用下面这段来自 Motion Vault 的原版 60fps 渲染引擎代码（可在豆包/ChatGPT/Cursor/Remotion 中直接渲染出 100% 完全一样的原版效果）：\n\n` +
+          `■ 资产编号：${uid}｜名称：${title}（基准画幅 ${w}×${h}）\n` +
+          `■ 如只需直接打开预览，也可点右上角「复制即用 HTML」拿到完整可运行单文件\n\n` +
+          `\`\`\`javascript\n${code}\n\`\`\``;
+      }
+
+      if (entry.kind === 'bg' || entry.kind === 'ov') {
+        const isOv = entry.kind === 'ov';
+        const thumbUrl = it.thumbPath && it.thumbPath.startsWith('./') ? `${base}/${it.thumbPath.slice(2)}` : '';
+        const localRawUrl = `http://127.0.0.1:8765/motion-vault/api/raw/${encodeURIComponent(uid)}`;
+        const videoUrl = staticUrl || localRawUrl;
+        const isWebVideo = Boolean(staticUrl) && !isLocalOnlyUrl(staticUrl);
+        return `请不要重新生成，直接从我的 Motion Vault 素材库拉取原版高清视频素材：\n\n` +
+          `■ 资产编号：${uid}｜名称：${title}\n` +
+          (isWebVideo
+            ? `■ 公网高清原片直链：${videoUrl}\n（公网 HTTPS 直链已就绪，任何 AI / 网页 / Remotion 均可直接拉取原片）\n`
+            : `■ 本机高清原片接口：${localRawUrl}\n${thumbUrl ? `■ 公网封面参考图：${thumbUrl}\n` : ''}（注：体积较大的高清视频背景存放在本机外接盘，本机 AI 可直接拉取原片；云端 AI 可先参考封面图或在本弹窗点「下载原文件」）\n`) +
+          `\n■ 直接下载命令：curl -L "${videoUrl}" -o "${it.filename || uid + '.mp4'}"\n` +
+          `■ 合成参数：静音循环播放，${isOv ? '混合模式 mix-blend-mode: screen（滤色叠加，纯黑透明）' : 'object-fit: cover 全屏铺底'}。`;
+      }
+
+      if (entry.kind === 'char' || entry.kind === 'photo') {
+        return `请不要重新画图，直接从我的 Motion Vault 素材库拉取原版高清图片使用：\n\n` +
+          `■ 资产编号：${uid}｜名称：${title}\n` +
+          `■ 原图直链：${pullUrl}\n` +
+          `■ 原图接口：${rawApiUrl}\n` +
+          `${netTip}\n\n` +
+          `■ 直接下载命令：curl -L "${pullUrl}" -o "${it.filename || uid + '.png'}"\n` +
+          `■ 页面嵌入：<img src="${pullUrl}" alt="${title}" />`;
+      }
+
+      if (entry.kind === 'sfx' || entry.kind === 'bgm') {
+        return `请直接从我的 Motion Vault 素材库拉取原版免署名音频文件使用：\n\n` +
+          `■ 资产编号：${uid}｜名称：${title}\n` +
+          `■ 音频直链：${pullUrl}\n` +
+          `${netTip}\n\n` +
+          `■ 直接下载命令：curl -L "${pullUrl}" -o "${it.filename || uid + '.mp3'}"`;
+      }
+
+      return `请直接从 Motion Vault 拉取原版素材 ${uid}：${pullUrl}`;
+    }
+
+    function buildAssetPrompt(entry, mode) {
+      const m = mode || 'pull';
+      if (m === 'pull') return buildPullPrompt(entry);
+      if (m === 'local') return buildLocalPrompt(entry);
+      if (m === 'code') return buildCodePrompt(entry);
+      return buildDoubaoPrompt(entry);
+    }
+
+    function copyAssetPrompt(uid, ev, mode, triggerBtn) {
       if (ev) ev.stopPropagation();
       const entry = ITEM_BY_ID.get(uid);
       if (!entry) return;
-      copyText(buildAssetPrompt(entry), '✓ 已复制调用提示词！直接粘贴给 Antigravity 即可调用');
+      const m = mode || 'pull';
+      const label = m === 'local'
+        ? '已复制本机直连指令'
+        : m === 'code'
+          ? '已复制 1:1 代码源码'
+          : m === 'doubao'
+            ? '已复制文字描述提示词'
+            : '已复制原素材拉取指令，贴给 AI 即可直接调用原版文件';
+      copyText(buildAssetPrompt(entry, m), label);
+      const btn = triggerBtn || document.getElementById('lbQuickCopyBtn');
+      if (btn && btn.classList && btn.classList.contains('btn-mini-accent')) {
+        const orig = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.textContent = '✓ 已复制';
+        setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1500);
+      }
+    }
+
+    async function copyStandaloneHtml(uid) {
+      const entry = ITEM_BY_ID.get(uid);
+      if (!entry) return;
+      const it = entry.item;
+      const title = it.title || it.nameZh || it.filename || uid;
+      if (entry.kind === 'lottie' && it.relPath) {
+        try {
+          const resp = await fetch(it.relPath);
+          const jsonTxt = await resp.text();
+          const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:transparent;}#box{width:min(90vw,480px);height:min(90vh,480px);}</style></head><body><div id="box"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"><\/script><script>const animData=${jsonTxt};lottie.loadAnimation({container:document.getElementById('box'),renderer:'svg',loop:true,autoplay:true,animationData:animData});<\/script></body></html>`;
+          copyText(html, '✓ 已复制内含原版数据的完整 HTML（粘贴到豆包/浏览器 1:1 播放）');
+        } catch (e) {
+          showToast('读取 Lottie 数据失败，请尝试下载原文件');
+        }
+        return;
+      }
+      if (entry.kind === 'profx') {
+        const code = extractProFxCaseCode(it.sub, it.num);
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0d14;}canvas{width:min(92vw,840px);aspect-ratio:420/170;border-radius:12px;}</style></head><body><canvas id="c" width="840" height="340"></canvas><script>${code}\nconst c=document.getElementById('c'),k=c.getContext('2d');function loop(ts){k.save();k.scale(2,2);drawEffect(k,420,170,ts/1000);k.restore();requestAnimationFrame(loop);}requestAnimationFrame(loop);<\/script></body></html>`;
+        copyText(html, '✓ 已复制 1:1 可运行 HTML 动画（贴到豆包或保存为 .html 即可运行）');
+        return;
+      }
+      if (entry.kind === 'mp') {
+        const pk = window.MotionPrompt && window.MotionPrompt.packs && window.MotionPrompt.packs[it.pack];
+        const code = extractMpCellCode(it.pack, it.cellIndex);
+        const w = pk?.width || 539, h = pk?.height || 208, cyc = pk?.cycle || 4.7;
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0F1A3D;}canvas{width:min(92vw,860px);aspect-ratio:${w}/${h};border-radius:12px;}</style></head><body><canvas id="c" width="${w}" height="${h}"></canvas><script>const CW=${w},CH=${h},CYC=${cyc},TAU=Math.PI*2;const C={navy:'#0F1A3D',navy2:'#1B2A5E',navy3:'#2A3D80',dim:'#7F90C4',blue:'#3B7BFF',coral:'#FF6B5C',yel:'#FFC83D',mint:'#2EDBA8',white:'#FFFFFF',cream:'#FFF1D6'};const PAL=[C.blue,C.coral,C.yel,C.mint];const JP='"Hiragino Sans","PingFang SC",sans-serif',DISP='"Avenir Next","Helvetica Neue",sans-serif';const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,x)=>a+(b-a)*x,P=(t,a,b)=>clamp((t-a)/(b-a)),eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eOut=x=>1-Math.pow(1-x,3),eIn=x=>x*x*x,smooth=x=>x*x*(3-2*x),backOut=(x,s=1.70158)=>1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2),backIn=(x,s=1.70158)=>(s+1)*x*x*x-s*x*x,spring=(t,w=14,d=7)=>t<=0?0:1-Math.exp(-d*t)*Math.cos(w*t);function rr(k,x,y,w,h,r){k.beginPath();k.roundRect(x,y,w,h,r);}function stage(k,col=C.navy){k.fillStyle=col;k.fillRect(0,0,CW,CH);}function txt(k,s,x,y,font,col,align='left',base='alphabetic'){k.font=font;k.fillStyle=col;k.textAlign=align;k.textBaseline=base;k.fillText(s,x,y);}function star(k,x,y,R,rot=0,inner=0.5,n=5){k.beginPath();for(let i=0;i<n*2;i++){const r=i%2?R*inner:R,a=rot-Math.PI/2+i*Math.PI/n,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;i?k.lineTo(px,py):k.moveTo(px,py);}k.closePath();}function heartPath(k,s){k.beginPath();k.moveTo(0,s*0.92);k.bezierCurveTo(-s*1.75,-s*0.12,-s*0.85,-s*1.2,0,-s*0.42);k.bezierCurveTo(s*0.85,-s*1.2,s*1.75,-s*0.12,0,s*0.92);k.closePath();}\n${code}\nconst c=document.getElementById('c'),k=c.getContext('2d');function loop(ts){drawCell(k,CW,CH,(ts/1000)%CYC);requestAnimationFrame(loop);}requestAnimationFrame(loop);<\/script></body></html>`;
+        copyText(html, '✓ 已复制 1:1 可运行 HTML 动画');
+      }
+    }
+
+    async function copyRawCodeOrJson(uid) {
+      const entry = ITEM_BY_ID.get(uid);
+      if (!entry) return;
+      if (entry.kind === 'profx') {
+        const code = extractProFxCaseCode(entry.item.sub, entry.item.num);
+        copyText(code || buildDoubaoPrompt(entry), '已复制 1:1 渲染源码');
+      } else if (entry.kind === 'mp') {
+        const code = extractMpCellCode(entry.item.pack, entry.item.cellIndex);
+        copyText(code || buildDoubaoPrompt(entry), '已复制 1:1 动效源码');
+      } else if (entry.kind === 'lottie' && entry.item.relPath) {
+        try {
+          const resp = await fetch(entry.item.relPath);
+          const txt = await resp.text();
+          copyText(txt, '已复制完整 Lottie JSON 数据');
+        } catch (e) {
+          showToast('读取 JSON 失败，请点击下载原文件');
+        }
+      }
+    }
+
+    function switchLbPromptMode(uid, mode) {
+      lbPromptMode = mode;
+      const entry = ITEM_BY_ID.get(uid);
+      if (!entry) return;
+      const box = document.getElementById('lbPromptBox');
+      if (box) box.textContent = buildAssetPrompt(entry, mode);
+      document.querySelectorAll('#lightboxContent .prompt-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pmode === mode);
+      });
+      const mainBtn = document.getElementById('lbCopyMainBtn');
+      if (mainBtn) {
+        mainBtn.textContent = mode === 'pull' ? '复制原素材拉取指令' : mode === 'local' ? '复制本机直连指令' : mode === 'code' ? '一键复制 1:1 源码' : '复制豆包 / 生图描述';
+        mainBtn.onclick = () => copyAssetPrompt(uid, null, mode);
+      }
+    }
+
+    function copyFavoritesPack(mode) {
+      const list = Array.from(favSet).map(id => ITEM_BY_ID.get(id)).filter(Boolean);
+      if (!list.length) { showToast('收藏夹为空，请先点击卡片星标收藏素材'); return; }
+      const m = mode || 'pull';
+      const header = m === 'local'
+        ? `请使用以下 ${list.length} 项 Motion Vault 收藏素材组合制作本条视频：\n`
+        : m === 'pull'
+          ? `请直接从我的 Motion Vault 素材库拉取以下 ${list.length} 项原版素材（勿自行重新绘制替换）：\n`
+          : `以下是我从 Motion Vault 精选的 ${list.length} 项视觉与动效配方，请帮我用豆包 / AI 工具按以下规范组合制作出完全同款的效果：\n`;
+      const body = list.map((e, i) => `\n================ 【配方 ${i + 1}/${list.length} · ${e.cat}】 ================\n${buildAssetPrompt(e, m)}`).join('\n');
+      copyText(header + body, m === 'local' ? `已打包复制 ${list.length} 项本机直连指令` : m === 'pull' ? `已打包复制 ${list.length} 项原素材拉取指令` : `已打包复制 ${list.length} 项提示词清单`);
     }
 
     function floatingTools(id) {
       const st = favSet.has(id), us = usedMap.has(id);
       return `<div class="stage-tools">
-        <button class="tool-dot" title="一键复制调用提示词" onclick="copyAssetPrompt('${jsEsc(id)}', event)">
+        <button class="tool-dot" title="一键复制原素材拉取 / 调用指令" onclick="copyAssetPrompt('${jsEsc(id)}', event, 'pull')">
           <svg class="svg-ic" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </button>
         <button class="tool-dot js-star-btn ${st ? 'on-star' : ''}" title="收藏素材" onclick="toggleFav('${jsEsc(id)}', event)">
@@ -1082,7 +1638,13 @@
         const isBgm = entry.kind === 'bgm';
         return `<div class="${cls}" data-card-id="${esc(id)}" onclick="openLightbox('${jsEsc(id)}')">
           <div class="audio-strip">
-            <div class="pin-meta"><span class="pin-cat">${isBgm ? '商用配乐' : '拟真音效'}</span><span class="mono">${esc(isBgm ? it.bpm : it.categoryZh)}</span></div>
+            <div class="audio-head-row">
+              <div class="pin-meta"><span class="pin-cat">${isBgm ? '商用配乐' : '拟真音效'}</span><span class="mono">${esc(isBgm ? it.bpm : it.categoryZh)}</span></div>
+              <button class="audio-copy-btn" title="复制豆包 / 通用 AI 提示词" onclick="copyAssetPrompt('${jsEsc(id)}', event, 'doubao')">
+                <svg class="svg-ic" style="width:12px;height:12px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                复制提示词
+              </button>
+            </div>
             <div class="pin-title">${esc(isBgm ? it.title : it.filename)}</div>
             <audio controls preload="none" src="${it.relPath}" onclick="event.stopPropagation()"></audio>
             ${usedNoteHtml}
@@ -1168,9 +1730,11 @@
       }
 
       const title = it.title || it.nameZh || it.filename;
-      const desc = it.desc || it.meaningZh || it.usage || 'Antigravity 剪辑引擎可按剧本情绪自动匹配并调用此资产。';
-      const pathText = it.absPath || it.relPath || it.id;
-      const promptText = buildAssetPrompt(entry);
+      const desc = it.desc || it.meaningZh || it.usage || '点击下方即可一键复制 1:1 复刻提示词，贴给任意 AI 工具即可复现同款效果。';
+      const promptText = buildAssetPrompt(entry, lbPromptMode);
+      const hasRawCode = entry.kind === 'profx' || entry.kind === 'mp';
+      const hasDownload = Boolean(it.relPath) && !hasRawCode;
+      const dlName = it.filename || `${uid}`;
 
       document.getElementById('lightboxContent').innerHTML = `
         <div class="lightbox-stage" style="${entry.kind === 'lottie' || entry.kind === 'char' ? 'background:var(--stage-light);' : ''}">${media}</div>
@@ -1180,19 +1744,38 @@
               <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">${esc(entry.cat)} · <span class="mono">${esc(uid)}</span></div>
               <h2 class="serif" style="font-size:22px;">${esc(title)}</h2>
             </div>
-            <button class="icon-btn" onclick="closeLightbox()">×</button>
+            <button class="icon-btn" onclick="closeLightbox()" aria-label="关闭">×</button>
           </div>
           <p style="font-size:13.5px;color:var(--ink-2);line-height:1.6;">${esc(desc)}</p>
           ${usedInfo ? `<div style="font-size:12px;color:var(--pine);background:var(--pine-soft);padding:8px 12px;border-radius:8px;font-weight:600;">已调用记录：${esc(usedInfo.video)} · ${esc(usedInfo.note)}（${esc(usedInfo.usedAt)}）</div>` : ''}
-          <div style="font-size:12px;color:var(--ink-muted);" class="mono">索引路径：${esc(pathText)}</div>
-          <div class="prompt-preview-box">${esc(promptText)}</div>
+          <div class="prompt-panel">
+            <div class="prompt-mode-bar">
+              <div class="prompt-tabs">
+                <button class="prompt-tab ${lbPromptMode === 'pull' ? 'active' : ''}" data-pmode="pull" onclick="switchLbPromptMode('${jsEsc(uid)}','pull')">拉取原素材</button>
+                <button class="prompt-tab ${lbPromptMode === 'doubao' ? 'active' : ''}" data-pmode="doubao" onclick="switchLbPromptMode('${jsEsc(uid)}','doubao')">豆包 / 生图描述</button>
+                <button class="prompt-tab ${lbPromptMode === 'code' ? 'active' : ''}" data-pmode="code" onclick="switchLbPromptMode('${jsEsc(uid)}','code')">1:1 源码</button>
+                <button class="prompt-tab ${lbPromptMode === 'local' ? 'active' : ''}" data-pmode="local" onclick="switchLbPromptMode('${jsEsc(uid)}','local')">本机直连</button>
+              </div>
+              <div class="prompt-sub-actions">
+                <button class="btn-mini-accent" id="lbQuickCopyBtn" onclick="copyAssetPrompt('${jsEsc(uid)}', event, lbPromptMode, this)">
+                  <svg class="svg-ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  一键复制
+                </button>
+                ${(hasRawCode || entry.kind === 'lottie') ? `<button class="btn-mini" onclick="copyStandaloneHtml('${jsEsc(uid)}')">复制即用 HTML</button>` : ''}
+                ${hasRawCode ? `<button class="btn-mini" onclick="copyRawCodeOrJson('${jsEsc(uid)}')">仅复制源码</button>` : ''}
+                ${entry.kind === 'lottie' ? `<button class="btn-mini" onclick="copyRawCodeOrJson('${jsEsc(uid)}')">复制 JSON</button>` : ''}
+                ${hasDownload ? `<a class="btn-mini" href="${esc(it.relPath)}" download="${esc(dlName)}"><svg class="svg-ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>下载原文件</a>` : ''}
+              </div>
+            </div>
+            <div class="prompt-preview-box" id="lbPromptBox" title="点击直接复制" onclick="copyAssetPrompt('${jsEsc(uid)}', null, lbPromptMode)">${esc(promptText)}</div>
+          </div>
           <div class="lightbox-foot">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-outline" onclick="toggleFav('${jsEsc(uid)}');openLightbox('${jsEsc(uid)}')">${st ? '★ 已在收藏夹' : '☆ 加入收藏夹'}</button>
-              <button class="btn-outline" onclick="toggleUsed('${jsEsc(uid)}').then(()=>openLightbox('${jsEsc(uid)}'))">${us ? '✓ 已标记用过' : '○ 标记为已用'}</button>
+              <button class="btn-outline" onclick="toggleFav('${jsEsc(uid)}');openLightbox('${jsEsc(uid)}')">${st ? '已在收藏夹' : '加入收藏夹'}</button>
+              <button class="btn-outline" onclick="toggleUsed('${jsEsc(uid)}').then(()=>openLightbox('${jsEsc(uid)}'))">${us ? '已标记用过' : '标记为已用'}</button>
               <button class="btn-outline" onclick="copyText('${jsEsc(uid)} ${jsEsc(title)}', '已复制素材编号')">复制编号</button>
             </div>
-            <button class="btn-ink" onclick="copyAssetPrompt('${jsEsc(uid)}')">一键复制调用提示词</button>
+            <button class="btn-ink" id="lbCopyMainBtn" onclick="copyAssetPrompt('${jsEsc(uid)}', null, lbPromptMode)">${lbPromptMode === 'pull' ? '复制原素材拉取指令' : lbPromptMode === 'local' ? '复制本机直连指令' : lbPromptMode === 'code' ? '一键复制 1:1 源码' : '复制豆包 / 生图描述'}</button>
           </div>
         </div>`;
 
@@ -1407,8 +1990,18 @@
 
       if (currentTab === 'favorites') {
         const list = Array.from(favSet).map(id => ITEM_BY_ID.get(id)).filter(Boolean);
-        root.innerHTML = `<div class="page-header"><div><h1 class="serif">我的收藏夹</h1><p>你随手点星标记的偏爱素材，剪辑时优先参考（共 ${list.length} 项）。</p></div></div>
-          ${list.length ? `<div class="masonry-board">${list.map(e => renderEditorialCard(e, true)).join('')}</div>` : '<p style="color:var(--ink-muted);padding:30px 0;">收藏夹还是空的，逛灵感墙时点卡片右上角「☆」即可收藏。</p>'}`;
+        root.innerHTML = `<div class="page-header">
+          <div>
+            <h1 class="serif">我的收藏夹</h1>
+            <p>挑选一组动效、背景、立绘与音效加入收藏后，可一键打包复制整套提示词，贴给豆包 / ChatGPT / 做图软件即可做出同款效果（共 ${list.length} 项）。</p>
+          </div>
+          ${list.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-outline" onclick="copyFavoritesPack('code')">打包 1:1 源码</button>
+            <button class="btn-outline" onclick="copyFavoritesPack('local')">打包本机直连</button>
+            <button class="btn-ink" onclick="copyFavoritesPack('doubao')">打包复制整套豆包 / 通用 AI 提示词</button>
+          </div>` : ''}
+        </div>
+          ${list.length ? `<div class="masonry-board">${list.map(e => renderEditorialCard(e, true)).join('')}</div>` : '<p style="color:var(--ink-muted);padding:30px 0;">收藏夹还是空的，逛灵感墙时点卡片右上角星标即可加入收藏，之后可一键打包整套提示词。</p>'}`;
         observeMedia(root); return;
       }
 
@@ -1591,9 +2184,74 @@
       } finally { btn.disabled = false; btn.textContent = '写入外接盘并同步入库'; }
     }
 
+    let knownTotalCount = ALL_ITEMS?.length || (D?.stats?.total || 0);
+    let initialServerTs = null;
+    function updateSyncLabel(tsStr, totalNum) {
+      const el = document.getElementById('syncStatusText');
+      if (!el) return;
+      const t = tsStr ? tsStr.slice(5, 16) : '';
+      el.textContent = t ? `自动同步 · ${t}` : '自动同步就绪';
+      if (totalNum) document.getElementById('syncStatusPill').title = `当前馆藏 ${totalNum} 项 · 后台每 10 秒自动扫描素材目录并同步更新`;
+    }
+
+    async function checkLiveSyncStatus() {
+      try {
+        const r = await fetch('./api/status', { cache: 'no-store' });
+        if (!r.ok) return;
+        const st = await r.json();
+        updateSyncLabel(st.generatedAt || st.lastSyncAt, st.stats?.total);
+        const srvTs = Number(st.unixTs || 0);
+        if (initialServerTs === null) {
+          initialServerTs = srvTs;
+          return;
+        }
+        // Only prompt / reload once if background watcher actually detected NEW assets on disk after this tab opened
+        if (srvTs > initialServerTs && st.stats?.total && st.stats.total !== ALL_ITEMS.length) {
+          const lastHandled = Number(sessionStorage.getItem('mv_sync_reloaded_ts') || '0');
+          if (srvTs > lastHandled) {
+            sessionStorage.setItem('mv_sync_reloaded_ts', String(srvTs));
+            initialServerTs = srvTs;
+            showToast(`发现新素材（${ALL_ITEMS.length} → ${st.stats.total} 项），正在更新视图…`);
+            setTimeout(() => location.reload(), 900);
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function syncVaultNow() {
+      const btn = document.getElementById('manualSyncBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '同步中…'; }
+      try {
+        const r = await fetch('./api/refresh', { method: 'POST', headers: sessionToken ? { Authorization: 'Bearer ' + sessionToken } : {} });
+        if (r.status === 404 || r.status === 405) { showToast('当前为静态展示模式，本地打开 http://127.0.0.1:8765/motion-vault/ 支持实时同步'); return; }
+        const data = await r.json();
+        if (data.ok) {
+          updateSyncLabel(data.generatedAt || data.lastSyncAt, data.stats?.total);
+          if (data.stats?.total !== ALL_ITEMS.length) {
+            showToast(`同步完成：共 ${data.stats.total} 项资产，正在刷新页面…`);
+            setTimeout(() => location.reload(), 650);
+          } else {
+            showToast(`已同步最新馆藏（共 ${data.stats?.total || ALL_ITEMS.length} 项）`);
+          }
+        } else {
+          showToast('同步遇到异常：' + (data.lastError || '请检查本地目录'));
+        }
+      } catch (e) {
+        showToast('同步服务未响应，请确认本地服务已启动');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<svg class="svg-ic" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>立即同步';
+        }
+      }
+    }
+
     function initVaultApp() {
       if (vaultInited) return;
       vaultInited = true;
+      updateSyncLabel(D?.generatedAt, D?.stats?.total);
+      checkLiveSyncStatus();
+      setInterval(checkLiveSyncStatus, 25000);
 
       // Seed used assets from vault_data.js + local overrides
       (D.usedAssets || []).forEach(u => usedMap.set(u.id, u));
